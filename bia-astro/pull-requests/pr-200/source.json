@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "90efa2a9c338392c530504a879bfdde326efd344",
+    "body": "Repair five Astro parsing failures found during the larger audit in #193:\n\n- Close the shared and search interface frontmatter blocks.\n- Correct closing tags in the citation dialog, gallery card and EMPIAR header.\n\nType declarations, component logic, styling, text and destinations are preserved. Remaining audit findings will be addressed in separate, focused PRs.\n\nVerified: five before/after parser checks; 153 tests passed; zero Astro errors/warnings; compiled-component comparisons and citation keyboard checks at desktop/mobile widths.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABcmXAbw",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | fc22d8da7afb3ac67530f8838f663c69c90b81de |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ad20678bc7b4883142b0f40 |",
+        "createdAt": "2026-10-16T11:11:54Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/200#issuecomment-6214238319",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-16T11:10:41Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T11:10:41Z",
+        "messageBody": "",
+        "messageHeadline": "fix(types): close Astro interface frontmatter",
+        "oid": "9bbffdda16ec4a57fd73e1ba5ac9baf4b99f9a99"
+      },
+      {
+        "authoredDate": "2026-10-16T11:10:45Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T11:10:45Z",
+        "messageBody": "",
+        "messageHeadline": "fix(templates): balance citation, gallery card and EMPIAR header tags",
+        "oid": "fc22d8da7afb3ac67530f8838f663c69c90b81de"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/components/Citation.astro",
+        "additions": 0,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/EMPIARHeader.astro",
+        "additions": 2,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/SharedInterface.astro",
+        "additions": 2,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/cards/GalleryRoundImageCard.astro",
+        "additions": 0,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/search/SearchInterface.astro",
+        "additions": 1,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "fc22d8da7afb3ac67530f8838f663c69c90b81de",
+    "mergeCommit": {
+      "oid": "460c90d49958802b985173611bef1098ee59f75b"
+    },
+    "mergedAt": "2026-10-16T13:13:09Z",
+    "number": 200,
+    "state": "MERGED",
+    "title": "fix(templates): close Astro frontmatter and component tags",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/200"
+  },
+  "files": [
+    {
+      "sha": "315e3e7fc6b9cc5c5e001d8d1e9366b1b17a0601",
+      "filename": "src/components/Citation.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/fc22d8da7afb3ac67530f8838f663c69c90b81de/src%2Fcomponents%2FCitation.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/fc22d8da7afb3ac67530f8838f663c69c90b81de/src%2Fcomponents%2FCitation.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FCitation.astro?ref=fc22d8da7afb3ac67530f8838f663c69c90b81de",
+      "patch": "@@ -14,7 +14,6 @@ const { howToCite } = Astro.props;\n         <div class=\"vf-content\" style=\"overflow-wrap:anywhere;\">\n           <Fragment set:html={howToCite} />\n         </div>\n-        </div>\n       </div>\n     </form>\n   </dialog>"
+    },
+    {
+      "sha": "080ba7b2254c18187d521aec2cb6d252f03b2c6c",
+      "filename": "src/components/EMPIARHeader.astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/fc22d8da7afb3ac67530f8838f663c69c90b81de/src%2Fcomponents%2FEMPIARHeader.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/fc22d8da7afb3ac67530f8838f663c69c90b81de/src%2Fcomponents%2FEMPIARHeader.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FEMPIARHeader.astro?ref=fc22d8da7afb3ac67530f8838f663c69c90b81de",
+      "patch": "@@ -17,12 +17,13 @@ import empiarLogo from \"../assets/bioimage-archive/EMPIAR_logo.png\";\n              style=\"background-color: rgba(0, 0, 0, 0.8); opacity: 0.9;\">\n             <section style=\"display: flex; gap: 10px;\">\n                 <div>\n-                    <Image src={empiarLogo} alt=\"EMPIAR banner image\"></>\n+                    <Image src={empiarLogo} alt=\"EMPIAR banner image\" />\n                 </div>\n                 <div>\n                     <h2 class=\"vf-hero__heading\" style=\"color: white;\">EMPIAR</h2>\n                     <p class=\"vf-hero__subheading\" style=\"color: white;\">The Electron Microscopy Public Image Archive</p>\n                 </div>\n+            </section>\n         </div>\n     </section>\n </header>\n\\ No newline at end of file"
+    },
+    {
+      "sha": "d58274151ac66d2822928b46ccf906aa26a18d17",
+      "filename": "src/components/SharedInterface.astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/fc22d8da7afb3ac67530f8838f663c69c90b81de/src%2Fcomponents%2FSharedInterface.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/fc22d8da7afb3ac67530f8838f663c69c90b81de/src%2Fcomponents%2FSharedInterface.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FSharedInterface.astro?ref=fc22d8da7afb3ac67530f8838f663c69c90b81de",
+      "patch": "@@ -63,4 +63,5 @@ export interface SpecimenInfo {\n export interface ImageRep {\n   uuid: string;\n   [key: string]: any;\n-}\n\\ No newline at end of file\n+}\n+---"
+    },
+    {
+      "sha": "5e4ae68824adf88105b624e057dc4bed16f01d3e",
+      "filename": "src/components/cards/GalleryRoundImageCard.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/fc22d8da7afb3ac67530f8838f663c69c90b81de/src%2Fcomponents%2Fcards%2FGalleryRoundImageCard.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/fc22d8da7afb3ac67530f8838f663c69c90b81de/src%2Fcomponents%2Fcards%2FGalleryRoundImageCard.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fcards%2FGalleryRoundImageCard.astro?ref=fc22d8da7afb3ac67530f8838f663c69c90b81de",
+      "patch": "@@ -10,7 +10,6 @@ const { collection , linkPath} = Astro.props;\n     <h3 class=\"vf-summary__title text-center\" style=\"text-align: center;\">\n         <a class=\"vf-summary__link\" href={ linkPath + collection.name } >\n                 { collection.title }\n-                </path></svg>\n             </a>\n         </h3>\n </article>\n\\ No newline at end of file"
+    },
+    {
+      "sha": "e9d2f709a1287d8c1a5532600c0225768bba5176",
+      "filename": "src/components/search/SearchInterface.astro",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/fc22d8da7afb3ac67530f8838f663c69c90b81de/src%2Fcomponents%2Fsearch%2FSearchInterface.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/fc22d8da7afb3ac67530f8838f663c69c90b81de/src%2Fcomponents%2Fsearch%2FSearchInterface.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fsearch%2FSearchInterface.astro?ref=fc22d8da7afb3ac67530f8838f663c69c90b81de",
+      "patch": "@@ -40,3 +40,4 @@ export interface PaginationData {\n }\n \n export type SelectedFacets = Record<string, string[]>;\n+---"
+    }
+  ]
+}

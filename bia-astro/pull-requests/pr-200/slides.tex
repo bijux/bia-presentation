@@ -1,0 +1,22 @@
+\PR{200}{Maintain the application}{16 OCT 2026}
+\begin{frame}[fragile]{Close the template before interpreting the page}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}
+\point{The problem}{Five Astro parser errors blocked source checking. Shared interfaces and component markup had missing or unmatched boundaries.}
+\point{The change}{Close two frontmatter blocks; balance the citation and EMPIAR markup; remove orphan SVG closers from a gallery card.}
+\end{column}
+\begin{column}{.45\textwidth}
+\begin{codepanel}{An interface-only Astro component}
+\begin{Verbatim}[fontsize=\small]
+---
+export interface Example {
+  uuid: string;
+}
+---
+\end{Verbatim}
+\end{codepanel}
+\captiontext{Illustrative delimiter repair.}
+\end{column}
+\end{columns}
+\takeaway{A source-structure repair, with existing content and logic retained.}
+\end{frame}
