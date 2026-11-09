@@ -1,0 +1,18 @@
+[
+  {
+    "pr": 191,
+    "file": "bia-astro/pull-requests/pr-191/screenshots/dimensions-before.png",
+    "sha256": "3b59ba80bb328e313bb6790acd7d4e1e288f74df6b265f5efb9330b9e0be65e4",
+    "used": false,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/scientific-image-dimensions/decimal-before-1440.png"
+  },
+  {
+    "pr": 191,
+    "file": "bia-astro/pull-requests/pr-191/screenshots/dimensions-after.png",
+    "sha256": "a0db75827644a3c67227e8cc6d72b139bc1da592e56d2d3bfbd56a2b02523907",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/scientific-image-dimensions/decimal-after-1440.png"
+  }
+]

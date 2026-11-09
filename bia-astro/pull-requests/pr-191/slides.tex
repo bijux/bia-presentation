@@ -1,0 +1,22 @@
+\PR{191}{Read the metadata}{6 OCT 2026}
+\begin{frame}[fragile]{Use scientific notation for physical sizes}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.65\textwidth}
+\begin{codepanel}{Physical image size — S-BIAD1154 review example}
+\begin{Verbatim}[fontsize=\fontsize{9}{12}\selectfont]
+Before
+0.000010 x 0.000010 x 0.0000052 m
+
+After
+1.0e-5 x 1.0e-5 x 5.2e-6 m
+\end{Verbatim}
+\end{codepanel}\vspace{2mm}
+\point{One notation, two significant digits}{Format the original values directly in exponential notation. Keep units and missing-value behaviour.}
+\end{column}
+\begin{column}{.30\textwidth}
+\begin{panel}[left=1mm,right=1mm]\includegraphics[width=\linewidth,viewport=75 1680 360 1900,clip]{bia-astro/pull-requests/pr-191/screenshots/dimensions-after.png}\end{panel}
+\captiontext{Crop from the changed-source image-page review.}
+\end{column}
+\end{columns}
+\captiontext{Display formatting only: pixel dimensions, channel counts, time steps and source data are unchanged.}
+\end{frame}

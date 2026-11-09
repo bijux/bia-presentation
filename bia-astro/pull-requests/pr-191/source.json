@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "808857d90a142ab0dc10c873ec44a2e24a344a76",
+    "body": "BIOM-305 requests scientific notation for physical image and voxel dimensions. Use `toExponential(1)` directly on the original values, giving two significant digits: `0.000012345` now displays as `1.2e-5`.\n\nExtract only the physical-dimension functions into a dependency-free formatting module and re-export the existing public names. Add regression coverage using Node's built-in test runner, with no new dependencies.\n\nThe shared helper serves the standard image page, browse image cards, compact search cards, and search results tables. Preserve `m` and `m/pixel`, axis order, the ` x ` separator, `Unknown`, and existing numeric-one omission and coercion. Zero displays as `0.0e+0`. Pixel sizes, channel and timestep counts, data values, APIs, units, and viewer configuration remain unchanged. Gallery-specific formatters are outside this change.\n\nReal image examples from the default search API:\n\n- S-BIAD1154, image `002b40ab-7904-4e5d-90c1-29ddc6d16e41`: physical size `0.000010 x 0.000010 x 0.0000052 m` becomes `1.0e-5 x 1.0e-5 x 5.2e-6 m`; voxel size remains `4.7e-8 x 4.7e-8 x 2.1e-7 m/pixel`.\n- S-BIAD1201, image `0003c996-7d5d-400d-b10b-f73cf265cebd`: physical size `0.000079 x 0.000079 m` becomes `7.9e-5 x 7.9e-5 m`; voxel size remains `1.5e-7 x 1.5e-7 m/pixel`.\n- S-BIAD1333, image `0051e529-70f6-4933-a706-649cf65b0c8b`: both physical labels remain `Unknown`.\n\nValidation:\n\n- `npm test`: 38 tests pass against the production exports. Covers all three axes, rounding across exponent boundaries, numeric strings, zero, negatives, missing values, exact numeric-one omission, malformed values, and immutable input objects.\n- Extraction commit: 14 characterization tests pass.\n- Source-only `astro check` before and after: 0 errors using a local tsconfig excluding generated artifacts.\n- During the original local verification, default `astro check` before and after was blocked by 28 existing diagnostics at the same locations and with the same codes. That working checkout included local review artifacts and generated JavaScript through its broad tsconfig. This historical diagnostic count does not describe a clean checkout; the clean committed-file snapshot passed the full build below. No unrelated typecheck fixes are included.\n- Production `astro build` before and after: passes with the repository config, a local output/cache override under `artifacts/`, and the Node standalone adapter. The two public files are copied as in the build script.\n- Full `npm run build` in a clean committed-file snapshot: passes, including the default Astro check (0 errors), production build, and both postbuild file copies. `npm test` also passes all 38 tests in that snapshot.\n- Additional local review through the original shared exports: 11,664 physical-dimension cases pass for both extraction equivalence and the scientific-notation policy; 5,832 pixel-dimension cases and six byte-formatting cases remain unchanged. All 47 public export names are preserved.\n- Built image-page browser comparison: 9 before and 9 after checks pass at 1440, 375, and 320 pixels across the three images above. Exact physical strings match the expected output; pixel sizes, channel/timestep counts, voxel text, viewer URL, and OME-Zarr URI match baseline. Metadata containers do not overflow. External viewer navigation and scripts were blocked; actual viewer tile loading is not exercised. Styles, fonts, and images were allowed.\n- Syntax, whitespace, and ordered patch application checks pass; no dependency or lockfile change. Netlify deploy-preview and linkchecker CI results are reported by GitHub after submission and are not part of the local validation above.\n\nThe full `npm run build` pipeline passes in a clean snapshot of the committed files, using the existing installed dependencies. The default Astro check reports zero errors there. The 28 errors recorded in that original working checkout arose from local review artifacts included by its broad tsconfig; no tracked configuration change is needed for this PR.\n\nThe exact image behind the forum's reported literal `0.0000` was not supplied or reproduced. This change addresses consistent notation, without claiming to reconstruct previously rounded measurements. Existing numeric-one omission and invalid-value coercion remain separate input-contract questions.\n\nReview head: `559fd1e41911de9498cc4fb9a8a8680141f6016d` on `fix/BIOM-305-scientific-image-dimensions`. PR base: `BioImage-Archive/BIA-astro` `main` at `808857d90a142ab0dc10c873ec44a2e24a344a76`. Screenshots, raw API responses, logs, and commit patches are local review artifacts and are excluded from the PR.\n\nCommits, in order:\n\n- `1080ff9c2b4b62b10e5de4a6e6b0763cfb46fcfa` \u2014 refactor(image): isolate physical dimension formatters for regression testing\n- `559fd1e41911de9498cc4fb9a8a8680141f6016d` \u2014 fix(image): display physical dimensions in scientific notation\n\nReplaces the closed [PR #182](https://github.com/BioImage-Archive/BIA-astro/pull/182) following deletion of the original fork. The commit sequence is unchanged; earlier review discussion remains available there.\n\n## Validation scope after PR recovery\n\nThe local test, build and browser results above were recorded during preparation of unchanged head `559fd1e41911de9498cc4fb9a8a8680141f6016d`. Recovery preserved those commits; it did not rerun the local checks. Current remote outcomes are available in [this PR's Checks tab](https://github.com/BioImage-Archive/BIA-astro/pull/191/checks).\n\nAt the description audit on 5 October 2026 at 22:16 CEST, the [initial replacement-PR GitHub Actions run](https://github.com/BioImage-Archive/BIA-astro/actions/runs/37366938148) reported `action_required`, with zero jobs executed, and was awaiting maintainer approval. That is not a passed CI run; follow the linked run for its current result.\n\nThe successful Netlify deployment status displayed for this unchanged commit points to a preview from the original submission. It does not confirm deployment of this replacement PR. Confirm that a preview belongs to this PR number and branch head before treating it as the replacement preview.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABZcejgg",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 559fd1e41911de9498cc4fb9a8a8680141f6016d |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ac401a20edc0a00075678f4 |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-191--bia-beta-website.netlify.app](https://deploy-preview-191--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE5MS0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.SaU1h8HmVK7Gpp2cNW7gTrKEgr6m0Sj7j0ME5H75BeQ)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-191--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+        "createdAt": "2026-10-05T20:42:25Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/191#issuecomment-6002549634",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-05T14:52:27Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-05T14:52:27Z",
+        "messageBody": "\u2026 testing",
+        "messageHeadline": "refactor(image): isolate physical dimension formatters for regression\u2026",
+        "oid": "1080ff9c2b4b62b10e5de4a6e6b0763cfb46fcfa"
+      },
+      {
+        "authoredDate": "2026-10-05T14:52:55Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-05T14:52:55Z",
+        "messageBody": "",
+        "messageHeadline": "fix(image): display physical dimensions in scientific notation",
+        "oid": "559fd1e41911de9498cc4fb9a8a8680141f6016d"
+      }
+    ],
+    "files": [
+      {
+        "path": "package.json",
+        "additions": 2,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/SharedJSFunctions.js",
+        "additions": 1,
+        "deletions": 27,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/formatting/physical-dimensions.js",
+        "additions": 27,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/formatting/physical-dimensions.test.mjs",
+        "additions": 79,
+        "deletions": 0,
+        "changeType": "ADDED"
+      }
+    ],
+    "headRefOid": "559fd1e41911de9498cc4fb9a8a8680141f6016d",
+    "mergeCommit": {
+      "oid": "e03b7092efe5ddce45df912f6962feba521c4d38"
+    },
+    "mergedAt": "2026-10-06T09:35:13Z",
+    "number": 191,
+    "state": "MERGED",
+    "title": "fix(image): BIOM-305 display physical dimensions in scientific notation",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/191"
+  },
+  "files": [
+    {
+      "sha": "8b4cb7b2c7ad51b29ab3ee9f28519d52b620fc59",
+      "filename": "package.json",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/559fd1e41911de9498cc4fb9a8a8680141f6016d/package.json",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/559fd1e41911de9498cc4fb9a8a8680141f6016d/package.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/package.json?ref=559fd1e41911de9498cc4fb9a8a8680141f6016d",
+      "patch": "@@ -9,7 +9,8 @@\n     \"preview\": \"astro preview\",\n     \"astro\": \"astro\",\n     \"prod\": \"NODE_ENV=production PORT=8080 HOST=0.0.0.0 node dist/bioimage-archive/server/entry.mjs\",\n-    \"local\": \"astro check && astro build && astro preview\"\n+    \"local\": \"astro check && astro build && astro preview\",\n+    \"test\": \"node --test tests/formatting/*.test.mjs\"\n   },\n   \"dependencies\": {\n     \"@astrojs/check\": \"^0.2.1\","
+    },
+    {
+      "sha": "9a44381ffa02659478453c8d2206034d1b5eef8a",
+      "filename": "src/components/SharedJSFunctions.js",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 27,
+      "changes": 28,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/559fd1e41911de9498cc4fb9a8a8680141f6016d/src%2Fcomponents%2FSharedJSFunctions.js",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/559fd1e41911de9498cc4fb9a8a8680141f6016d/src%2Fcomponents%2FSharedJSFunctions.js",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FSharedJSFunctions.js?ref=559fd1e41911de9498cc4fb9a8a8680141f6016d",
+      "patch": "@@ -265,33 +265,7 @@ export function formatBytes(value, field){\n   return field === \"total_size_in_bytes\"? formatBytesToHumanSize(value) : value\n }\n \n-function formatPhysicalDimension(value, text) {\n-    if (text === \"\" && value !== 1) {\n-        if (value != null) {\n-            return Number(value).toPrecision(2)\n-        } else {\n-            return text\n-        }\n-    } else {\n-        if (value != null && value !== 1) {\n-            return text + \" x \" + Number(value).toPrecision(2)\n-        } else {\n-            return text\n-        }\n-    }\n-}\n-\n-export function formatPhysicalVoxelDimensions(imageRepresentation) {\n-    const fields = [ \"voxel_physical_size_x\", \"voxel_physical_size_y\", \"voxel_physical_size_z\"]\n-    const formattedStr =  fields.reduce((text, field) => formatPhysicalDimension(imageRepresentation[field], text), \"\")\n-    return formattedStr != \"\" ? formattedStr + \" m/pixel\" : 'Unknown'\n-}\n-\n-export function formatPhysicalDimensions(image) {\n-    const fields = [ \"total_physical_size_x\", \"total_physical_size_y\", \"total_physical_size_z\"]\n-    const formattedStr =  fields.reduce((text, field) => formatPhysicalDimension(image[field], text), \"\")\n-    return formattedStr != \"\" ? formattedStr + \" m\" : 'Unknown'\n-}\n+export { formatPhysicalDimensions, formatPhysicalVoxelDimensions } from \"./formatting/physical-dimensions.js\";\n \n \n function formatPixelDimension(value, text) {"
+    },
+    {
+      "sha": "4c5be838eb15106cb4800cbcb9014d62846f900f",
+      "filename": "src/components/formatting/physical-dimensions.js",
+      "status": "added",
+      "additions": 27,
+      "deletions": 0,
+      "changes": 27,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/559fd1e41911de9498cc4fb9a8a8680141f6016d/src%2Fcomponents%2Fformatting%2Fphysical-dimensions.js",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/559fd1e41911de9498cc4fb9a8a8680141f6016d/src%2Fcomponents%2Fformatting%2Fphysical-dimensions.js",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fformatting%2Fphysical-dimensions.js?ref=559fd1e41911de9498cc4fb9a8a8680141f6016d",
+      "patch": "@@ -0,0 +1,27 @@\n+function formatPhysicalDimension(value, text) {\n+    if (text === \"\" && value !== 1) {\n+        if (value != null) {\n+            return Number(value).toExponential(1)\n+        } else {\n+            return text\n+        }\n+    } else {\n+        if (value != null && value !== 1) {\n+            return text + \" x \" + Number(value).toExponential(1)\n+        } else {\n+            return text\n+        }\n+    }\n+}\n+\n+export function formatPhysicalVoxelDimensions(imageRepresentation) {\n+    const fields = [ \"voxel_physical_size_x\", \"voxel_physical_size_y\", \"voxel_physical_size_z\"]\n+    const formattedStr =  fields.reduce((text, field) => formatPhysicalDimension(imageRepresentation[field], text), \"\")\n+    return formattedStr != \"\" ? formattedStr + \" m/pixel\" : 'Unknown'\n+}\n+\n+export function formatPhysicalDimensions(image) {\n+    const fields = [ \"total_physical_size_x\", \"total_physical_size_y\", \"total_physical_size_z\"]\n+    const formattedStr =  fields.reduce((text, field) => formatPhysicalDimension(image[field], text), \"\")\n+    return formattedStr != \"\" ? formattedStr + \" m\" : 'Unknown'\n+}"
+    },
+    {
+      "sha": "76d84ec550d57c00b9f5618718b2c0c88a6dab51",
+      "filename": "tests/formatting/physical-dimensions.test.mjs",
+      "status": "added",
+      "additions": 79,
+      "deletions": 0,
+      "changes": 79,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/559fd1e41911de9498cc4fb9a8a8680141f6016d/tests%2Fformatting%2Fphysical-dimensions.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/559fd1e41911de9498cc4fb9a8a8680141f6016d/tests%2Fformatting%2Fphysical-dimensions.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fformatting%2Fphysical-dimensions.test.mjs?ref=559fd1e41911de9498cc4fb9a8a8680141f6016d",
+      "patch": "@@ -0,0 +1,79 @@\n+import assert from 'node:assert/strict';\n+import { test } from 'node:test';\n+import { formatPhysicalDimensions, formatPhysicalVoxelDimensions } from '../../src/components/formatting/physical-dimensions.js';\n+\n+const formatters = [\n+    { name: 'physical image size', format: formatPhysicalDimensions, prefix: 'total_physical_size_', unit: 'm' },\n+    { name: 'physical voxel size', format: formatPhysicalVoxelDimensions, prefix: 'voxel_physical_size_', unit: 'm/pixel' },\n+];\n+\n+for (const { name, format, prefix, unit } of formatters) {\n+    const dimensions = (x, y, z) => Object.freeze({ [prefix + 'x']: x, [prefix + 'y']: y, [prefix + 'z']: z });\n+\n+    const scalarExamples = [\n+        [0.00001, '1.0e-5'],\n+        [0.000012345, '1.2e-5'],\n+        [0.0000012345, '1.2e-6'],\n+        [0.00000012345, '1.2e-7'],\n+        [0.0012345, '1.2e-3'],\n+        [0.25, '2.5e-1'],\n+        [9.99e-5, '1.0e-4'],\n+        [0, '0.0e+0'],\n+        ['0.000012345', '1.2e-5'],\n+        ['1.2345e-5', '1.2e-5'],\n+        [12.345, '1.2e+1'],\n+        [123456789, '1.2e+8'],\n+    ];\n+\n+    for (const [value, expected] of scalarExamples) {\n+        test(`${name}: formats ${JSON.stringify(value)} as ${expected} on every axis`, () => {\n+            for (const values of [[value, null, null], [null, value, null], [null, null, value]]) {\n+                assert.equal(format(dimensions(...values)), `${expected} ${unit}`);\n+            }\n+        });\n+    }\n+\n+    test(`${name}: formats all axes in order in scientific notation with two significant digits and the unit`, () => {\n+        assert.equal(format(dimensions(1.2345e-5, 2.3456e-5, 3.4567e-5)), `1.2e-5 x 2.3e-5 x 3.5e-5 ${unit}`);\n+    });\n+\n+    test(`${name}: formats a first, middle, or last axis without stray separators`, () => {\n+        for (const values of [[2.5e-8, null, null], [null, 2.5e-8, null], [null, null, 2.5e-8]]) {\n+            assert.equal(format(dimensions(...values)), `2.5e-8 ${unit}`);\n+        }\n+        assert.equal(format(dimensions(null, 2.5e-8, 1e-7)), `2.5e-8 x 1.0e-7 ${unit}`);\n+    });\n+\n+    test(`${name}: keeps missing dimensions unknown`, () => {\n+        for (const values of [[null, null, null], [undefined, undefined, undefined], [1, 1, 1], [null, 1, undefined]]) {\n+            assert.equal(format(dimensions(...values)), 'Unknown');\n+        }\n+        assert.equal(format(Object.freeze({})), 'Unknown');\n+    });\n+\n+    test(`${name}: preserves numeric-one omission and numeric-string coercion`, () => {\n+        assert.equal(format(dimensions(1, 2.5e-8, 1)), `2.5e-8 ${unit}`);\n+        assert.equal(format(dimensions('1', '1.2345e-5', '0.000012345')), `1.0e+0 x 1.2e-5 x 1.2e-5 ${unit}`);\n+    });\n+\n+    test(`${name}: preserves zero and negative measurements`, () => {\n+        assert.equal(format(dimensions(0, -2.5e-8, 0)), `0.0e+0 x -2.5e-8 x 0.0e+0 ${unit}`);\n+    });\n+\n+    test(`${name}: characterizes existing non-finite and malformed input handling`, () => {\n+        assert.equal(format(dimensions('invalid', Infinity, -Infinity)), `NaN x Infinity x -Infinity ${unit}`);\n+        assert.equal(format(dimensions('', false, true)), `0.0e+0 x 0.0e+0 x 1.0e+0 ${unit}`);\n+        assert.equal(format(dimensions(NaN, null, undefined)), `NaN ${unit}`);\n+    });\n+\n+    test(`${name}: ignores unrelated metadata and leaves input values intact`, () => {\n+        const input = Object.freeze({\n+            ...dimensions(2.5e-8, 2.5e-8, 1e-7),\n+            size_x: 1024, size_y: 512, size_z: 1, size_c: 3, size_t: 10,\n+            total_size_in_bytes: 1000,\n+        });\n+        const original = { ...input };\n+        assert.equal(format(input), `2.5e-8 x 2.5e-8 x 1.0e-7 ${unit}`);\n+        assert.deepEqual(input, original);\n+    });\n+}"
+    }
+  ]
+}
