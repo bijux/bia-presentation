@@ -1,0 +1,11 @@
+\PR{189}{Find and reach}{12 OCT 2026}
+\begin{frame}{Show the newest news story first}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}\eyebrow{Before / review capture}\par\vspace{1mm}\includegraphics[width=\linewidth,viewport=0 160 1024 438,clip]{bia-astro/pull-requests/pr-189/screenshots/news-before.png}\end{column}
+\begin{column}{.485\textwidth}\eyebrow{After / review capture}\par\vspace{1mm}\includegraphics[width=\linewidth,viewport=0 160 1024 438,clip]{bia-astro/pull-requests/pr-189/screenshots/news-after.png}\end{column}
+\end{columns}
+\vspace{2mm}
+\point{Sort by the editorial date}{Newest first, with a deterministic tie-break for equal dates. Reject missing or impossible calendar dates.}
+\point{Preserve the carousel}{Keep autoplay, wrapping and manual navigation.}
+\captiontext{Review catalogue; the newest article can change.}
+\end{frame}

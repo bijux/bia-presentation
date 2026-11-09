@@ -1,0 +1,18 @@
+[
+  {
+    "pr": 189,
+    "file": "bia-astro/pull-requests/pr-189/screenshots/news-before.png",
+    "sha256": "c94b91b0827d02298491143c5b31a0118751a85326dd3a5c3633fe1980b13ac1",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/news-date-order/before-1440.png"
+  },
+  {
+    "pr": 189,
+    "file": "bia-astro/pull-requests/pr-189/screenshots/news-after.png",
+    "sha256": "6179ec7f84efba5b85a74fd62cacab1b68b9949ecc6f5dc3559583a9e34bac80",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/news-date-order/after-1440.png"
+  }
+]

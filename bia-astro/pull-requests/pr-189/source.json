@@ -1,0 +1,293 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "e03b7092efe5ddce45df912f6962feba521c4d38",
+    "body": "The homepage now orders news by publication date, newest first, and initializes the slideshow at index `0`, so the latest article appears immediately.\n\nIssue: [BIOIM-266](https://embl.atlassian.net/browse/BIOIM-266)\n\nReplaces [PR #183](https://github.com/BioImage-Archive/BIA-astro/pull/183) after deletion of the original fork. Its earlier discussion remains available there.\n\n## Behavior and date contract\n\n- Sort the collection on the server before rendering; preserve article objects, content, links and authored date labels.\n- Parse the existing `D Month YYYY` format explicitly, allowing a padded day. The content schema and ordering helper share validation of real Gregorian dates, including century leap-year rules.\n- Break equal-date ties by ascending entry ID using code-unit comparison. Sorting returns a new array without mutating the collection or its entries.\n- Reject missing, malformed and impossible dates with article/field identification, including invalid singletons.\n- Keep future-dated articles included. Preserve five-second autoplay, next/previous wrapping and pausing after manual navigation.\n\nFor the four current articles, DOM order is 12 January 2026 \u2192 13 October 2025 \u2192 17 September 2025 \u2192 2 November 2023. The first slide is 12 January 2026. Production derives this order from collection dates; the article count is not hardcoded.\n\n## Reviewer feedback addressed\n\n- **Fixture cleanup:** register a per-test teardown immediately after creating each isolated build root, before setup. Remove that root and its build/cache files after passing or failing tests. Dependency symlinks are removed with the fixture; the shared dependency directory and historical review evidence are preserved. Failed build output remains in assertion messages.\n- **Focused tests:** reduce the news suite from 77 tests to 16: eight date/ordering tests, five slideshow tests and three real Astro builds. Table-driven checks retain month mapping, padded days, year boundaries, leap rules, invalid types/formats/calendar dates and trailing-newline rejection. Ordering tests retain deterministic ties, non-mutation, entry/render identity, future dates, and empty/valid-invalid singletons.\n- **Integration coverage:** retain one valid collection/schema/component build with tied and future-dated articles, one impossible-date rejection and one missing-required-date rejection. Other invalid variants are covered by the shared-parser unit tests. Empty/single-item navigation remains in the slideshow tests.\n- **Default test command:** `npm test` runs `node --test \"tests/**/*.test.mjs\"`, covering all four test files on this branch: formatting and news. The quoted, scoped pattern avoids discovering generated fixtures under `artifacts/`. `npm run test:news` remains available for focused execution.\n\nExhaustive permutation generation, the `Promise.all` library-behavior test and four timezone subprocesses are removed. The parser produces a numeric calendar key without a Date/timezone API. The suite concentrates on this feature's observable behavior and important validation boundaries.\n\nThe PR's existing `news-tests` CI job continues to run the focused command on Node 22. This reviewer response changes `package.json` and the three news test files. Production source, dependencies, lockfile and CI/deployment configuration are unchanged by that response.\n\n## Local validation \u2014 8 October 2026\n\n- `npm test`: **54 tests passed** (38 formatting and 16 news); zero failures, skips or cancellations.\n- `npm run test:news`: **16 tests passed**; zero failures, skips or cancellations. Both commands also passed when run concurrently, with distinct isolated fixtures.\n- Three native Astro fixture builds satisfy their expected assertions: valid ordered rendering, impossible-date rejection, missing-date rejection. No new fixture directories remain after the commands; the 50 historical artifact entries are unchanged.\n- Isolated failure probes exercise the actual teardown registration with a deliberate assertion failure and a deliberate setup failure. Both fail as intended and leave zero fixture directories, while shared dependencies remain intact.\n- Default Astro source check in a clean snapshot: **119 files, zero errors/warnings**, 185 existing hints. Snapshot files match the proposed tracked inputs.\n- A native Astro News fixture build and browser checks pass at 1440 and 375 CSS pixels for date order, newest initial visibility, full forward cycle and backward wrapping, with zero page-script errors. This is an isolated News component check; the full homepage/production build and broader interactions were not rerun for the test-only response.\n- Whitespace checks pass. No dependencies were installed or changed for this response; installed application dependencies were reused. Local checks ran on Node 24; remote CI for the pushed head is tracked separately in this PR\u2019s Checks tab.\n\n## Review state\n\nBranch: `fix/BIOIM-266-news-date-order` \u2192 `BioImage-Archive/BIA-astro/main`.\n\nReview head: `70c01a40ae9100e0633e5499f55b6098196c6df3`. The reviewer response adds these two commits above `7565e8d`, in order:\n\n1. `e3e5d57` \u2014 `test(news): simplify regression coverage and clean build fixtures`\n2. `70c01a4` \u2014 `test(quality): run all versioned suites through npm test`\n\nBoth commits are pushed to this PR\u2019s branch. The local working tree is clean. Local checks above match this review head. Earlier successful GitHub/Netlify results apply to `7565e8d`; follow [the Checks tab](https://github.com/BioImage-Archive/BIA-astro/pull/189/checks) for results on the new head. Existing review requests still require reviewer confirmation.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABZcPuMg",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 70c01a40ae9100e0633e5499f55b6098196c6df3 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ac7fb951e467b0007d52e2c |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-189--bia-beta-website.netlify.app](https://deploy-preview-189--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE4OS0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.UTE_urC-mHQm72J_HlVvHpRTRodHiCK31T61gxp39Rk)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-189--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+        "createdAt": "2026-10-05T20:25:54Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/189#issuecomment-6002306610",
+        "viewerDidAuthor": false
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABZ7JZIQ",
+        "author": {
+          "login": "tzulueta"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "LGTM! Happy for you to merge after Tushar approves",
+        "createdAt": "2026-10-07T09:07:33Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/189#issuecomment-6034708769",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-05T16:37:31Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-05T16:37:31Z",
+        "messageBody": "",
+        "messageHeadline": "feat(news): validate calendar dates and define chronological ordering",
+        "oid": "60efa874c1bf0969e9f9244bdae41c6fdb71a78e"
+      },
+      {
+        "authoredDate": "2026-10-05T16:38:08Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-05T16:38:08Z",
+        "messageBody": "",
+        "messageHeadline": "fix(home): show news in date order starting with the newest article",
+        "oid": "23080aeb65cf180af4ea55f2e7539478732aadbc"
+      },
+      {
+        "authoredDate": "2026-10-05T16:38:55Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-05T16:38:55Z",
+        "messageBody": "",
+        "messageHeadline": "ci(news): run news regression tests on pull requests",
+        "oid": "469013f1212f5f3d8c2269af527f438e468ba24d"
+      },
+      {
+        "authoredDate": "2026-10-06T10:06:54Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-06T10:06:54Z",
+        "messageBody": "Merge the latest main changes and resolve the package.json conflict.\nRetain both formatting and news test commands.\nPreserve date validation, newest-first ordering and index-zero initialization.",
+        "messageHeadline": "fix(home): reconcile BIOIM-266 news tests with main",
+        "oid": "7565e8ddedcf1b1f70198daadfee25cdc2b8fe1e"
+      },
+      {
+        "authoredDate": "2026-10-08T20:20:01Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-08T20:20:01Z",
+        "messageBody": "",
+        "messageHeadline": "test(news): simplify regression coverage and clean build fixtures",
+        "oid": "e3e5d57ae07262c5ce8fa0af3213cd12a6c98367"
+      },
+      {
+        "authoredDate": "2026-10-08T20:21:37Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-08T20:21:37Z",
+        "messageBody": "",
+        "messageHeadline": "test(quality): run all versioned suites through npm test",
+        "oid": "70c01a40ae9100e0633e5499f55b6098196c6df3"
+      }
+    ],
+    "files": [
+      {
+        "path": ".github/workflows/basic_checks.yaml",
+        "additions": 15,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "package.json",
+        "additions": 2,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/News.astro",
+        "additions": 4,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/content/config.ts",
+        "additions": 6,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/news/article-order.mjs",
+        "additions": 59,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/news/article-order.test.mjs",
+        "additions": 97,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/news/content-validation.test.mjs",
+        "additions": 106,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/news/slideshow.test.mjs",
+        "additions": 97,
+        "deletions": 0,
+        "changeType": "ADDED"
+      }
+    ],
+    "headRefOid": "70c01a40ae9100e0633e5499f55b6098196c6df3",
+    "mergeCommit": {
+      "oid": "9ab5aaadb4acacfbc8022b6d97991782ef722600"
+    },
+    "mergedAt": "2026-10-12T14:11:54Z",
+    "number": 189,
+    "state": "MERGED",
+    "title": "fix(home): BIOIM-266 order news from newest to oldest",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/189"
+  },
+  "files": [
+    {
+      "sha": "114e3283a9bd58831780671485eb8806667a46bb",
+      "filename": ".github/workflows/basic_checks.yaml",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 0,
+      "changes": 15,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/70c01a40ae9100e0633e5499f55b6098196c6df3/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/70c01a40ae9100e0633e5499f55b6098196c6df3/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/.github%2Fworkflows%2Fbasic_checks.yaml?ref=70c01a40ae9100e0633e5499f55b6098196c6df3",
+      "patch": "@@ -8,6 +8,21 @@ env:\n   site_name: bia-beta-website # remainder added by netlify\n \n jobs:\n+  news-tests:\n+    runs-on: ubuntu-latest\n+    permissions:\n+      contents: read\n+    steps:\n+      - uses: actions/checkout@v6\n+        with:\n+          persist-credentials: false\n+      - uses: actions/setup-node@v6\n+        with:\n+          node-version: 22\n+          cache: npm\n+      - run: npm ci\n+      - run: npm run test:news\n+\n   wait-for-deploy:\n     runs-on: ubuntu-latest\n     steps:"
+    },
+    {
+      "sha": "a013d9615362a6f6f1860231bafd78c6370e8281",
+      "filename": "package.json",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/70c01a40ae9100e0633e5499f55b6098196c6df3/package.json",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/70c01a40ae9100e0633e5499f55b6098196c6df3/package.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/package.json?ref=70c01a40ae9100e0633e5499f55b6098196c6df3",
+      "patch": "@@ -10,7 +10,8 @@\n     \"astro\": \"astro\",\n     \"prod\": \"NODE_ENV=production PORT=8080 HOST=0.0.0.0 node dist/bioimage-archive/server/entry.mjs\",\n     \"local\": \"astro check && astro build && astro preview\",\n-    \"test\": \"node --test tests/formatting/*.test.mjs\"\n+    \"test\": \"node --test \\\"tests/**/*.test.mjs\\\"\",\n+    \"test:news\": \"node --test tests/news/*.test.mjs\"\n   },\n   \"dependencies\": {\n     \"@astrojs/check\": \"^0.2.1\","
+    },
+    {
+      "sha": "d5e445a88556d47ec719ea04ee2212a3f4040157",
+      "filename": "src/components/News.astro",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "changes": 7,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/70c01a40ae9100e0633e5499f55b6098196c6df3/src%2Fcomponents%2FNews.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/70c01a40ae9100e0633e5499f55b6098196c6df3/src%2Fcomponents%2FNews.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FNews.astro?ref=70c01a40ae9100e0633e5499f55b6098196c6df3",
+      "patch": "@@ -1,6 +1,7 @@\n ---\n import { getCollection } from \"astro:content\";\n-const items = await getCollection(\"news_articles\");\n+import { sortNewsByDate } from \"../news/article-order.mjs\";\n+const items = sortNewsByDate(await getCollection(\"news_articles\"));\n \n ---\n \n@@ -99,7 +100,7 @@ const items = await getCollection(\"news_articles\");\n   };\n \n   // init\n-  renderSlide(1);\n+  renderSlide(0);\n   startAutoplay();\n </script>\n \n@@ -174,4 +175,4 @@ const items = await getCollection(\"news_articles\");\n   }\n }\n \n-</style>\n\\ No newline at end of file\n+</style>"
+    },
+    {
+      "sha": "d632bca091797f526cb84aad1d61163d9a372f1b",
+      "filename": "src/content/config.ts",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 2,
+      "changes": 8,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/70c01a40ae9100e0633e5499f55b6098196c6df3/src%2Fcontent%2Fconfig.ts",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/70c01a40ae9100e0633e5499f55b6098196c6df3/src%2Fcontent%2Fconfig.ts",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcontent%2Fconfig.ts?ref=70c01a40ae9100e0633e5499f55b6098196c6df3",
+      "patch": "@@ -1,5 +1,6 @@\n // 1. Import utilities from `astro:content`\n import { defineCollection, z } from 'astro:content';\n+import { articleDateKey } from '../news/article-order.mjs';\n // 2. Define your collection(s)\n const case_studiesCollection = defineCollection({ \n     type: 'content',\n@@ -17,7 +18,10 @@ const newsCollection = defineCollection({\n         cover: image(),\n         imageAlt: z.string(),\n         figureLink: z.string(),\n-        articleDate: z.string(),\n+        articleDate: z.string().refine(\n+            (value) => articleDateKey(value) !== null,\n+            { message: 'Expected a real date in D Month YYYY format, e.g. 12 January 2026.' },\n+        ),\n       }),\n     });\n \n@@ -47,4 +51,4 @@ export const collections = {\n   news_articles: newsCollection,\n   announcements: announcementCollection,\n   contributors: contributorCollection\n-};\n\\ No newline at end of file\n+};"
+    },
+    {
+      "sha": "d0d180b785e0f2ffbcf3355ad3c4dc4c05602734",
+      "filename": "src/news/article-order.mjs",
+      "status": "added",
+      "additions": 59,
+      "deletions": 0,
+      "changes": 59,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/70c01a40ae9100e0633e5499f55b6098196c6df3/src%2Fnews%2Farticle-order.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/70c01a40ae9100e0633e5499f55b6098196c6df3/src%2Fnews%2Farticle-order.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fnews%2Farticle-order.mjs?ref=70c01a40ae9100e0633e5499f55b6098196c6df3",
+      "patch": "@@ -0,0 +1,59 @@\n+const MONTH_NAMES = [\n+  \"January\", \"February\", \"March\", \"April\", \"May\", \"June\",\n+  \"July\", \"August\", \"September\", \"October\", \"November\", \"December\",\n+];\n+\n+/**\n+ * Parse the existing editorial format, e.g. \"12 January 2026\".\n+ * No implementation-dependent Date parsing or timezone conversion is involved.\n+ * @param {unknown} value\n+ * @returns {number | null} YYYYMMDD sort key, or null for an invalid date.\n+ */\n+export function articleDateKey(value) {\n+  if (typeof value !== \"string\") return null;\n+  const match = /^(\\d{1,2}) ([A-Za-z]+) (\\d{4})$/.exec(value);\n+  if (!match || match[0] !== value) return null;\n+\n+  const day = Number(match[1]);\n+  const month = MONTH_NAMES.indexOf(match[2]) + 1;\n+  const year = Number(match[3]);\n+  if (month === 0 || year === 0) return null;\n+\n+  const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);\n+  const daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\n+  if (day < 1 || day > daysInMonth[month - 1]) return null;\n+\n+  return year * 10000 + month * 100 + day;\n+}\n+\n+/**\n+ * Return a new array, newest first, with an entry-ID tie-breaker.\n+ * Entry objects are retained unchanged, including Astro's render() method.\n+ * Validate every entry before sorting, including a one-entry collection.\n+ * @template {{id: string, data: {articleDate?: unknown}}} T\n+ * @param {readonly T[]} entries Astro collection entries with unique IDs.\n+ * @returns {T[]}\n+ */\n+export function sortNewsByDate(entries) {\n+  return entries\n+    .map((entry) => {\n+      const key = articleDateKey(entry.data.articleDate);\n+      if (key === null) {\n+        throw new Error(\n+          `Invalid articleDate for news entry ${JSON.stringify(entry.id)}: ` +\n+          `${JSON.stringify(entry.data.articleDate)}. Expected a real date ` +\n+          'in \"D Month YYYY\" format, for example \"12 January 2026\".',\n+        );\n+      }\n+      return { entry, key };\n+    })\n+    .sort((a, b) => {\n+      const byDate = b.key - a.key;\n+      if (byDate !== 0) return byDate;\n+      // Explicit code-unit comparison avoids depending on the host's locale.\n+      if (a.entry.id < b.entry.id) return -1;\n+      if (a.entry.id > b.entry.id) return 1;\n+      return 0;\n+    })\n+    .map(({ entry }) => entry);\n+}"
+    },
+    {
+      "sha": "fd452dc2f6470fa5a308f7783e4dec7854b358c3",
+      "filename": "tests/news/article-order.test.mjs",
+      "status": "added",
+      "additions": 97,
+      "deletions": 0,
+      "changes": 97,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/70c01a40ae9100e0633e5499f55b6098196c6df3/tests%2Fnews%2Farticle-order.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/70c01a40ae9100e0633e5499f55b6098196c6df3/tests%2Fnews%2Farticle-order.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fnews%2Farticle-order.test.mjs?ref=70c01a40ae9100e0633e5499f55b6098196c6df3",
+      "patch": "@@ -0,0 +1,97 @@\n+import assert from \"node:assert/strict\";\n+import test from \"node:test\";\n+import { articleDateKey, sortNewsByDate } from \"../../src/news/article-order.mjs\";\n+\n+// Entry IDs deliberately differ from date order to catch filename-based sorting.\n+const exampleEntries = [\n+  { id: \"microscopy-access\", data: { articleDate: \"2 November 2023\" } },\n+  { id: \"ai-analysis\", data: { articleDate: \"13 October 2025\" } },\n+  { id: \"ai4life\", data: { articleDate: \"17 September 2025\" } },\n+  { id: \"elixir\", data: { articleDate: \"12 January 2026\" } },\n+];\n+const expected = [\"elixir\", \"ai-analysis\", \"ai4life\", \"microscopy-access\"];\n+const ids = (entries) => entries.map((entry) => entry.id);\n+const item = (id, articleDate) => ({ id, data: { articleDate } });\n+\n+const months = [\n+  \"January\", \"February\", \"March\", \"April\", \"May\", \"June\",\n+  \"July\", \"August\", \"September\", \"October\", \"November\", \"December\",\n+];\n+test(\"parses full English months, padded days and four-digit year boundaries\", () => {\n+  for (const [index, month] of months.entries()) {\n+    assert.equal(articleDateKey(`1 ${month} 2026`), 20260001 + (index + 1) * 100);\n+  }\n+  assert.equal(articleDateKey(\"02 November 2023\"), articleDateKey(\"2 November 2023\"));\n+  assert.equal(articleDateKey(\"1 January 0001\"), 10101);\n+  assert.equal(articleDateKey(\"31 December 9999\"), 99991231);\n+});\n+\n+test(\"validates leap years, including Gregorian century rules\", () => {\n+  assert.equal(articleDateKey(\"29 February 2024\"), 20240229);\n+  assert.equal(articleDateKey(\"29 February 2000\"), 20000229);\n+  assert.equal(articleDateKey(\"29 February 2025\"), null);\n+  assert.equal(articleDateKey(\"29 February 1900\"), null);\n+  assert.equal(articleDateKey(\"29 February 2100\"), null);\n+});\n+\n+test(\"rejects missing, non-string, malformed and impossible dates\", () => {\n+  const invalidValues = [\n+    undefined, null, 20260112, {}, \"\", \"not a date\",\n+    \"0 January 2026\", \"32 January 2026\", \"31 April 2026\", \"30 February 2024\",\n+    \"1 Foo 2026\", \"1 january 2026\", \"1 Jan 2026\", \"1 January 0000\",\n+    \"1 January 26\", \"1 January 10000\", \"2026-01-12\",\n+    \" 12 January 2026\", \"12 January 2026 \", \"12  January 2026\",\n+    \"12 January 2026\\n\", \"12 January 2026\\r\\n\",\n+  ];\n+  for (const value of invalidValues) {\n+    assert.equal(articleDateKey(value), null, `Unexpected valid date: ${JSON.stringify(value)}`);\n+  }\n+});\n+\n+test(\"orders shuffled dates newest first across days, months and years\", () => {\n+  const input = [...exampleEntries, item(\"day-two\", \"2 January 2026\"), item(\"day-ten\", \"10 January 2026\")];\n+  assert.deepEqual(ids(sortNewsByDate(input)), [\n+    \"elixir\", \"day-ten\", \"day-two\", \"ai-analysis\", \"ai4life\", \"microscopy-access\",\n+  ]);\n+});\n+\n+test(\"same-day IDs have deterministic code-unit order despite input order\", () => {\n+  const input = [\"\u00e9clair\", \"alpha\", \"Zeta\"].map((id) => item(id, \"12 January 2026\"));\n+  assert.deepEqual(ids(sortNewsByDate(input)), [\"Zeta\", \"alpha\", \"\u00e9clair\"]);\n+  assert.deepEqual(ids(sortNewsByDate([...input].reverse())), [\"Zeta\", \"alpha\", \"\u00e9clair\"]);\n+});\n+\n+test(\"does not mutate the input array, dates, entries or render methods\", () => {\n+  const render = async () => \"content\";\n+  const input = Object.freeze(exampleEntries.map((entry) => Object.freeze({\n+    ...entry, data: Object.freeze({ ...entry.data }), render,\n+  })));\n+  const before = ids(input);\n+  const output = sortNewsByDate(input);\n+  assert.notEqual(output, input);\n+  assert.deepEqual(ids(output), expected);\n+  assert.deepEqual(ids(input), before);\n+  for (const result of output) {\n+    assert.equal(result, input.find((entry) => entry.id === result.id));\n+    assert.equal(result.render, render);\n+  }\n+});\n+\n+test(\"empty and singleton collections retain their contracts and validate dates\", () => {\n+  const input = [];\n+  const output = sortNewsByDate(input);\n+  assert.deepEqual(output, []);\n+  assert.notEqual(output, input);\n+  assert.equal(sortNewsByDate([exampleEntries[0]])[0], exampleEntries[0]);\n+  assert.throws(() => sortNewsByDate([item(\"bad-entry\", \"31 February 2026\")]),\n+    /Invalid articleDate for news entry \"bad-entry\"/);\n+  assert.throws(() => sortNewsByDate([{ id: \"missing-date\", data: {} }]),\n+    /Invalid articleDate for news entry \"missing-date\"/);\n+});\n+\n+test(\"sorting does not introduce scheduled-publication filtering\", () => {\n+  const input = [...exampleEntries, item(\"future\", \"1 January 2099\")];\n+  const output = sortNewsByDate(input);\n+  assert.equal(output.length, input.length);\n+  assert.equal(output[0].id, \"future\");\n+});"
+    },
+    {
+      "sha": "0682cb9c04c769df9ddcf41e196d520e7bd69a94",
+      "filename": "tests/news/content-validation.test.mjs",
+      "status": "added",
+      "additions": 106,
+      "deletions": 0,
+      "changes": 106,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/70c01a40ae9100e0633e5499f55b6098196c6df3/tests%2Fnews%2Fcontent-validation.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/70c01a40ae9100e0633e5499f55b6098196c6df3/tests%2Fnews%2Fcontent-validation.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fnews%2Fcontent-validation.test.mjs?ref=70c01a40ae9100e0633e5499f55b6098196c6df3",
+      "patch": "@@ -0,0 +1,106 @@\n+import assert from \"node:assert/strict\";\n+import test from \"node:test\";\n+import { spawn } from \"node:child_process\";\n+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from \"node:fs/promises\";\n+import { join } from \"node:path\";\n+import { fileURLToPath } from \"node:url\";\n+import { sortNewsByDate } from \"../../src/news/article-order.mjs\";\n+\n+const repository = fileURLToPath(new URL(\"../../\", import.meta.url));\n+const evidence = join(repository, \"artifacts/news-date-order/content-validation\");\n+await mkdir(evidence, { recursive: true });\n+const originals = await readdir(join(repository, \"src/content/news_articles\"));\n+const template = await readFile(join(repository, \"src/content/news_articles\", originals[0]), \"utf8\");\n+\n+async function fixture(t) {\n+  const root = await mkdtemp(join(evidence, \"articles-\"));\n+  // Register before setup so assertion and setup failures also release this fixture.\n+  t.after(() => rm(root, { recursive: true, force: true }));\n+  for (const directory of [\"src/content/news_articles\", \"src/news\", \"src/components\", \"src/pages\", \"src/assets/bioimage-archive\"]) {\n+    await mkdir(join(root, directory), { recursive: true });\n+  }\n+  for (const path of [\"src/content/config.ts\", \"src/news/article-order.mjs\", \"src/components/News.astro\"]) {\n+    await copyFile(join(repository, path), join(root, path));\n+  }\n+  for (const name of originals) {\n+    const text = await readFile(join(repository, \"src/content/news_articles\", name), \"utf8\");\n+    const cover = /^cover: \\.\\.\\/\\.\\.\\/assets\\/bioimage-archive\\/(.+)$/m.exec(text)[1];\n+    await copyFile(join(repository, \"src/assets/bioimage-archive\", cover), join(root, \"src/assets/bioimage-archive\", cover));\n+  }\n+  await symlink(join(repository, \"node_modules\"), join(root, \"node_modules\"), \"dir\");\n+  await writeFile(join(root, \"package.json\"), '{\"type\":\"module\"}\\n');\n+  await writeFile(join(root, \"astro.config.mjs\"), `import { defineConfig } from 'astro/config';\n+export default defineConfig({ outDir: './build', cacheDir: './cache', vite: { cacheDir: './vite-cache' } });\\n`);\n+  await writeFile(join(root, \"src/pages/index.astro\"), `---\n+import News from \"../components/News.astro\";\n+import { getCollection } from \"astro:content\";\n+const entries = await getCollection(\"news_articles\");\n+const inventory = entries.map(({ id, data }) => ({ id, data: { articleDate: data.articleDate } }));\n+---\n+<html><body><script id=\"article-inventory\" type=\"application/json\" set:html={JSON.stringify(inventory)} /><News /></body></html>\\n`);\n+  return root;\n+}\n+\n+async function build(root) {\n+  const result = await new Promise((resolve, reject) => {\n+    const child = spawn(process.execPath, [join(repository, \"node_modules/astro/astro.js\"), \"build\"], {\n+      cwd: root,\n+      env: { ...process.env, ASTRO_TELEMETRY_DISABLED: \"1\", NO_COLOR: \"1\" },\n+      timeout: 60000,\n+    });\n+    let log = \"\";\n+    child.stdout.on(\"data\", chunk => { log += chunk; });\n+    child.stderr.on(\"data\", chunk => { log += chunk; });\n+    child.on(\"error\", reject);\n+    child.on(\"close\", (status, signal) => resolve({ status, signal, log }));\n+  });\n+  return result;\n+}\n+\n+function authored(date, title) {\n+  return template.replace(/^articleDate:.*$/m, `articleDate: ${JSON.stringify(date)}`).replace(/^title:.*$/m, `title: ${title}`);\n+}\n+\n+test(\"actual collection, schema and component retain every article in date/ID order\", async (t) => {\n+  const root = await fixture(t);\n+  for (const name of originals) {\n+    await copyFile(join(repository, \"src/content/news_articles\", name), join(root, \"src/content/news_articles\", name));\n+  }\n+  for (const [name, date, title] of [\n+    [\"tie-z.md\", \"12 January 2026\", \"Tied article Z\"],\n+    [\"tie-a.md\", \"12 January 2026\", \"Tied article A\"],\n+    [\"future.md\", \"1 January 2099\", \"Future article\"],\n+  ]) {\n+    await writeFile(join(root, \"src/content/news_articles\", name), authored(date, title));\n+  }\n+  const result = await build(root);\n+  assert.equal(result.status, 0, result.log);\n+  const html = await readFile(join(root, \"build/index.html\"), \"utf8\");\n+  // Helper unit tests define chronology; this check verifies the real collection-to-render wiring.\n+  const inventory = JSON.parse(/<script id=\"article-inventory\"[^>]*>(.*?)<\\/script>/.exec(html)[1]);\n+  const dates = [...html.matchAll(/<p class=\"vf-summary__date\"[^>]*>(.*?)<\\/p>/g)].map(match => match[1]);\n+  assert.deepEqual(dates, sortNewsByDate(inventory).map(entry => entry.data.articleDate));\n+  assert.ok(dates.includes(\"1 January 2099\"));\n+  const titles = [...html.matchAll(/<h3 class=\"vf-summary__title\"[^>]*>(.*?)<\\/h3>/g)].map(match => match[1]);\n+  assert.ok(titles.includes(\"Tied article A\") && titles.includes(\"Tied article Z\"));\n+  assert.ok(titles.indexOf(\"Tied article A\") < titles.indexOf(\"Tied article Z\"));\n+  assert.equal((html.match(/class=\"vf-summary vf-summary--news news-article fade\"/g) || []).length, originals.length + 3);\n+});\n+\n+for (const [name, date] of [\n+  [\"impossible day\", \"31 February 2026\"],\n+  [\"missing date\", undefined],\n+]) {\n+  test(`Astro rejects an identifiable article with ${name}`, async (t) => {\n+    const root = await fixture(t);\n+    const text = date === undefined ? template.replace(/^articleDate:.*\\n/m, \"\") : authored(date, \"Invalid date article\");\n+    await writeFile(join(root, \"src/content/news_articles/invalid-date.md\"), text);\n+    const result = await build(root);\n+    assert.notEqual(result.status, 0, \"Invalid authored content must prevent publication\");\n+    assert.equal(result.signal, null, result.log);\n+    assert.match(result.log, /invalid-date/);\n+    assert.match(result.log, /articleDate/);\n+    assert.match(result.log, /InvalidContentEntryDataError/);\n+    if (typeof date === \"string\") assert.match(result.log, /Expected a real date in D Month YYYY format/);\n+  });\n+}"
+    },
+    {
+      "sha": "b649a708a4ee6a57efe936129fe5182a72d7ada1",
+      "filename": "tests/news/slideshow.test.mjs",
+      "status": "added",
+      "additions": 97,
+      "deletions": 0,
+      "changes": 97,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/70c01a40ae9100e0633e5499f55b6098196c6df3/tests%2Fnews%2Fslideshow.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/70c01a40ae9100e0633e5499f55b6098196c6df3/tests%2Fnews%2Fslideshow.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fnews%2Fslideshow.test.mjs?ref=70c01a40ae9100e0633e5499f55b6098196c6df3",
+      "patch": "@@ -0,0 +1,97 @@\n+import assert from \"node:assert/strict\";\n+import test from \"node:test\";\n+import { readFile } from \"node:fs/promises\";\n+import vm from \"node:vm\";\n+\n+// Execute the component's own slideshow logic with controlled DOM and timer inputs.\n+const sourceUrl = new URL(\"../../src/components/News.astro\", import.meta.url);\n+let source;\n+try {\n+  source = await readFile(sourceUrl, \"utf8\");\n+} catch (error) {\n+  throw new Error(\"The news component source is required to verify its actual inline slideshow script.\", { cause: error });\n+}\n+const scripts = [...source.matchAll(/<script\\s+type=[\"']module[\"']\\s*>([\\s\\S]*?)<\\/script>/g)];\n+assert.equal(scripts.length, 1,\n+  \"Expected one inline module script; changes to the component script require adapting this harness.\");\n+const clientScript = scripts[0][1];\n+\n+function createHarness(count) {\n+  const slides = Array.from({ length: count }, () => ({ style: { display: \"\" } }));\n+  const intervals = new Map();\n+  let nextTimer = 0;\n+  const window = {\n+    setInterval(callback, delay) {\n+      const id = ++nextTimer;\n+      intervals.set(id, { callback, delay });\n+      return id;\n+    },\n+  };\n+  const clearInterval = (id) => intervals.delete(id);\n+  window.clearInterval = clearInterval;\n+  const context = vm.createContext({\n+    window, clearInterval,\n+    document: {\n+      getElementsByClassName(name) {\n+        assert.equal(name, \"news-article\");\n+        return slides;\n+      },\n+    },\n+  });\n+  new vm.Script('\"use strict\";\\n' + clientScript, { filename: \"News.astro inline script\" })\n+    .runInContext(context, { timeout: 1000 });\n+  return {\n+    window, intervals,\n+    visible() { return slides.flatMap((slide, index) => slide.style.display === \"block\" ? [index] : []); },\n+    tick() { for (const { callback } of [...intervals.values()]) callback(); },\n+  };\n+}\n+\n+test(\"initializes the newest, zero-indexed slide before autoplay\", () => {\n+  assert.deepEqual(createHarness(4).visible(), [0]);\n+});\n+\n+test(\"next and previous traverse the collection and wrap in both directions\", () => {\n+  const app = createHarness(4);\n+  for (const index of [1, 2, 3, 0]) {\n+    app.window.nextNewsSlide();\n+    assert.deepEqual(app.visible(), [index]);\n+  }\n+  for (const index of [3, 2, 1, 0]) {\n+    app.window.prevNewsSlide();\n+    assert.deepEqual(app.visible(), [index]);\n+  }\n+});\n+\n+test(\"five-second autoplay advances, and either arrow pauses it\", () => {\n+  for (const navigate of [\"nextNewsSlide\", \"prevNewsSlide\"]) {\n+    const app = createHarness(4);\n+    assert.equal(app.intervals.size, 1);\n+    assert.equal([...app.intervals.values()][0].delay, 5000);\n+    app.tick();\n+    assert.deepEqual(app.visible(), [1]);\n+    app.window[navigate]();\n+    assert.deepEqual(app.visible(), navigate === \"nextNewsSlide\" ? [2] : [0]);\n+    assert.equal(app.intervals.size, 0);\n+    const selected = app.visible();\n+    app.tick();\n+    assert.deepEqual(app.visible(), selected);\n+  }\n+});\n+\n+test(\"a one-item collection remains usable without changing selection\", () => {\n+  const app = createHarness(1);\n+  assert.deepEqual(app.visible(), [0]);\n+  app.tick();\n+  app.window.nextNewsSlide();\n+  app.window.prevNewsSlide();\n+  assert.deepEqual(app.visible(), [0]);\n+});\n+\n+test(\"an empty collection does not throw during initialization or navigation\", () => {\n+  const app = createHarness(0);\n+  app.tick();\n+  app.window.nextNewsSlide();\n+  app.window.prevNewsSlide();\n+  assert.deepEqual(app.visible(), []);\n+});"
+    }
+  ]
+}
