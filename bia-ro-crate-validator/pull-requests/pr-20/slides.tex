@@ -1,0 +1,48 @@
+\reviewcontext
+\begin{frame}{Preserve a link when metadata is rebuilt}
+\begin{panel}\eyebrow{Illustrative metadata}\par\vspace{1mm}\texttt{"author": "urn:person:alice"}\end{panel}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}\begin{panel}[colback=Rose]\eyebrow{If the context loses its link setting}\par\small The value is read as the text ``urn:person:alice''. The connection to Alice's metadata is lost.\end{panel}\end{column}
+\begin{column}{.485\textwidth}\begin{panel}[colback=Mint]\eyebrow{With the setting preserved}\par\small The value remains a reference to the record identified by \texttt{urn:person:alice}.\end{panel}\end{column}
+\end{columns}
+\captiontext{A context tells JSON-LD whether this string is a reference or literal text. This is a context example, not a complete submission.}
+\end{frame}
+
+\begin{frame}{Use the field name written into JSON}
+\begin{panel}
+\begin{tabular}{@{}L{.49\linewidth}L{.41\linewidth}@{}}
+Name used inside Python & \texttt{target}\\[3mm]
+Name written into JSON & \texttt{destination}\\[3mm]
+Name the generated context must describe & \texttt{destination}
+\end{tabular}
+\end{panel}
+\vspace{2mm}
+\point{The problem}{A context for the internal name does not explain a differently named field in the output.}
+\point{The change}{Respect aliases and excluded fields; reject conflicting names.}
+\captiontext{Illustrative alias example. Support for every custom serializer is not established.}
+\end{frame}
+
+\begin{frame}{Preserve meaning or report a conflict}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}
+\begin{panel}[height=30mm]\eyebrow{Keep}\par\vspace{2mm}\small Supported link settings, reverse links, list/container settings and namespace mappings when parsing and merging contexts.\end{panel}
+\end{column}
+\begin{column}{.485\textwidth}
+\begin{panel}[colback=Sand,height=30mm]\eyebrow{Stop and explain}\par\vspace{2mm}\small Conflicting definitions or unsupported settings that the context representation would otherwise silently lose.\end{panel}
+\end{column}
+\end{columns}
+\vspace{2mm}
+\point{For callers}{Stored context definitions cannot be edited in place. Create a replacement when a definition changes.}
+\captiontext{This moves supported read–write handling forward. It does not claim a complete, universally lossless round trip.}
+\end{frame}
+
+\begin{frame}{Narrow the context PR to its agreed scope}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}\begin{panel}[colback=Mint,height=30mm]\eyebrow{Kept in PR \#20}\par\vspace{2mm}\small Preserve context meaning, use serialized field names, and keep IDs as plain strings—the functional correction also proposed in \prlink{16}.\end{panel}\end{column}
+\begin{column}{.485\textwidth}\begin{panel}[height=30mm]\eyebrow{Separated for later review}\par\vspace{2mm}\small Expanded checks of model declarations against ontology constraints. Tracked in \href{https://embl.atlassian.net/browse/BIOIM-572}{BIOIM-572}.\end{panel}\end{column}
+\end{columns}
+\vspace{2mm}
+\point{Current status}{The context-only revision is published. PR \#20 is still open and awaiting final review.}
+\captiontext{Status checked on 9 November 2026 at head \texttt{2a31e59}. Existing declaration validation remains unchanged in the final net diff.}
+\end{frame}

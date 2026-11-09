@@ -1,0 +1,312 @@
+{
+  "metadata": {
+    "baseRefOid": "89b5b71fa4e821bcdeef55e8469d7aecef3dec44",
+    "body": "Related: https://embl.atlassian.net/browse/BIOIM-482\r\n\r\nPreserve supported JSON-LD mappings when generating, parsing and merging contexts, improving context preservation during BIA RO-Crate read/write operations.\r\n\r\n- Return plain string IDs, covering the functional fix in [[#16](https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/16)](https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/16). Respect serialization aliases and excluded fields during context generation.\r\n- Preserve supported reference coercions, reverse mappings, containers, prefixes and keyword mappings.\r\n- Reject conflicting definitions and unsupported settings that would otherwise lose meaning, with focused regression tests.\r\n\r\nExisting ontology declaration validation remains unchanged. Expanded model-consistency checks are tracked separately in [[BIOIM-572](https://embl.atlassian.net/browse/BIOIM-572)](https://embl.atlassian.net/browse/BIOIM-572).\r\n\r\n**Breaking:** `ContextTerm` is immutable. Conflicting or unrepresentable context definitions now raise errors.\r\n\r\n**Local verification:** 75 tests passed on Python 3.13; all 41 context tests passed on Python 3.14. Ruff, isort, Black and diff checks passed.\r\n\r\n---\r\n\r\nAcknowledgement:\r\n\r\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\r\n",
+    "commits": [
+      {
+        "authoredDate": "2026-10-15T08:32:43Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-23T00:03:54Z",
+        "messageBody": "Keep term equality and hashing stable, honour serialisation aliases and\nreference forms, and preserve namespace and container meaning. Retain\ncontext settings through merges and reject conflicting definitions or\nparser conversions that would lose metadata semantics.\n\nBREAKING CHANGE: ContextTerm is immutable. Conflicting context definitions,\nreserved keyword definitions and unrepresentable parser settings now raise\nerrors instead of silently changing or discarding their meaning.",
+        "messageHeadline": "fix(jsonld)!: preserve immutable term and context semantics",
+        "oid": "413a1871ed5945d9ce7b3ad83036f93e4d7595fe"
+      },
+      {
+        "authoredDate": "2026-10-15T08:33:09Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-23T00:03:54Z",
+        "messageBody": "\u2026tions\n\nAggregate property and value-shape errors, infer supported named-class\nconstraints and inspect nested models under parent-imposed ranges. Use a\nbounded, read-only worklist for recursive and shared declarations, with\nexplicit errors and notices for unsupported constructs and coverage gaps.\n\nBREAKING CHANGE: Missing-property failures now use aggregate\nOntologyValidationError(ValueError) instead of KeyError. is_valid() no longer\nhides unexpected inspection errors and rejects unsupported inspected\nconstructs rather than treating them as compatible.",
+        "messageHeadline": "fix(linked-data)!: report ontology compatibility across model declara\u2026",
+        "oid": "2f24b352b18983e79276e4e10ee0953d8f3137fb"
+      },
+      {
+        "authoredDate": "2026-10-15T10:47:46Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-23T00:03:54Z",
+        "messageBody": "",
+        "messageHeadline": "fix(jsonld): omit excluded fields from generated contexts",
+        "oid": "59d0ddeda2e3ce6a231ae6d616711dd8c9da3569"
+      },
+      {
+        "authoredDate": "2026-10-15T10:58:00Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-23T00:03:54Z",
+        "messageBody": "",
+        "messageHeadline": "fix(jsonld): reject lossy prefix definitions and remapping bypasses",
+        "oid": "eb054479e378eaa44d92fb8d14602ca410babfc2"
+      },
+      {
+        "authoredDate": "2026-10-23T00:18:01Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-23T00:18:01Z",
+        "messageBody": "",
+        "messageHeadline": "refactor(linked-data): remove redundant validation bookkeeping",
+        "oid": "1fc7b0af1b5a1e33ad1c2de1abb5c3b82ed77a97"
+      },
+      {
+        "authoredDate": "2026-10-23T16:26:08Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-23T16:26:08Z",
+        "messageBody": "",
+        "messageHeadline": "merge(main): retain linked-data checks with current ontology",
+        "oid": "88b0a1574c208de461efde648d21d925b3c7694d"
+      },
+      {
+        "authoredDate": "2026-11-09T19:53:21Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-11-09T19:53:21Z",
+        "messageBody": "Keep context preservation changes independent of the expanded ontology inspection proposal. Restore the existing declaration methods and exports, remove the inspection module and tests, and retain the context-only duplicate-metadata assertion.",
+        "messageHeadline": "refactor(linked-data): retain existing ontology declaration validation",
+        "oid": "2a31e59e3e65f861a99f3ce905c866162e081ced"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/bia_ro_crate/core/parser/jsonld_metadata_parser.py",
+        "additions": 79,
+        "deletions": 17,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/bia_ro_crate/models/linked_data/ld_context/ContextTerm.py",
+        "additions": 96,
+        "deletions": 35,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/bia_ro_crate/models/linked_data/ld_context/SimpleJSONLDContext.py",
+        "additions": 49,
+        "deletions": 30,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/bia_ro_crate/models/linked_data/pydantic_ld/FieldContext.py",
+        "additions": 12,
+        "deletions": 5,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/bia_ro_crate/models/linked_data/pydantic_ld/LDModel.py",
+        "additions": 31,
+        "deletions": 14,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/bia_ro_crate/models/ro_crate_generator_utils.py",
+        "additions": 7,
+        "deletions": 6,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/linked_data/test_context.py",
+        "additions": 342,
+        "deletions": 0,
+        "changeType": "ADDED"
+      }
+    ],
+    "headRefOid": "2a31e59e3e65f861a99f3ce905c866162e081ced",
+    "mergeCommit": null,
+    "mergedAt": null,
+    "number": 20,
+    "state": "OPEN",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-09T19:58:50Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42688247852/job/129400776578",
+        "name": "test (ubuntu-22.04, 3.13)",
+        "startedAt": "2026-11-09T19:57:13Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-09T19:59:09Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42688247852/job/129400776765",
+        "name": "test (ubuntu-22.04, 3.14)",
+        "startedAt": "2026-11-09T19:57:13Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-09T19:59:04Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42688247852/job/129400776721",
+        "name": "test (macos-latest, 3.13)",
+        "startedAt": "2026-11-09T19:57:16Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-09T19:58:27Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42688247852/job/129400776228",
+        "name": "test (macos-latest, 3.14)",
+        "startedAt": "2026-11-09T19:57:15Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-09T19:59:40Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42688247852/job/129400776575",
+        "name": "test (windows-latest, 3.13)",
+        "startedAt": "2026-11-09T19:57:13Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-09T19:59:29Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42688247852/job/129400776754",
+        "name": "test (windows-latest, 3.14)",
+        "startedAt": "2026-11-09T19:57:13Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ],
+    "title": "fix(jsonld)!: preserve context semantics",
+    "url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/20"
+  },
+  "files": [
+    {
+      "sha": "7bf5fbd53264b60201bb5ed52b61ed4cc2e31efe",
+      "filename": "src/bia_ro_crate/core/parser/jsonld_metadata_parser.py",
+      "status": "modified",
+      "additions": 79,
+      "deletions": 17,
+      "changes": 96,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fcore%2Fparser%2Fjsonld_metadata_parser.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fcore%2Fparser%2Fjsonld_metadata_parser.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/src%2Fbia_ro_crate%2Fcore%2Fparser%2Fjsonld_metadata_parser.py?ref=2a31e59e3e65f861a99f3ce905c866162e081ced",
+      "patch": "@@ -154,39 +154,101 @@ def _parse_context(\n         \"\"\"\n         # Using pyld's JsonLdProcessor to handle the possible variablitiy in context definition structure\n         jsonld_processor = pyld.jsonld.JsonLdProcessor()\n-        mappings = jsonld_processor.process_context(\n+        active_context = jsonld_processor.process_context(\n             active_ctx={\"mappings\": {}}, local_ctx=context, options=None\n-        )[\"mappings\"]\n+        )\n+        mappings = active_context[\"mappings\"]\n+\n+        # This representation cannot round-trip document defaults or scoped\n+        # contexts. Reject them rather than silently changing RDF meaning.\n+        for keyword in (\n+            \"@base\",\n+            \"@vocab\",\n+            \"@language\",\n+            \"@direction\",\n+            \"previousContext\",\n+        ):\n+            if keyword in active_context:\n+                self._parse_issues.append(\n+                    ValidationError(\n+                        message=f\"Unsupported context default: {keyword}\",\n+                        location_description=\"At @context\",\n+                        severity=Severity.ERROR,\n+                    )\n+                )\n+        self._raise_errors()\n \n         standard_bia_context = generate_standard_bia_context()\n \n         terms = set()\n         prefixes = {}\n+        type_terms = {}\n         for term_key, mapping in mappings.items():\n+            if (\n+                mapping is None\n+                or mapping.get(\"@id\") is None\n+                or mapping.get(\"protected\")\n+                or any(\n+                    keyword in mapping\n+                    for keyword in (\n+                        \"@context\",\n+                        \"@language\",\n+                        \"@direction\",\n+                        \"@index\",\n+                        \"@nest\",\n+                    )\n+                )\n+            ):\n+                self._parse_issues.append(\n+                    ValidationError(\n+                        message=f\"Unsupported context semantics for term: {term_key}\",\n+                        location_description=\"At @context\",\n+                        severity=Severity.ERROR,\n+                    )\n+                )\n+                continue\n+            expected = standard_bia_context.terms.get(term_key)\n+            # Every definition form must preserve the BIA property and direction.\n+            if expected is not None and (\n+                str(expected.full_uri) != mapping[\"@id\"]\n+                or expected.is_reverse != bool(mapping.get(\"reverse\"))\n+            ):\n+                self._parse_issues.append(\n+                    ValidationError(\n+                        message=f\"Term has been remapped in context: {term_key} must be mapped to {expected.full_uri}\",\n+                        location_description=f\"At {term_key}\",\n+                        severity=Severity.ERROR,\n+                    )\n+                )\n+                continue\n             if mapping.get(\"_prefix\"):\n+                if mapping.get(\"@type\") is not None or mapping.get(\"@container\"):\n+                    self._parse_issues.append(\n+                        ValidationError(\n+                            message=f\"Unsupported context value semantics for prefix: {term_key}\",\n+                            location_description=\"At @context\",\n+                            severity=Severity.ERROR,\n+                        )\n+                    )\n+                    continue\n                 prefixes[term_key] = mapping.get(\"@id\")\n+            elif mapping.get(\"@id\") == \"@type\":\n+                type_terms[term_key] = \"@set\" in mapping.get(\"@container\", [])\n             else:\n                 term = ContextTerm.ContextTerm(\n                     full_uri=mapping.get(\"@id\"),\n                     field_name=term_key,\n-                    is_reverse=mapping.get(\"reverse\"),\n+                    is_reverse=bool(mapping.get(\"reverse\")),\n+                    type_mapping=mapping.get(\"@type\"),\n+                    container=mapping.get(\"@container\"),\n                 )\n-                if (\n-                    term_key in standard_bia_context.terms\n-                    and standard_bia_context.terms[term_key] != term\n-                ):\n-                    self._parse_issues.append(\n-                        ValidationError(\n-                            message=f\"Term has been remapped in context: {term_key} must be mapped to {standard_bia_context.terms[term_key].full_uri}\",\n-                            location_description=f\"At {term_key}\",\n-                            severity=Severity.ERROR,\n-                        )\n-                    )\n-                else:\n-                    terms.add(term)\n+                terms.add(term)\n \n         self._raise_errors()\n-        return SimpleJSONLDContext.SimpleJSONLDContext(prefixes=prefixes, terms=terms)\n+        result = SimpleJSONLDContext.SimpleJSONLDContext(prefixes=prefixes, terms=terms)\n+        for key, force_set in type_terms.items():\n+            result.add_type_container(key, force_type_container=force_set)\n+        return result\n \n     def _pre_parse_validation(self, ro_crate_metadata_path: Path) -> None:\n         self._id_reference_validation(ro_crate_metadata_path)"
+    },
+    {
+      "sha": "f1eede214610fbf4a7fcd11daae87281c5d27bc9",
+      "filename": "src/bia_ro_crate/models/linked_data/ld_context/ContextTerm.py",
+      "status": "modified",
+      "additions": 96,
+      "deletions": 35,
+      "changes": 131,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fld_context%2FContextTerm.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fld_context%2FContextTerm.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fld_context%2FContextTerm.py?ref=2a31e59e3e65f861a99f3ce905c866162e081ced",
+      "patch": "@@ -1,58 +1,113 @@\n+from dataclasses import dataclass\n+\n from rdflib import URIRef\n \n \n+@dataclass(frozen=True, eq=False)\n class ContextTerm:\n+    \"\"\"An immutable term definition, safe to compare, share and hash.\"\"\"\n+\n     full_uri: URIRef\n     field_name: str\n-    type_mapping: str | None\n-    is_reverse: bool\n-    container: str | None\n-\n-    def __init__(\n-        self,\n-        full_uri: str | URIRef,\n-        field_name: str,\n-        type_mapping: str | None = None,\n-        is_reverse: bool = False,\n-        container: str | None = None,\n-    ):\n-        self.full_uri = URIRef(full_uri)\n-        self.field_name = field_name\n-        self.type_mapping = type_mapping\n-        self.is_reverse = is_reverse\n-        self.container = container\n+    type_mapping: str | None = None\n+    is_reverse: bool = False\n+    container: str | list[str] | tuple[str, ...] | None = None\n+\n+    def __post_init__(self):\n+        object.__setattr__(self, \"full_uri\", URIRef(self.full_uri))\n+        if (\n+            not isinstance(self.field_name, str)\n+            or self.type_mapping is not None\n+            and not isinstance(self.type_mapping, str)\n+        ):\n+            raise TypeError(\"Term names and type mappings must be strings\")\n+        object.__setattr__(self, \"field_name\", str(self.field_name))\n+        if self.type_mapping is not None:\n+            object.__setattr__(self, \"type_mapping\", str(self.type_mapping))\n+        if type(self.is_reverse) is not bool:\n+            raise TypeError(\"Reverse flag must be a boolean\")\n+        if self.container is not None and not isinstance(\n+            self.container, (str, list, tuple)\n+        ):\n+            raise TypeError(\"Container must be a string or sequence of strings\")\n+        values = (\n+            (self.container,)\n+            if isinstance(self.container, str)\n+            else self.container or ()\n+        )\n+        if not all(isinstance(value, str) for value in values):\n+            raise TypeError(\"Container entries must be strings\")\n+        containers = frozenset(values)\n+        single = {\"@set\", \"@list\", \"@index\", \"@id\", \"@type\", \"@language\", \"@graph\"}\n+        valid = (\n+            not containers\n+            or len(containers) == 1\n+            and containers <= single\n+            or containers == {\"@set\", \"@graph\"}\n+            or any(\n+                containers == {\"@set\", other}\n+                for other in (\"@index\", \"@id\", \"@type\", \"@language\")\n+            )\n+            or any(\n+                containers in ({\"@graph\", other}, {\"@graph\", \"@set\", other})\n+                for other in (\"@id\", \"@index\")\n+            )\n+        )\n+        if not valid or self.is_reverse and not containers <= {\"@set\", \"@index\"}:\n+            raise ValueError(\n+                f\"Invalid JSON-LD container for this term: {self.container}\"\n+            )\n+        if isinstance(self.container, (list, tuple)):\n+            object.__setattr__(self, \"container\", tuple(sorted(containers)))\n \n     def __eq__(self, other):\n         if not isinstance(other, ContextTerm):\n             return False\n \n-        return all(\n-            [\n-                self.full_uri == other.full_uri,\n-                self.field_name == other.field_name,\n-            ]\n+        return self._identity() == other._identity()\n+\n+    def _identity(self) -> tuple:\n+        container = (\n+            tuple(sorted(self.container))\n+            if isinstance(self.container, (list, tuple))\n+            else (self.container,) if self.container else ()\n+        )\n+        return (\n+            self.full_uri,\n+            self.field_name,\n+            self.type_mapping,\n+            bool(self.is_reverse),\n+            container,\n         )\n \n     def __hash__(self):\n-        return hash(\n-            (self.full_uri, self.field_name, self.type_mapping, self.is_reverse)\n-        )\n+        return hash(self._identity())\n \n     def to_context_term_dict(self, prefixes: dict[str, str] | None = None) -> dict:\n         context_term = {}\n \n-        id = self.full_uri\n+        id = str(self.full_uri)\n \n         if prefixes:\n-            # TODO: handle trailing / or # sensibly to reconstruct the correct term uri when using the context\n-            for prefix_name, prefix_uri in prefixes.items():\n-                if self.full_uri.startswith(prefix_uri):\n-                    # defaults to most specific prefix if there is more than one prefix that matches the uri\n-                    compact_id = (\n-                        f\"{prefix_name}:{self.full_uri.removeprefix(prefix_uri)}\"\n-                    )\n-                    if len(compact_id) < len(id):\n+            # Preserve delimiters exactly; JSON-LD expands by concatenation.\n+            # The longest namespace wins, independently of mapping insertion order.\n+            candidates = sorted(\n+                prefixes.items(), key=lambda item: (-len(item[1]), item[0])\n+            )\n+            for prefix_name, prefix_uri in candidates:\n+                if (\n+                    prefix_name\n+                    and prefix_name != \"_\"\n+                    and not prefix_name.startswith(\"@\")\n+                    and not any(char in prefix_name for char in \":/\")\n+                    and self.full_uri.startswith(prefix_uri)\n+                ):\n+                    suffix = self.full_uri.removeprefix(prefix_uri)\n+                    compact_id = f\"{prefix_name}:{suffix}\"\n+                    # A compact IRI cannot have an authority component.\n+                    if not suffix.startswith(\"//\") and len(compact_id) < len(id):\n                         id = compact_id\n+                        break\n \n         if self.is_reverse:\n             context_term |= {\"@reverse\": id}\n@@ -62,7 +117,13 @@ def to_context_term_dict(self, prefixes: dict[str, str] | None = None) -> dict:\n         if self.type_mapping:\n             context_term |= {\"@type\": self.type_mapping}\n         if self.container:\n-            context_term |= {\"@container\": self.container}\n+            context_term |= {\n+                \"@container\": (\n+                    list(self.container)\n+                    if isinstance(self.container, (list, tuple))\n+                    else self.container\n+                )\n+            }\n         return context_term\n \n     def to_mapping_dict("
+    },
+    {
+      "sha": "55eb248978cf54a2b594ad84b3fb2e50de957f3b",
+      "filename": "src/bia_ro_crate/models/linked_data/ld_context/SimpleJSONLDContext.py",
+      "status": "modified",
+      "additions": 49,
+      "deletions": 30,
+      "changes": 79,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fld_context%2FSimpleJSONLDContext.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fld_context%2FSimpleJSONLDContext.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fld_context%2FSimpleJSONLDContext.py?ref=2a31e59e3e65f861a99f3ce905c866162e081ced",
+      "patch": "@@ -1,3 +1,4 @@\n+from copy import deepcopy\n from typing import Iterable\n \n from bia_ro_crate.models.linked_data.ld_context.ContextTerm import ContextTerm\n@@ -15,29 +16,41 @@ def __init__(\n         rename_type_key: str | None = None,\n         renamed_id_key: str | None = None,\n     ):\n-        self.prefixes = prefixes if prefixes else {}\n-        self.terms = {term.field_name: term for term in terms} if terms else {}\n+        self.prefixes = {}\n+        self.terms = {}\n         self._special_mappings: dict[str, object] = {}\n+        for name, iri in (prefixes or {}).items():\n+            self.add_prefix(name, iri)\n+        for term in terms or ():\n+            self.add_term(term)\n \n         if force_type_container or rename_type_key:\n-            self.add_type_container(key=rename_type_key or \"@type\", force_type_container=force_type_container)\n+            self.add_type_container(\n+                key=rename_type_key or \"@type\",\n+                force_type_container=force_type_container,\n+            )\n \n         if renamed_id_key:\n             self.add_id_rename(renamed_id_key)\n \n     def to_dict(self) -> dict:\n-        context_dict = self.prefixes.copy()\n+        # Conventional namespaces imply a prefix; other IRIs need an explicit flag.\n+        context_dict = {\n+            prefix: iri if iri.endswith((\"/\", \"#\")) else {\"@id\": iri, \"@prefix\": True}\n+            for prefix, iri in self.prefixes.items()\n+        }\n \n         for term in self.terms.values():\n             context_dict |= term.to_mapping_dict(self.prefixes)\n \n         # merge any special mappings (e.g. @type container entries or renamed @id)\n-        if getattr(self, \"_special_mappings\", None):\n-            context_dict |= self._special_mappings\n+        context_dict |= deepcopy(self._special_mappings)\n \n         return dict(sorted(context_dict.items()))\n \n-    def add_type_container(self, key: str = \"@type\", force_type_container: bool = False) -> None:\n+    def add_type_container(\n+        self, key: str = \"@type\", force_type_container: bool = False\n+    ) -> None:\n         type_expanded_term = {}\n \n         if force_type_container:\n@@ -47,20 +60,39 @@ def add_type_container(self, key: str = \"@type\", force_type_container: bool = Fa\n             type_expanded_term[\"@id\"] = \"@type\"\n \n         if type_expanded_term:\n+            self._check_definition(key, \"_special_mappings\", type_expanded_term)\n             self._special_mappings[key] = type_expanded_term\n \n     def add_id_rename(self, key: str) -> None:\n         if key == \"@id\":\n             return\n-        self._special_mappings[key] = {\"@id\": \"@id\"}\n+        mapping = {\"@id\": \"@id\"}\n+        self._check_definition(key, \"_special_mappings\", mapping)\n+        self._special_mappings[key] = mapping\n+\n+    def _check_definition(self, name, owner, value):\n+        # Only @type can be defined as a keyword, to set its container.\n+        if name.startswith(\"@\") and (\n+            owner != \"_special_mappings\" or name != \"@type\" or \"@id\" in value\n+        ):\n+            raise ValueError(f\"Reserved context term: {name}\")\n+        for collection in (\"prefixes\", \"terms\", \"_special_mappings\"):\n+            entries = getattr(self, collection)\n+            if name in entries and (collection != owner or entries[name] != value):\n+                raise ValueError(f\"Context definition conflict: {name}\")\n \n     def add_prefix(self, short_term: str, uri: str) -> None:\n+        if not isinstance(short_term, str) or not isinstance(uri, str):\n+            raise TypeError(\"Prefix names and IRIs must be strings\")\n+        short_term, uri = str(short_term), str(uri)\n+        self._check_definition(short_term, \"prefixes\", uri)\n         self.prefixes[short_term] = uri\n \n     def remove_prefix(self, prefix) -> None:\n         self.prefixes.pop(prefix)\n \n     def add_term(self, term: ContextTerm) -> None:\n+        self._check_definition(term.field_name, \"terms\", term)\n         self.terms[term.field_name] = term\n \n     def remove_term(self, term: ContextTerm | str) -> None:\n@@ -74,25 +106,12 @@ def remove_term(self, term: ContextTerm | str) -> None:\n                 f\"term {term} is not a string field name, nor a ContextTerm\"\n             )\n \n-    def merge(\n-        self, *contexts: Iterable[\"SimpleJSONLDContext\"]\n-    ) -> \"SimpleJSONLDContext\":\n-        \"\"\"Merge multiple SimpleJSONLDContext instances into a new one.\"\"\"\n-        merged_prefixes = self.prefixes.copy()\n-        merged_terms = self.terms.copy()\n-\n-        context: SimpleJSONLDContext\n-        for context in contexts:\n-            for prefix, uri in context.prefixes.items():\n-                if prefix in merged_prefixes and merged_prefixes[prefix] != uri:\n-                    raise ValueError(f\"Prefix conflict: {prefix} maps to multiple URIs\")\n-                merged_prefixes[prefix] = uri\n-\n-            existing_fields = {term.field_name for term in merged_terms.values()}\n-            for term_field_name, term in context.terms.items():\n-                if term_field_name not in existing_fields:\n-                    merged_terms[term_field_name] = term\n-\n-        return SimpleJSONLDContext(\n-            prefixes=merged_prefixes, terms=merged_terms.values()\n-        )\n+    def merge(self, *contexts: \"SimpleJSONLDContext\") -> \"SimpleJSONLDContext\":\n+        \"\"\"Merge detached definitions, rejecting names with conflicting meanings.\"\"\"\n+        merged = SimpleJSONLDContext()\n+        for context in (self, *contexts):\n+            for owner in (\"prefixes\", \"terms\", \"_special_mappings\"):\n+                for name, value in getattr(context, owner).items():\n+                    merged._check_definition(name, owner, value)\n+                    getattr(merged, owner)[name] = deepcopy(value)\n+        return merged"
+    },
+    {
+      "sha": "f8f41ab2c08bd1f1056110eed284985087792736",
+      "filename": "src/bia_ro_crate/models/linked_data/pydantic_ld/FieldContext.py",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 5,
+      "changes": 17,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fpydantic_ld%2FFieldContext.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fpydantic_ld%2FFieldContext.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fpydantic_ld%2FFieldContext.py?ref=2a31e59e3e65f861a99f3ce905c866162e081ced",
+      "patch": "@@ -7,20 +7,27 @@ class FieldContext:\n     uri: URIRef\n     is_id_field: bool\n     is_reverse_field: bool\n-    container: str | None\n+    container: str | list[str] | None\n \n     def __init__(\n-        self, uri: str | URIRef, is_id_field: bool = False, is_reverse_field=False\n-        , container: str | None = None\n+        self,\n+        uri: str | URIRef,\n+        is_id_field: bool = False,\n+        is_reverse_field: bool = False,\n+        container: str | list[str] | None = None,\n     ):\n+        if type(is_id_field) is not bool or type(is_reverse_field) is not bool:\n+            raise TypeError(\"FieldContext reference and reverse flags must be booleans\")\n         self.uri = URIRef(str(uri))\n         self.is_id_field = is_id_field\n         self.is_reverse_field = is_reverse_field\n         self.container = container\n \n-    def to_context_term(self, field_name: str) -> ContextTerm:\n+    def to_context_term(\n+        self, field_name: str, *, compacted_ids: bool = True\n+    ) -> ContextTerm:\n         type_mapping = None\n-        if self.is_id_field:\n+        if self.is_id_field and compacted_ids:\n             type_mapping = \"@id\"\n         return ContextTerm(\n             full_uri=self.uri,"
+    },
+    {
+      "sha": "e2f84158074ae60237a1072ccd4144a8da095809",
+      "filename": "src/bia_ro_crate/models/linked_data/pydantic_ld/LDModel.py",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 14,
+      "changes": 45,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fpydantic_ld%2FLDModel.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fpydantic_ld%2FLDModel.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fpydantic_ld%2FLDModel.py?ref=2a31e59e3e65f861a99f3ce905c866162e081ced",
+      "patch": "@@ -1,3 +1,4 @@\n+from collections import Counter\n from typing import Annotated\n \n from pydantic import AfterValidator, BaseModel, Field\n@@ -15,26 +16,42 @@ class ObjectReference(BaseModel):\n \n class LDModel(BaseModel):\n     @classmethod\n-    def generate_field_context(cls, compacted_ids: bool = False) -> list[ContextTerm]:\n+    def generate_field_context(\n+        cls, compacted_ids: bool = False, *, by_alias: bool = False\n+    ) -> list[ContextTerm]:\n+        \"\"\"Generate property terms for Python names or serialisation aliases.\n+\n+        Enable ``compacted_ids`` for string-valued references that need JSON-LD\n+        ``@id`` coercion. Leave it disabled for explicit ``{\"@id\": ...}`` objects.\n+        Containers and reverse properties come from each field's FieldContext;\n+        document-level settings belong to SimpleJSONLDContext.\n         \"\"\"\n-        compacted_ids controls whether is_id_field is used to set \"@type\": \"@id\" in the generated context.\n-        This setting should be used \n-        \"\"\"\n-\n-        # TODO: add support for various json-ld profiles / other context generation settings\n         field_contexts = []\n+        serialised_names = Counter(\n+            (\n+                info.serialization_alias\n+                if by_alias and info.serialization_alias is not None\n+                else name\n+            )\n+            for name, info in cls.model_fields.items()\n+            if info.exclude is not True\n+        )\n \n         for field_name, field_info in cls.model_fields.items():\n-            field_context = next(\n-                (m for m in field_info.metadata if isinstance(m, FieldContext)), None\n-            )\n+            if field_info.exclude is True:\n+                continue\n+            contexts = [m for m in field_info.metadata if isinstance(m, FieldContext)]\n+            if len(contexts) > 1:\n+                raise ValueError(f\"{cls.__name__}.{field_name}: multiple FieldContexts\")\n+            field_context = contexts[0] if contexts else None\n \n             if field_context:\n-\n-                term = field_context.to_context_term(field_name)\n-\n-                if not compacted_ids and field_context.is_id_field:\n-                    term.type_mapping = None\n+                name = field_name\n+                if by_alias and field_info.serialization_alias is not None:\n+                    name = field_info.serialization_alias\n+                if not name or name.startswith(\"@\") or serialised_names[name] > 1:\n+                    raise ValueError(f\"{cls.__name__}: conflicting context term {name}\")\n+                term = field_context.to_context_term(name, compacted_ids=compacted_ids)\n \n                 field_contexts.append(term)\n "
+    },
+    {
+      "sha": "5ce9ff151d215f418fbd5369720d813aff947b23",
+      "filename": "src/bia_ro_crate/models/ro_crate_generator_utils.py",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 6,
+      "changes": 13,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fmodels%2Fro_crate_generator_utils.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/2a31e59e3e65f861a99f3ce905c866162e081ced/src%2Fbia_ro_crate%2Fmodels%2Fro_crate_generator_utils.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/src%2Fbia_ro_crate%2Fmodels%2Fro_crate_generator_utils.py?ref=2a31e59e3e65f861a99f3ce905c866162e081ced",
+      "patch": "@@ -1,4 +1,3 @@\n-\n from rdflib import URIRef\n \n from bia_ro_crate.models.linked_data.ld_context.SimpleJSONLDContext import (\n@@ -19,13 +18,16 @@ def get_standard_bia_context_prefixes() -> dict[str, str]:\n     return bia_context_prefixes\n \n \n-def generate_standard_bia_context(prefixes: dict | None = None)-> SimpleJSONLDContext:\n+def generate_standard_bia_context(prefixes: dict | None = None) -> SimpleJSONLDContext:\n     class_map = get_all_ro_crate_classes()\n \n-    context = SimpleJSONLDContext(prefixes=get_standard_bia_context_prefixes(), force_type_container=True)\n+    context = SimpleJSONLDContext(\n+        prefixes=get_standard_bia_context_prefixes() if prefixes is None else prefixes,\n+        force_type_container=True,\n+    )\n \n     for ldclass in class_map.values():\n-        for field_term in ldclass.generate_field_context():\n+        for field_term in ldclass.generate_field_context(by_alias=True):\n             context.add_term(field_term)\n \n     return context\n@@ -36,12 +38,11 @@ def generate_embeded_bia_context(prefixes: dict | None = None) -> dict:\n     context = {\n         \"@context\": [\n             \"https://w3id.org/ro/crate/1.1/context\",\n-            bia_specific_context.to_dict()\n+            bia_specific_context.to_dict(),\n         ]\n     }\n     return context\n \n-   \n \n def get_all_ro_crate_classes() -> dict[URIRef, type[ROCrateModel]]:\n     return MODEL_REGISTRY"
+    },
+    {
+      "sha": "91dabb22baf9843066987d55768323dcedf35517",
+      "filename": "test/linked_data/test_context.py",
+      "status": "added",
+      "additions": 342,
+      "deletions": 0,
+      "changes": 342,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/2a31e59e3e65f861a99f3ce905c866162e081ced/test%2Flinked_data%2Ftest_context.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/2a31e59e3e65f861a99f3ce905c866162e081ced/test%2Flinked_data%2Ftest_context.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Flinked_data%2Ftest_context.py?ref=2a31e59e3e65f861a99f3ce905c866162e081ced",
+      "patch": "@@ -0,0 +1,342 @@\n+from typing import Annotated\n+\n+import pytest\n+from pydantic import Field\n+from pyld import jsonld\n+from rdflib import Literal, URIRef\n+\n+from bia_ro_crate.models.linked_data.ld_context.ContextTerm import ContextTerm\n+from bia_ro_crate.models.linked_data.ld_context.SimpleJSONLDContext import (\n+    SimpleJSONLDContext,\n+)\n+from bia_ro_crate.models.linked_data.pydantic_ld import FieldContext, ObjectReference\n+from bia_ro_crate.models.linked_data.pydantic_ld.LDModel import LDModel\n+from bia_ro_crate.models.linked_data.pydantic_ld.ROCrateModel import ROCrateModel\n+\n+\n+@pytest.mark.parametrize(\"compacted\", [False, True])\n+@pytest.mark.parametrize(\"reverse\", [False, True])\n+def test_generated_context_matches_serialised_aliases_and_reference_forms(\n+    compacted, reverse\n+):\n+    class Record(LDModel):\n+        target: Annotated[\n+            str if compacted else ObjectReference,\n+            FieldContext(\n+                \"urn:field:target\",\n+                is_id_field=True,\n+                is_reverse_field=reverse,\n+                container=\"@set\",\n+            ),\n+        ] = Field(serialization_alias=\"destination\")\n+\n+    value = \"urn:target\" if compacted else {\"@id\": \"urn:target\"}\n+    record = Record(target=value)\n+    context = SimpleJSONLDContext(\n+        terms=Record.generate_field_context(compacted, by_alias=True)\n+    )\n+    expanded = jsonld.expand(\n+        {\"@context\": context.to_dict(), **record.model_dump(by_alias=True)}\n+    )\n+    properties = {\"urn:field:target\": [{\"@id\": \"urn:target\"}]}\n+    assert expanded == [{\"@reverse\": properties} if reverse else properties]\n+    assert Record.generate_field_context()[0].field_name == \"target\"\n+\n+\n+@pytest.mark.parametrize(\"prefixes\", [None, {}, {\"ex\": \"urn:\"}])\n+def test_standard_context_uses_the_aliases_written_by_ro_crate_models(\n+    monkeypatch, tmp_path, prefixes\n+):\n+    from bia_ro_crate.models import ro_crate_generator_utils as generator\n+\n+    class Record(ROCrateModel):\n+        value: Annotated[str, FieldContext(\"urn:value\")] = Field(\n+            serialization_alias=\"title\"\n+        )\n+        model_config = {\"model_type\": URIRef(\"urn:Record\")}\n+\n+    monkeypatch.setattr(generator, \"MODEL_REGISTRY\", {URIRef(\"urn:Record\"): Record})\n+    record = Record(**{\"@id\": \"urn:one\", \"@type\": \"urn:Record\", \"value\": \"text\"})\n+    context = generator.generate_standard_bia_context(prefixes)\n+    if prefixes is not None:\n+        assert context.prefixes == prefixes\n+    graph = record.to_graph(context, tmp_path)\n+    assert (URIRef(\"urn:one\"), URIRef(\"urn:value\"), Literal(\"text\")) in graph\n+\n+\n+@pytest.mark.parametrize(\n+    \"namespace\",\n+    [\n+        \"https://example.org/\",\n+        \"https://example.org/#\",\n+        \"https://example.org/ns\",\n+        \"urn:example:\",\n+    ],\n+)\n+def test_prefix_compaction_preserves_actual_jsonld_expansion(namespace):\n+    iri = namespace + \"value\"\n+    term = ContextTerm(iri, \"value\")\n+    context = SimpleJSONLDContext(prefixes={\"ex\": namespace}, terms=[term])\n+    expanded = jsonld.expand({\"@context\": context.to_dict(), \"value\": \"text\"})\n+    assert expanded == [{iri: [{\"@value\": \"text\"}]}]\n+\n+\n+def test_most_specific_prefix_is_independent_of_insertion_order():\n+    term = ContextTerm(\"https://example.org/namespace/term\", \"value\")\n+    prefixes = {\"s\": \"https://example.org/\", \"longer\": \"https://example.org/namespace/\"}\n+    for mapping in (prefixes, dict(reversed(prefixes.items()))):\n+        assert term.to_context_term_dict(mapping) == {\"@id\": \"longer:term\"}\n+\n+\n+def test_compaction_does_not_create_an_authority_or_use_an_invalid_prefix():\n+    term = ContextTerm(\"https://example.org/a\", \"value\")\n+    assert term.to_context_term_dict({\"ex\": \"https:\"}) == {\"@id\": str(term.full_uri)}\n+    assert term.to_context_term_dict({\"bad:name\": \"https://example.org/\"}) == {\n+        \"@id\": str(term.full_uri)\n+    }\n+\n+\n+def test_named_properties_are_not_compacted_using_the_blank_node_marker():\n+    context = SimpleJSONLDContext(\n+        prefixes={\"_\": \"urn:namespace:\"},\n+        terms=[ContextTerm(\"urn:namespace:value\", \"value\")],\n+    )\n+    assert jsonld.expand({\"@context\": context.to_dict(), \"value\": \"text\"}) == [\n+        {\"urn:namespace:value\": [{\"@value\": \"text\"}]}\n+    ]\n+\n+\n+@pytest.mark.parametrize(\n+    \"define\",\n+    [\n+        lambda context: context.add_type_container(\"@graph\", True),\n+        lambda context: context.add_id_rename(\"@future\"),\n+        lambda context: context.add_term(ContextTerm(\"urn:value\", \"@future\")),\n+        lambda context: context.add_prefix(\"@base\", \"urn:namespace:\"),\n+    ],\n+    ids=[\"type-alias\", \"id-alias\", \"property-term\", \"prefix\"],\n+)\n+def test_context_definitions_cannot_override_reserved_keywords(define):\n+    context = SimpleJSONLDContext()\n+    with pytest.raises(ValueError, match=\"Reserved context term\"):\n+        define(context)\n+    assert context.to_dict() == {}\n+\n+\n+def test_context_equality_includes_reference_reverse_and_container_semantics():\n+    same = [\n+        ContextTerm(\"urn:p\", \"p\", type_mapping=\"@id\", container=\"@set\")\n+        for _ in range(2)\n+    ]\n+    assert same[0] == same[1] and hash(same[0]) == hash(same[1])\n+    equivalent = ContextTerm(\"urn:p\", \"p\", type_mapping=\"@id\", container=[\"@set\"])\n+    assert same[0] == equivalent and hash(same[0]) == hash(equivalent)\n+    for other in (\n+        ContextTerm(\"urn:p\", \"p\", container=\"@set\"),\n+        ContextTerm(\"urn:p\", \"p\", type_mapping=\"@id\"),\n+        ContextTerm(\n+            \"urn:p\", \"p\", type_mapping=\"@id\", container=\"@set\", is_reverse=True\n+        ),\n+    ):\n+        assert same[0] != other\n+\n+\n+@pytest.mark.parametrize(\"alias\", [\"same\", \"\", \"@id\"])\n+def test_invalid_serialisation_aliases_cannot_overwrite_terms(alias):\n+    class Record(LDModel):\n+        first: Annotated[str, FieldContext(\"urn:first\")] = Field(\n+            serialization_alias=alias\n+        )\n+        second: Annotated[str, FieldContext(\"urn:second\")] = Field(\n+            serialization_alias=alias\n+        )\n+\n+    with pytest.raises(ValueError, match=\"conflicting context term\"):\n+        Record.generate_field_context(by_alias=True)\n+\n+\n+@pytest.mark.parametrize(\"excluded\", [False, True])\n+def test_unmapped_aliases_cannot_overwrite_mapped_values(excluded):\n+    class Record(LDModel):\n+        value: Annotated[str, FieldContext(\"urn:value\")] = Field(\n+            serialization_alias=\"same\"\n+        )\n+        other: str = Field(serialization_alias=\"same\", exclude=excluded)\n+\n+    record = Record(value=\"retained\", other=\"overwritten\")\n+    if not excluded:\n+        assert record.model_dump(by_alias=True) == {\"same\": \"overwritten\"}\n+        with pytest.raises(ValueError, match=\"conflicting context term\"):\n+            Record.generate_field_context(by_alias=True)\n+    else:\n+        context = SimpleJSONLDContext(\n+            terms=Record.generate_field_context(by_alias=True)\n+        )\n+        assert jsonld.expand(\n+            {\"@context\": context.to_dict(), **record.model_dump(by_alias=True)}\n+        ) == [{\"urn:value\": [{\"@value\": \"retained\"}]}]\n+\n+\n+def test_excluded_mapped_fields_cannot_conflict_with_serialised_aliases():\n+    class Record(LDModel):\n+        hidden: Annotated[str, FieldContext(\"urn:hidden\")] = Field(\n+            serialization_alias=\"value\", exclude=True\n+        )\n+        visible: Annotated[str, FieldContext(\"urn:visible\")] = Field(\n+            serialization_alias=\"value\"\n+        )\n+\n+    record = Record(hidden=\"hidden\", visible=\"retained\")\n+    context = SimpleJSONLDContext(terms=Record.generate_field_context(by_alias=True))\n+    assert jsonld.expand(\n+        {\"@context\": context.to_dict(), **record.model_dump(by_alias=True)}\n+    ) == [{\"urn:visible\": [{\"@value\": \"retained\"}]}]\n+    assert [term.field_name for term in Record.generate_field_context()] == [\"visible\"]\n+\n+\n+def test_parser_preserves_coercions_and_container_profiles(tmp_path):\n+    from bia_ro_crate.core.parser.jsonld_metadata_parser import JSONLDMetadataParser\n+\n+    source = {\n+        \"@type\": {\"@container\": \"@set\"},\n+        \"author\": {\n+            \"@id\": \"http://schema.org/author\",\n+            \"@type\": \"@id\",\n+            \"@container\": \"@set\",\n+        },\n+        \"links\": {\"@id\": \"urn:links\", \"@type\": \"@id\", \"@container\": [\"@set\", \"@index\"]},\n+    }\n+    data = {\n+        \"@type\": [\"urn:Record\"],\n+        \"author\": [\"urn:author\"],\n+        \"links\": {\"group\": \"urn:target\"},\n+    }\n+    parsed = JSONLDMetadataParser(tmp_path)._parse_context(source)\n+    assert jsonld.expand({\"@context\": parsed.to_dict(), **data}) == jsonld.expand(\n+        {\"@context\": source, **data}\n+    )\n+    term = parsed.terms[\"links\"]\n+    detached = term.to_context_term_dict()\n+    detached[\"@container\"].append(\"@graph\")\n+    assert set(term.container) == {\"@index\", \"@set\"}\n+\n+\n+def test_term_definitions_are_immutable_and_detached_from_container_inputs():\n+    from dataclasses import FrozenInstanceError\n+\n+    containers = [\"@set\"]\n+    term = ContextTerm(\"urn:p\", \"p\", container=containers)\n+    terms = {term}\n+    containers.append(\"@index\")\n+    assert term in terms and term.to_context_term_dict()[\"@container\"] == [\"@set\"]\n+    with pytest.raises(FrozenInstanceError):\n+        term.type_mapping = \"@id\"\n+\n+\n+@pytest.mark.parametrize(\n+    (\"container\", \"reverse\"),\n+    [\n+        (\"@bogus\", False),\n+        ([\"@list\", \"@set\"], False),\n+        (\"@list\", True),\n+    ],\n+)\n+def test_invalid_container_settings_are_rejected_before_document_generation(\n+    container, reverse\n+):\n+    class Record(LDModel):\n+        target: Annotated[\n+            str,\n+            FieldContext(\"urn:target\", container=container, is_reverse_field=reverse),\n+        ]\n+\n+    with pytest.raises(ValueError, match=\"Invalid JSON-LD container\"):\n+        Record.generate_field_context()\n+\n+\n+@pytest.mark.parametrize(\n+    \"source\",\n+    [\n+        {\"@language\": \"en\", \"label\": \"urn:label\"},\n+        {\"@base\": None, \"label\": \"urn:label\"},\n+        {\"label\": {\"@id\": \"urn:label\", \"@language\": \"en\"}},\n+        {\"label\": {\"@id\": \"urn:label\", \"@context\": {\"nested\": \"urn:nested\"}}},\n+        {\"label\": None},\n+    ],\n+)\n+def test_parser_rejects_unrepresentable_contexts_instead_of_losing_meaning(\n+    tmp_path, source\n+):\n+    from bia_ro_crate.core.parser.jsonld_metadata_parser import JSONLDMetadataParser\n+\n+    with pytest.raises(ExceptionGroup) as caught:\n+        JSONLDMetadataParser(tmp_path)._parse_context(source)\n+    assert any(\"Unsupported context\" in str(error) for error in caught.value.exceptions)\n+\n+\n+@pytest.mark.parametrize(\"settings\", [{\"@type\": \"@id\"}, {\"@container\": \"@list\"}])\n+def test_parser_rejects_prefix_value_semantics_it_cannot_preserve(tmp_path, settings):\n+    from bia_ro_crate.core.parser.jsonld_metadata_parser import JSONLDMetadataParser\n+\n+    source = {\"ex\": {\"@id\": \"urn:example:\", \"@prefix\": True, **settings}}\n+    assert jsonld.expand({\"@context\": source, \"ex\": [\"urn:target\"]})\n+    with pytest.raises(ExceptionGroup) as caught:\n+        JSONLDMetadataParser(tmp_path)._parse_context(source)\n+    assert any(\"Unsupported context\" in str(error) for error in caught.value.exceptions)\n+\n+\n+@pytest.mark.parametrize(\n+    \"definition\", [{\"@id\": \"urn:replacement:\", \"@prefix\": True}, \"@type\"]\n+)\n+def test_prefixes_and_keyword_aliases_cannot_remap_bia_properties(tmp_path, definition):\n+    from bia_ro_crate.core.parser.jsonld_metadata_parser import JSONLDMetadataParser\n+\n+    with pytest.raises(ExceptionGroup) as caught:\n+        JSONLDMetadataParser(tmp_path)._parse_context({\"name\": definition})\n+    assert any(\n+        \"Term has been remapped\" in str(error) for error in caught.value.exceptions\n+    )\n+\n+\n+def test_context_merge_preserves_keyword_settings_and_rejects_conflicts():\n+    first = SimpleJSONLDContext(\n+        terms=[ContextTerm(\"urn:link\", \"link\", type_mapping=\"@id\")],\n+        force_type_container=True,\n+    )\n+    second = SimpleJSONLDContext(renamed_id_key=\"identifier\")\n+    merged = first.merge(second)\n+    document = {\n+        \"identifier\": \"urn:subject\",\n+        \"@type\": [\"urn:Record\"],\n+        \"link\": \"urn:target\",\n+    }\n+    assert jsonld.expand({\"@context\": merged.to_dict(), **document}) == [\n+        {\n+            \"@id\": \"urn:subject\",\n+            \"@type\": [\"urn:Record\"],\n+            \"urn:link\": [{\"@id\": \"urn:target\"}],\n+        }\n+    ]\n+    exported = merged.to_dict()\n+    exported[\"@type\"][\"@container\"] = \"@list\"\n+    assert merged.to_dict()[\"@type\"][\"@container\"] == \"@set\"\n+    assert first.to_dict()[\"@type\"][\"@container\"] == \"@set\"\n+    conflict = SimpleJSONLDContext(terms=[ContextTerm(\"urn:other\", \"link\")])\n+    with pytest.raises(ValueError, match=\"Context definition conflict\"):\n+        first.merge(conflict)\n+    with pytest.raises(ValueError, match=\"Context definition conflict\"):\n+        SimpleJSONLDContext(\n+            terms=[ContextTerm(\"urn:first\", \"same\"), ContextTerm(\"urn:second\", \"same\")]\n+        )\n+    same_prefix = SimpleJSONLDContext(prefixes={\"ex\": \"urn:\"}).merge(\n+        SimpleJSONLDContext(prefixes={\"ex\": URIRef(\"urn:\")})\n+    )\n+    assert same_prefix.prefixes == {\"ex\": \"urn:\"}\n+\n+\n+def test_multiple_field_contexts_are_rejected():\n+    class Record(LDModel):\n+        value: Annotated[str, FieldContext(\"urn:first\"), FieldContext(\"urn:second\")]\n+\n+    with pytest.raises(ValueError, match=\"multiple FieldContexts\"):\n+        Record.generate_field_context()"
+    }
+  ]
+}
