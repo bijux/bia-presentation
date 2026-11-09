@@ -1,0 +1,14 @@
+\PR{209}{Interact reliably}{5 NOV 2026}
+\begin{frame}{Load jQuery before DataTables}
+\point{The problem}{DataTables could execute before jQuery, producing \texttt{jQuery is not defined}, especially with a slow response.}
+\vspace{2mm}
+\begin{tikzpicture}[node distance=6mm,>=Stealth]
+\node[fill=Mint,rounded corners=1.5mm,minimum width=35mm,minimum height=14mm,font=\bfseries] (a) {jQuery};
+\node[right=of a,fill=Mint,rounded corners=1.5mm,minimum width=35mm,minimum height=14mm,font=\bfseries] (b) {DataTables};
+\node[right=of b,fill=white,rounded corners=1.5mm,minimum width=41mm,minimum height=14mm,font=\small\bfseries] (c) {Existing initialisation};
+\draw[->,Teal,line width=.8pt] (a) -- (b);\draw[->,Teal,line width=.8pt] (b) -- (c);
+\end{tikzpicture}
+\vspace{2mm}
+\point{The change}{Ensure jQuery runs first in the affected layouts and Volume EM page. Keep the existing setup code, script URLs and versions.}
+\takeaway{Make the dependency relationship explicit instead of relying on network timing.}
+\end{frame}

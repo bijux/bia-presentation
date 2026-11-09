@@ -1,0 +1,149 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "12d1144c7e6898fe3bac9f1fc0b64ab1fa2cb5f3",
+    "body": "addressing: https://embl.atlassian.net/browse/BIOIM-476\r\n\r\nDataTables can execute before jQuery on the volume-EM page, causing `jQuery is not defined`. Emit ordered, deferred classic scripts there and in the three shared layouts, preserving current library URLs and versions.\r\n\r\nFocused follow-up to #193. Includes four generated-HTML regressions; no CI or dependency changes.\r\n\r\nVerified: 163 tests passed on Node 22.23.3; source checking reported zero errors/warnings; eight Chromium baseline/change cases covered initialisation, paging and search with delayed jQuery responses.\r\n\r\nAcknowledgement:\r\n\r\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\r\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABdtuvbg",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 25a63888cee7d51ae460d1e09c8c0588c76b3be0 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ad7457e1b859fdae6381ade |",
+        "createdAt": "2026-10-20T10:42:09Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/209#issuecomment-6289076078",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-16T16:23:55Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T10:38:25Z",
+        "messageBody": "",
+        "messageHeadline": "fix(layouts): load table dependencies in order",
+        "oid": "25a63888cee7d51ae460d1e09c8c0588c76b3be0"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/layouts/BaseLayout.astro",
+        "additions": 2,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/layouts/EMPIARLayout.astro",
+        "additions": 2,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/layouts/ProjectsLayout.astro",
+        "additions": 2,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/pages/galleries/volumeem.astro",
+        "additions": 2,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "tests/functional/layouts/table-dependencies.test.mjs",
+        "additions": 72,
+        "deletions": 0,
+        "changeType": "ADDED"
+      }
+    ],
+    "headRefOid": "25a63888cee7d51ae460d1e09c8c0588c76b3be0",
+    "mergeCommit": {
+      "oid": "8e44b327d5b87137901b538e110a9ce9362c5aff"
+    },
+    "mergedAt": "2026-11-05T11:16:59Z",
+    "number": 209,
+    "state": "MERGED",
+    "title": "fix(layouts): load table dependencies in order",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/209"
+  },
+  "files": [
+    {
+      "sha": "07fdac4d6ba244068dd14cc75449aa78eac27819",
+      "filename": "src/layouts/BaseLayout.astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/25a63888cee7d51ae460d1e09c8c0588c76b3be0/src%2Flayouts%2FBaseLayout.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/25a63888cee7d51ae460d1e09c8c0588c76b3be0/src%2Flayouts%2FBaseLayout.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Flayouts%2FBaseLayout.astro?ref=25a63888cee7d51ae460d1e09c8c0588c76b3be0",
+      "patch": "@@ -34,8 +34,8 @@ const baseUrl = import.meta.env.BASE_URL;\n     <link rel=\"stylesheet\" href=\"https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css\" />\n \n     <!-- JS -->     \n-    <script src=\"https://cdn.datatables.net/2.1.8/js/dataTables.js\"></script> \n-    <script src=\"https://code.jquery.com/jquery-3.7.1.js\"></script>\n+    <script is:inline defer src=\"https://code.jquery.com/jquery-3.7.1.js\"></script>\n+    <script is:inline defer src=\"https://cdn.datatables.net/2.1.8/js/dataTables.js\"></script>\n \n     <meta name=\"robots\" content=\"noindex, nofollow\">\n "
+    },
+    {
+      "sha": "3933819d15d10c087306ccab8a0ce47edd186b16",
+      "filename": "src/layouts/EMPIARLayout.astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/25a63888cee7d51ae460d1e09c8c0588c76b3be0/src%2Flayouts%2FEMPIARLayout.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/25a63888cee7d51ae460d1e09c8c0588c76b3be0/src%2Flayouts%2FEMPIARLayout.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Flayouts%2FEMPIARLayout.astro?ref=25a63888cee7d51ae460d1e09c8c0588c76b3be0",
+      "patch": "@@ -35,8 +35,8 @@ const baseUrl = import.meta.env.BASE_URL;\n     <link rel=\"stylesheet\" href=\"https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css\" />\n \n     <!-- JS -->     \n-    <script src=\"https://cdn.datatables.net/2.1.8/js/dataTables.js\"></script> \n-    <script src=\"https://code.jquery.com/jquery-3.7.1.js\"></script>\n+    <script is:inline defer src=\"https://code.jquery.com/jquery-3.7.1.js\"></script>\n+    <script is:inline defer src=\"https://cdn.datatables.net/2.1.8/js/dataTables.js\"></script>\n     <meta name=\"robots\" content=\"noindex, nofollow\">\n     \n     <title>EMPIAR - {pageTitle}</title>"
+    },
+    {
+      "sha": "cb8bba9e8003bbad9521107bdcf6fdfb6aa29db4",
+      "filename": "src/layouts/ProjectsLayout.astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/25a63888cee7d51ae460d1e09c8c0588c76b3be0/src%2Flayouts%2FProjectsLayout.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/25a63888cee7d51ae460d1e09c8c0588c76b3be0/src%2Flayouts%2FProjectsLayout.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Flayouts%2FProjectsLayout.astro?ref=25a63888cee7d51ae460d1e09c8c0588c76b3be0",
+      "patch": "@@ -36,8 +36,8 @@ const projectBannerImageSrc = typeof projectBannerImage === \"string\" ? projectBa\n     <link rel=\"stylesheet\" href=\"https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css\" />\n \n     <!-- JS -->     \n-    <script src=\"https://cdn.datatables.net/2.1.8/js/dataTables.js\"></script> \n-    <script src=\"https://code.jquery.com/jquery-3.7.1.js\"></script>\n+    <script is:inline defer src=\"https://code.jquery.com/jquery-3.7.1.js\"></script>\n+    <script is:inline defer src=\"https://cdn.datatables.net/2.1.8/js/dataTables.js\"></script>\n     <meta name=\"robots\" content=\"noindex, nofollow\">\n     \n     <title>{pageTitle}</title>"
+    },
+    {
+      "sha": "6c4b6f27a187180b4b054d089c12563941bfa06a",
+      "filename": "src/pages/galleries/volumeem.astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/25a63888cee7d51ae460d1e09c8c0588c76b3be0/src%2Fpages%2Fgalleries%2Fvolumeem.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/25a63888cee7d51ae460d1e09c8c0588c76b3be0/src%2Fpages%2Fgalleries%2Fvolumeem.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fgalleries%2Fvolumeem.astro?ref=25a63888cee7d51ae460d1e09c8c0588c76b3be0",
+      "patch": "@@ -8,9 +8,9 @@ import { PUBLIC_WEBSITE_STATE } from \"astro:env/client\";\n \n const state = PUBLIC_WEBSITE_STATE === \"DEV\"? \"Alpha\": \"Beta\";\n ---\n-<script src=\"https://code.jquery.com/jquery-3.7.1.min.js\"></script>\n+<script is:inline defer src=\"https://code.jquery.com/jquery-3.7.1.min.js\"></script>\n <link rel=\"stylesheet\" type=\"text/css\" href=\"https://cdn.datatables.net/1.13.7/css/jquery.dataTables.css\" />\n-<script src=\"https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js\"></script>\n+<script is:inline defer src=\"https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js\"></script>\n <script is:inline>\n // Initialize grid columns function\n window.setGridColumns = function(columns) {"
+    },
+    {
+      "sha": "cc01c7a5eeea99f7b123195a7a03eff3b6c7bfb6",
+      "filename": "tests/functional/layouts/table-dependencies.test.mjs",
+      "status": "added",
+      "additions": 72,
+      "deletions": 0,
+      "changes": 72,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/25a63888cee7d51ae460d1e09c8c0588c76b3be0/tests%2Ffunctional%2Flayouts%2Ftable-dependencies.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/25a63888cee7d51ae460d1e09c8c0588c76b3be0/tests%2Ffunctional%2Flayouts%2Ftable-dependencies.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Ffunctional%2Flayouts%2Ftable-dependencies.test.mjs?ref=25a63888cee7d51ae460d1e09c8c0588c76b3be0",
+      "patch": "@@ -0,0 +1,72 @@\n+import assert from 'node:assert/strict';\n+import { execFile } from 'node:child_process';\n+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';\n+import { promisify } from 'node:util';\n+import { after, before, test } from 'node:test';\n+import { fileURLToPath } from 'node:url';\n+import { parse } from '@astrojs/compiler';\n+\n+const repository = fileURLToPath(new URL('../../../', import.meta.url));\n+const output = new URL('../../../artifacts/table-dependency-order/', import.meta.url);\n+const layouts = ['BaseLayout', 'EMPIARLayout', 'ProjectsLayout'];\n+const pages = new Map();\n+let root;\n+after(async () => { if (root) await rm(root, { recursive: true, force: true }); });\n+\n+before(async () => {\n+    await mkdir(output, { recursive: true });\n+    root = await mkdtemp(new URL('application-', output));\n+    await mkdir(root + '/src/pages', { recursive: true });\n+    await symlink(repository + '/src/styles', root + '/src/styles', 'dir');\n+    await symlink(repository + '/node_modules', root + '/node_modules', 'dir');\n+    await writeFile(root + '/package.json', '{\"type\":\"module\"}\\n');\n+    await writeFile(root + '/astro.config.mjs', `import {defineConfig,envField} from 'astro/config';\n+export default defineConfig({cacheDir:'./.astro-cache',vite:{cacheDir:'./.vite'},base:'/bioimage-archive',env:{schema:Object.fromEntries(Object.entries({PUBLIC_GTAG:'',PUBLIC_WEBSITE_STATE:'DEV',PUBLIC_SEARCH_API:'https://fixture.invalid'}).map(([name,value])=>[name,envField.string({access:'public',context:'client',default:value})]))}});\\n`);\n+    for (const layout of layouts) {\n+        await writeFile(root + '/src/pages/' + layout + '.astro', `---\n+import Layout from ${JSON.stringify(repository + '/src/layouts/' + layout + '.astro')};\n+---\n+<Layout pageTitle=\"Table dependencies\" projectTitle=\"Table dependencies\">\n+    <p>Table dependency fixture</p>\n+</Layout>\\n`);\n+    }\n+    await writeFile(root + '/src/pages/VolumeEMGallery.astro', `---\n+import Gallery from ${JSON.stringify(repository + '/src/pages/galleries/volumeem.astro')};\n+---\n+<Gallery />\\n`);\n+    const { stdout, stderr } = await promisify(execFile)(process.execPath,\n+        [repository + '/node_modules/astro/astro.js', 'build', '--root', root], {\n+            cwd: repository, timeout: 120000, maxBuffer: 2 * 1024 * 1024,\n+            env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },\n+        });\n+    await writeFile(new URL('rendering-build.log', output), stdout + stderr);\n+    for (const layout of [...layouts, 'VolumeEMGallery']) {\n+        const html = await readFile(root + '/dist/' + layout + '/index.html', 'utf8');\n+        pages.set(layout, html);\n+        await writeFile(new URL(layout + '.html', output), html);\n+    }\n+});\n+\n+function scripts(node) {\n+    return [\n+        ...(node.type === 'element' && node.name === 'script' ? [node] : []),\n+        ...(node.children || []).flatMap(scripts),\n+    ];\n+}\n+for (const layout of [...layouts, 'VolumeEMGallery']) {\n+    test(layout + ' emits jQuery before each DataTables dependency as ordered deferred classic scripts', async () => {\n+        const { ast } = await parse(pages.get(layout));\n+        const dependencies = scripts(ast).map(node => new Map(node.attributes.map(attribute => [attribute.name, attribute.value])))\n+            .filter(attributes => /^https:\\/\\/(?:code\\.jquery\\.com\\/jquery-|cdn\\.datatables\\.net\\/.*\\/js\\/)/.test(attributes.get('src') || ''));\n+        assert.equal(dependencies.length, layout === 'VolumeEMGallery' ? 4 : 2);\n+        for (let index = 0; index < dependencies.length; index += 2) {\n+            assert.match(dependencies[index].get('src'), /^https:\\/\\/code\\.jquery\\.com\\/jquery-/);\n+            assert.match(dependencies[index + 1].get('src'), /^https:\\/\\/cdn\\.datatables\\.net\\//);\n+        }\n+        for (const attributes of dependencies) {\n+            assert(attributes.has('defer'));\n+            assert(!attributes.has('async'));\n+            assert(!attributes.has('type') || ['text/javascript', 'application/javascript'].includes(attributes.get('type')));\n+        }\n+    });\n+}"
+    }
+  ]
+}
