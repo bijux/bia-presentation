@@ -1,0 +1,13 @@
+\PR{207}{Read the metadata}{5 NOV 2026}
+\begin{frame}{Keep descriptions when taxonomy is missing}
+\changeboxes{AI dataset rendering assumed biological entities were present and tied useful fields to taxonomy.}{Handle missing or null entities safely; render descriptions and imaging methods when independently available.}
+\vspace{2mm}
+\begin{panel}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.42\textwidth}\eyebrow{Example input}\par\small No organism classification.\\Description and imaging method exist.\end{column}
+\begin{column}{.08\textwidth}\centering\Large\color{Teal}$\longrightarrow$\end{column}
+\begin{column}{.43\textwidth}\eyebrow{Result}\par\small Show the available information.\\Keep valid neighbouring records.\end{column}
+\end{columns}
+\end{panel}
+\takeaway{Incomplete optional metadata need not break the page.}
+\end{frame}

@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "12d1144c7e6898fe3bac9f1fc0b64ab1fa2cb5f3",
+    "body": "addressing: https://embl.atlassian.net/browse/BIOIM-475\r\n\r\nPrevent AI dataset summaries from crashing on missing or null biological records. Show biological descriptions and imaging methods independently of taxonomy, retaining valid neighbouring records and existing text formatting.\r\n\r\nFocused follow-up to #193. Also restore the three-minute preview wait, matching #201\u2013#206.\r\n\r\nVerified: 157 tests passed, including four compiled-component cases; zero Astro errors/warnings; actionlint passed. The regressions reproduce crashes or hidden content on main; captured complete metadata retains its rendered output.\r\n\r\nAcknowledgement:\r\n\r\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\r\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABcrRtyA",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6aec7f0fb10aff29aa1e89f1 |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-207--bia-beta-website.netlify.app](https://deploy-preview-207--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTIwNy0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.qJyxgvfA5wtlZND1VTFpwDiMpvcDFDfTnLYWCQAVYEs)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-207--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+        "createdAt": "2026-10-16T15:58:16Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/207#issuecomment-6219394504",
+        "viewerDidAuthor": false
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABjOEMBw",
+        "author": {
+          "login": "bijux"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "> [![suggestion(blocking)](https://camo.githubusercontent.com/09c9eeb9c4fe2fde9b5279a0a3adee88368e2e8540a7e2a1127e97c8845c3f35/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f73756767657374696f6e2d626c6f636b696e672d3337343135313f6c6162656c436f6c6f723d334238324636)](https://pullpo.io/cc?l=suggestion&d=blocking) I think the regression coverage in this PR is useful, as we're testing several different metadata scenarios rather than just a single markup change.\r\n> \r\n> The tests cover missing biological entities, malformed records, independent rendering of imaging and organism information, and preservation of valid metadata.\r\n> \r\n> My only concern is the test infrastructure. We're introducing a separate temporary Astro application, configuration and build process just to render the component.\r\n> \r\n> Could we simplify this by using a shared component-testing setup, while keeping the four main regression scenarios? I think that would give us the same useful coverage with less maintenance overhead.\r\n\r\nAgreed. \r\nI replaced the temporary app and build with a shared component-rendering helper.\r\n\r\nkept all four regression scenarios!",
+        "createdAt": "2026-11-05T12:55:43Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/207#issuecomment-6658526215",
+        "viewerDidAuthor": true
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-16T15:25:46Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T09:51:49Z",
+        "messageBody": "",
+        "messageHeadline": "fix(metadata): handle missing biological entities",
+        "oid": "c4a2cf4c0b01a1f4be4063badd33dcf193aca426"
+      },
+      {
+        "authoredDate": "2026-11-05T13:02:51Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-11-05T13:02:51Z",
+        "messageBody": "",
+        "messageHeadline": "test(metadata): share component rendering for dataset regressions",
+        "oid": "fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f"
+      }
+    ],
+    "files": [
+      {
+        "path": "package-lock.json",
+        "additions": 2,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "package.json",
+        "additions": 2,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/ai-benchmarking/DatasetInfo.astro",
+        "additions": 21,
+        "deletions": 24,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "tests/functional/galleries/ai/dataset-info.test.mjs",
+        "additions": 95,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/support/astro/render-component.mjs",
+        "additions": 42,
+        "deletions": 0,
+        "changeType": "ADDED"
+      }
+    ],
+    "headRefOid": "fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f",
+    "mergeCommit": {
+      "oid": "ab66207cba3ce829c750b3f1b5a889d972c046ad"
+    },
+    "mergedAt": "2026-11-05T13:29:31Z",
+    "number": 207,
+    "state": "MERGED",
+    "title": "fix(metadata): handle missing biological entities",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/207"
+  },
+  "files": [
+    {
+      "sha": "49384369df6c3704895c0d6a1c909b082353d5c0",
+      "filename": "package-lock.json",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f/package-lock.json",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f/package-lock.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/package-lock.json?ref=fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f",
+      "patch": "@@ -22,7 +22,8 @@\n         \"@rollup/plugin-yaml\": \"^4.1.2\",\n         \"@types/datatables.net\": \"^1.10.28\",\n         \"@types/jquery\": \"^3.5.29\",\n-        \"@types/node\": \"^20.11.24\"\n+        \"@types/node\": \"^20.11.24\",\n+        \"vite\": \"^6.3.5\"\n       }\n     },\n     \"node_modules/@astrojs/check\": {"
+    },
+    {
+      "sha": "a013acce270b780693ec78ecec94ee4b686af51c",
+      "filename": "package.json",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f/package.json",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f/package.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/package.json?ref=fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f",
+      "patch": "@@ -30,6 +30,7 @@\n     \"@rollup/plugin-yaml\": \"^4.1.2\",\n     \"@types/datatables.net\": \"^1.10.28\",\n     \"@types/jquery\": \"^3.5.29\",\n-    \"@types/node\": \"^20.11.24\"\n+    \"@types/node\": \"^20.11.24\",\n+    \"vite\": \"^6.3.5\"\n   }\n }"
+    },
+    {
+      "sha": "320473692c42d55df13078a554710d98428d4a6e",
+      "filename": "src/components/ai-benchmarking/DatasetInfo.astro",
+      "status": "modified",
+      "additions": 21,
+      "deletions": 24,
+      "changes": 45,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f/src%2Fcomponents%2Fai-benchmarking%2FDatasetInfo.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f/src%2Fcomponents%2Fai-benchmarking%2FDatasetInfo.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fai-benchmarking%2FDatasetInfo.astro?ref=fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f",
+      "patch": "@@ -5,41 +5,36 @@ const { dataset, datasetAIInfo, studyAccessionID } = Astro.props;\n const studyMetadata = Object.fromEntries([[studyAccessionID, await getStudyFromApiByAccession(studyAccessionID)]])\n \n function getTaxons(dataset) {\n-    var taxons\n-    if (!dataset.biological_entity || !Array.isArray(dataset.biological_entity)) {\n-        taxons = [];\n+    if (!Array.isArray(dataset.biological_entity)) {\n+        return [];\n     }\n \n-    taxons = dataset.biological_entity\n-        .flatMap(entity => entity.organism_classification || [])\n-        .filter(item => typeof item === \"object\"); \n+    const taxons = dataset.biological_entity\n+        .flatMap(entity => entity?.organism_classification || [])\n+        .filter(item => item && typeof item === \"object\" && !Array.isArray(item));\n \n-    var taxonHTMLList = new Array()\n-    for (var taxon of taxons) {\n-        taxonHTMLList.push(taxonRender(taxon))\n-    }\n-\n-    return taxonHTMLList\n+    return taxons.map(taxonRender).filter(Boolean);\n };\n \n function getBiologicalEntity(dataset) {\n-    var biosamples\n-    if (!dataset.biological_entity || !Array.isArray(dataset.biological_entity)) {\n-        biosamples = [];\n+    if (!Array.isArray(dataset.biological_entity)) {\n+        return \"\";\n     }\n \n-    biosamples = dataset.biological_entity\n-        .flatMap(entity => entity.biological_entity_description || []); \n+    const biosamples = dataset.biological_entity\n+        .flatMap(entity => entity?.biological_entity_description || [])\n+        .filter(description => typeof description === \"string\" && description.length > 0);\n \n     return biosamples.reduce(formatListItem, \"\")\n };\n \n \n function getImagingType(dataset) {\n     var imagingTypeList = new Array()\n-    for (var ia of dataset.acquisition_process) {\n+    for (var ia of Array.isArray(dataset.acquisition_process) ? dataset.acquisition_process : []) {\n+        if (!Array.isArray(ia?.imaging_method_name)) continue;\n         for (var method_names of ia.imaging_method_name) {\n-            if (!imagingTypeList.includes(method_names)) {\n+            if (typeof method_names === \"string\" && method_names.length > 0 && !imagingTypeList.includes(method_names)) {\n                 imagingTypeList.push(method_names)\n             }\n         }\n@@ -63,6 +58,8 @@ function renderTaxonList(taxon_list) {\n }\n \n const taxons = getTaxons(dataset)\n+const biologicalEntity = getBiologicalEntity(dataset)\n+const imagingType = displayImagingType(dataset)\n \n \n function getAnnotationMethodInformation() {\n@@ -88,26 +85,26 @@ const annotation_info = getAnnotationMethodInformation()\n     </div>\n     <ul>\n         {\n-            taxons && taxons.length > 0 && \n+            taxons.length > 0 &&\n                 (\n                     <div>\n                         <b>Organism:</b> <Fragment set:html={renderTaxonList(taxons)}/>\n                     </div>\n                 )\n         }\n         {\n-            taxons && taxons.length > 0 && \n+            biologicalEntity &&\n                 (\n                     <div>\n-                    <b>Biological Entity:</b> {getBiologicalEntity(dataset)}\n+                    <b>Biological Entity:</b> {biologicalEntity}\n                     </div>\n                 )\n         }\n         {\n-            taxons && taxons.length > 0 && \n+            imagingType &&\n                 (\n                     <div>\n-                    <b>Imaging Method:</b> {displayImagingType(dataset)}\n+                    <b>Imaging Method:</b> {imagingType}\n                     </div>\n                 )\n         }"
+    },
+    {
+      "sha": "9fef19920136e45a8a8d0a15df00deab324b3e25",
+      "filename": "tests/functional/galleries/ai/dataset-info.test.mjs",
+      "status": "added",
+      "additions": 95,
+      "deletions": 0,
+      "changes": 95,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f/tests%2Ffunctional%2Fgalleries%2Fai%2Fdataset-info.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f/tests%2Ffunctional%2Fgalleries%2Fai%2Fdataset-info.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Ffunctional%2Fgalleries%2Fai%2Fdataset-info.test.mjs?ref=fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f",
+      "patch": "@@ -0,0 +1,95 @@\n+import assert from 'node:assert/strict';\n+import { readFile } from 'node:fs/promises';\n+import { after, before, mock, test } from 'node:test';\n+import { envField } from 'astro/config';\n+import { createComponentRenderer } from '../../../support/astro/render-component.mjs';\n+\n+const response = JSON.parse(await readFile(new URL('../../../fixtures/api/study-s-biad3335-response.json', import.meta.url)));\n+const study = response.hits.hits.find(hit => hit._source.accession_id === 'S-BIAD3335')._source;\n+const taxon = study.dataset[0].biological_entity[0].organism_classification[0];\n+const base = { title: 'Partial dataset', acquisition_process: [{ imaging_method_name: ['Confocal', 'Confocal', 'TEM'] }] };\n+const description = 'Embryo <sample> & \"intact\"\\nSecond line';\n+const missingEntities = { null: null, object: {}, text: 'invalid', empty: [] };\n+const missingMethods = { null: null, empty: [], partial: [null, {}, { imaging_method_name: null }] };\n+const cases = {\n+    'missing-omitted': { ...base },\n+    'no-method-omitted': { title: base.title, biological_entity: [{ organism_classification: [taxon] }] },\n+    ...Object.fromEntries(study.dataset.map((dataset, index) => ['captured-' + index, dataset])),\n+    ...Object.fromEntries(Object.entries(missingEntities).map(([name, biological_entity]) => ['missing-' + name, { ...base, biological_entity }])),\n+    description: { ...base, biological_entity: [{ biological_entity_description: description }, { organism_classification: [], biological_entity_description: 'Another sample' }] },\n+    mixed: { ...base, biological_entity: [null, { biological_entity_description: {} }, { organism_classification: [null, {}, [], 'invalid', taxon], biological_entity_description: description }],\n+        acquisition_process: [null, { imaging_method_name: [null, 'Confocal', 'Confocal', 0, 'TEM'] }, { imaging_method_name: null }] },\n+    ...Object.fromEntries(Object.entries(missingMethods).map(([name, acquisition_process]) => ['no-method-' + name, { title: base.title, acquisition_process, biological_entity: [{ organism_classification: [taxon] }] }])),\n+};\n+let renderer;\n+const results = {};\n+const api = 'https://fixture.invalid';\n+const originalApi = process.env.PUBLIC_SEARCH_API;\n+after(async () => {\n+    mock.restoreAll();\n+    if (originalApi === undefined) delete process.env.PUBLIC_SEARCH_API;\n+    else process.env.PUBLIC_SEARCH_API = originalApi;\n+    await renderer?.close();\n+});\n+\n+before(async () => {\n+    process.env.PUBLIC_SEARCH_API = api;\n+    const fetch = mock.method(globalThis, 'fetch', async () => {\n+        return new Response(JSON.stringify(response), { headers: { 'Content-Type': 'application/json' } });\n+    });\n+    renderer = await createComponentRenderer({\n+        env: { schema: { PUBLIC_SEARCH_API: envField.string({ access: 'public', context: 'client' }) } },\n+    });\n+    for (const [name, dataset] of Object.entries(cases)) {\n+        const before = structuredClone(dataset);\n+        results[name] = { html: await renderer.render('src/components/ai-benchmarking/DatasetInfo.astro', {\n+            dataset, datasetAIInfo: { annotation_method_override: 'Annotation retained' }, studyAccessionID: 'S-BIAD3335',\n+        }) };\n+        assert.deepEqual(dataset, before, name + ': input must not be mutated');\n+    }\n+    assert.deepEqual(fetch.mock.calls.map(call => String(call.arguments[0])),\n+        Object.keys(cases).map(() => api + '/website/study?facet.accession_id=S-BIAD3335'));\n+});\n+\n+function rendered(name) {\n+    assert.match(results[name].html, /<b>Annotation Method:<\\/b> Annotation retained/, name);\n+    return results[name].html;\n+}\n+\n+test('captured datasets retain their titles, organism names, descriptions and imaging methods', () => {\n+    for (const [index, dataset] of study.dataset.entries()) {\n+        const html = rendered('captured-' + index);\n+        assert(html.includes(dataset.title));\n+        assert.match(html, /<i>Mus musculus<\\/i> \\(Mouse\\)/);\n+        assert(html.includes(dataset.biological_entity[0].biological_entity_description));\n+        assert(html.includes(dataset.acquisition_process[0].imaging_method_name[0]));\n+    }\n+});\n+\n+test('missing or malformed biological records do not suppress independent imaging metadata', () => {\n+    for (const name of Object.keys(cases).filter(name => name.startsWith('missing-'))) {\n+        const html = rendered(name);\n+        assert.doesNotMatch(html, /<b>Organism:|<b>Biological Entity:/, name);\n+        assert.match(html, /<b>Imaging Method:<\\/b> Confocal, TEM/, name);\n+    }\n+});\n+\n+test('biological descriptions remain independent of taxonomy and null members retain valid neighbours', () => {\n+    for (const name of ['description', 'mixed']) {\n+        const html = rendered(name);\n+        assert.match(html, /Embryo &lt;sample&gt; &amp; &quot;intact&quot;\\nSecond line/, name);\n+        assert.match(html, /<b>Imaging Method:<\\/b> Confocal, TEM/, name);\n+        assert.doesNotMatch(html, /\\bundefined\\b|\\bnull\\b|\\[object Object\\]/, name);\n+    }\n+    assert.match(rendered('description'), /Second line, Another sample/);\n+    assert.doesNotMatch(rendered('description'), /<b>Organism:/);\n+    assert.match(rendered('mixed'), /<i>Mus musculus<\\/i> \\(Mouse\\)/);\n+});\n+\n+test('organisms remain visible when acquisition metadata is absent or contains null records', () => {\n+    for (const name of Object.keys(cases).filter(name => name.startsWith('no-method-'))) {\n+        const html = rendered(name);\n+        assert.match(html, /<i>Mus musculus<\\/i> \\(Mouse\\)/, name);\n+        assert.doesNotMatch(html, /<b>Imaging Method:|<b>Biological Entity:/, name);\n+    }\n+});"
+    },
+    {
+      "sha": "0a87a40a4ddf7a94008d88ff75db3c1ecbbebdba",
+      "filename": "tests/support/astro/render-component.mjs",
+      "status": "added",
+      "additions": 42,
+      "deletions": 0,
+      "changes": 42,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f/tests%2Fsupport%2Fastro%2Frender-component.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f/tests%2Fsupport%2Fastro%2Frender-component.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fsupport%2Fastro%2Frender-component.mjs?ref=fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f",
+      "patch": "@@ -0,0 +1,42 @@\n+import { fileURLToPath } from 'node:url';\n+import { getViteConfig } from 'astro/config';\n+import { createServer } from 'vite';\n+\n+const repository = fileURLToPath(new URL('../../../', import.meta.url));\n+\n+// Compile real components through Astro's Vite plugins without building routes.\n+export async function createComponentRenderer(astroConfig = {}) {\n+    const config = await getViteConfig({\n+        configFile: false,\n+        envFile: false,\n+        logLevel: 'error',\n+        cacheDir: repository + 'artifacts/component-rendering/vite',\n+        server: { middlewareMode: true, watch: null, hmr: false, ws: false },\n+    }, {\n+        ...astroConfig,\n+        root: repository,\n+        // Component tests do not discover the website's routes.\n+        srcDir: fileURLToPath(new URL('./', import.meta.url)),\n+        logLevel: 'error',\n+        devToolbar: { enabled: false },\n+        configFile: false,\n+        // Astro loads environment files separately from Vite's envFile setting.\n+        vite: { ...astroConfig.vite, envDir: repository + 'artifacts/component-rendering/env' },\n+        cacheDir: repository + 'artifacts/component-rendering/astro',\n+    })({ mode: 'test', command: 'serve' });\n+    const server = await createServer(config);\n+    try {\n+        const { experimental_AstroContainer } = await server.ssrLoadModule('astro/container');\n+        const container = await experimental_AstroContainer.create();\n+        return {\n+            async render(path, props) {\n+                const { default: component } = await server.ssrLoadModule(repository + path);\n+                return container.renderToString(component, { props });\n+            },\n+            close: () => server.close(),\n+        };\n+    } catch (error) {\n+        await server.close();\n+        throw error;\n+    }\n+}"
+    }
+  ]
+}
