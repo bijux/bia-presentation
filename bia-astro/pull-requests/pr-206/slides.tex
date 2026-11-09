@@ -1,0 +1,20 @@
+\PR{206}{Interact reliably}{20 OCT 2026}
+\begin{frame}[fragile]{Share the table instance with the view switch}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{panel}[colback=Rose]\eyebrow{Before}\par\small The table instance was local to the initialisation callback. The view-switch handler could not access it.\par\vspace{2mm}\texttt{dataTable is not defined}\end{panel}
+\end{column}
+\begin{column}{.475\textwidth}
+\begin{codepanel}{Shared scope — simplified}
+\begin{Verbatim}[fontsize=\small]
+let dataTable;
+
+// initialisation assigns it
+// view switching reuses it
+\end{Verbatim}
+\end{codepanel}
+\end{column}
+\end{columns}
+\vspace{2mm}\point{Switch the Volume EM gallery without recreating the table}{Keep the existing instance and its state available when adjusting columns after a view change.}
+\captiontext{This fixes instance scope. PR \#209 separately fixes dependency loading order.}
+\end{frame}

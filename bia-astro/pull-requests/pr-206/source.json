@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "70c92aefd4f70684b95cbdbc29e9e58c67c4abb2",
+    "body": "Switching to Table view currently throws `dataTable is not defined`. Share the initialized table instance with the view switcher so it can adjust columns after showing the table, without recreating it.\n\nFocused follow-up to #193. Also restore the three-minute preview wait, matching #201\u2013#205.\n\nVerified: 155 tests passed, including two functional regressions; zero Astro errors/warnings; actionlint passed. Both regressions reproduce the error on main. Chromium desktop/mobile checks preserve paging and search across view changes; the existing jQuery loading error remains unchanged.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABcqUj-w",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | a7188d17d32a8df17d2b9a425eea44951f8550da |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ad739961206356c868c14bd |",
+        "createdAt": "2026-10-16T15:05:34Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/206#issuecomment-6218392571",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-16T15:02:40Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T09:49:05Z",
+        "messageBody": "",
+        "messageHeadline": "fix(gallery): share volume-em table state",
+        "oid": "a7188d17d32a8df17d2b9a425eea44951f8550da"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/pages/galleries/volumeem.astro",
+        "additions": 3,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "tests/functional/galleries/volume-em/view-controls.test.mjs",
+        "additions": 87,
+        "deletions": 0,
+        "changeType": "ADDED"
+      }
+    ],
+    "headRefOid": "a7188d17d32a8df17d2b9a425eea44951f8550da",
+    "mergeCommit": {
+      "oid": "12d1144c7e6898fe3bac9f1fc0b64ab1fa2cb5f3"
+    },
+    "mergedAt": "2026-10-20T09:51:59Z",
+    "number": 206,
+    "state": "MERGED",
+    "title": "fix(gallery): share volume-em table state",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/206"
+  },
+  "files": [
+    {
+      "sha": "744e2339d974378f0560d9609c32cd104169cbb7",
+      "filename": "src/pages/galleries/volumeem.astro",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/a7188d17d32a8df17d2b9a425eea44951f8550da/src%2Fpages%2Fgalleries%2Fvolumeem.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/a7188d17d32a8df17d2b9a425eea44951f8550da/src%2Fpages%2Fgalleries%2Fvolumeem.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fgalleries%2Fvolumeem.astro?ref=a7188d17d32a8df17d2b9a425eea44951f8550da",
+      "patch": "@@ -102,6 +102,8 @@ function copyURI(button) {\n         });\n     }\n \n+    let dataTable;\n+\n     function toggleView(viewId) {\n         const views = ['card-view', 'table-view', 'grid-view'];\n         views.forEach(id => {\n@@ -150,7 +152,7 @@ function copyURI(button) {\n \n             document.getElementById('visibleCount').textContent = searchTerm ? visibleCount : 'all';\n         });\n-        const dataTable = new DataTable('.vf-table', {\n+        dataTable = new DataTable('.vf-table', {\n             pageLength: 25,\n             order: [[1, 'asc']], // Sort by Label column by default\n             columnDefs: ["
+    },
+    {
+      "sha": "9e1d843f759814364f736fd49669af60aa7c5660",
+      "filename": "tests/functional/galleries/volume-em/view-controls.test.mjs",
+      "status": "added",
+      "additions": 87,
+      "deletions": 0,
+      "changes": 87,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/a7188d17d32a8df17d2b9a425eea44951f8550da/tests%2Ffunctional%2Fgalleries%2Fvolume-em%2Fview-controls.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/a7188d17d32a8df17d2b9a425eea44951f8550da/tests%2Ffunctional%2Fgalleries%2Fvolume-em%2Fview-controls.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Ffunctional%2Fgalleries%2Fvolume-em%2Fview-controls.test.mjs?ref=a7188d17d32a8df17d2b9a425eea44951f8550da",
+      "patch": "@@ -0,0 +1,87 @@\n+import assert from 'node:assert/strict';\n+import { readFile } from 'node:fs/promises';\n+import { test } from 'node:test';\n+import vm from 'node:vm';\n+import { parse } from '@astrojs/compiler';\n+\n+const source = await readFile(new URL('../../../../src/pages/galleries/volumeem.astro', import.meta.url), 'utf8');\n+const { ast } = await parse(source);\n+function scripts(node) {\n+    return [\n+        ...(node.type === 'element' && node.name === 'script' ? [node] : []),\n+        ...(node.children || []).flatMap(scripts),\n+    ];\n+}\n+const viewScripts = scripts(ast).map(node => node.children.map(child => child.value || '').join(''))\n+    .filter(script => script.includes('function toggleView('));\n+assert.equal(viewScripts.length, 1);\n+\n+function gallery() {\n+    const views = ['card-view', 'table-view', 'grid-view'];\n+    const elements = new Map(views.map(id => [id, { style: { display: id === 'card-view' ? 'block' : 'none' } }]));\n+    const changes = new Map();\n+    const grid = { style: {} };\n+    let ready, instances = 0, adjustments = 0;\n+    elements.set('searchBox', { addEventListener() {} });\n+    elements.set('totalCount', { textContent: '' });\n+    const context = {\n+        document: {\n+            getElementById(id) { assert(elements.has(id), id); return elements.get(id); },\n+            querySelector(selector) { assert.equal(selector, '.grid-inner'); return grid; },\n+            querySelectorAll(selector) {\n+                if (selector === '.vf-card') return [{}, {}];\n+                if (selector === 'input[name=\"view\"]') return views.map(value => ({\n+                    addEventListener(event, handler) { assert.equal(event, 'change'); changes.set(value, handler); },\n+                }));\n+                assert(['.size-bar', '.cube-wrapper'].includes(selector), selector);\n+                return [];\n+            },\n+            addEventListener(event, handler) { assert.equal(event, 'DOMContentLoaded'); ready = handler; },\n+        },\n+        DataTable: class {\n+            constructor(selector) {\n+                assert.equal(selector, '.vf-table');\n+                instances++;\n+                this.columns = { adjust() {\n+                    assert.equal(elements.get('table-view').style.display, 'block');\n+                    adjustments++;\n+                } };\n+            }\n+        },\n+    };\n+    context.window = context;\n+    vm.runInNewContext('\"use strict\";\\n' + viewScripts[0], context);\n+    return {\n+        context, ready,\n+        select(value, checked = true) { changes.get(value)({ target: { value, checked } }); },\n+        display: () => views.map(id => elements.get(id).style.display),\n+        instances: () => instances,\n+        adjustments: () => adjustments,\n+    };\n+}\n+\n+test('gallery radios reuse the initialized table and adjust it only after showing Table view', () => {\n+    const page = gallery();\n+    page.ready();\n+    for (const [view, visible, adjustments] of [\n+        ['table-view', ['none', 'block', 'none'], 1],\n+        ['grid-view', ['none', 'none', 'block'], 1],\n+        ['card-view', ['block', 'none', 'none'], 1],\n+        ['table-view', ['none', 'block', 'none'], 2],\n+    ]) {\n+        page.select(view);\n+        assert.deepEqual(page.display(), visible);\n+        assert.equal(page.adjustments(), adjustments);\n+    }\n+    page.select('card-view', false);\n+    assert.deepEqual(page.display(), ['none', 'block', 'none']);\n+    assert.equal(page.instances(), 1);\n+});\n+\n+test('Table view can be shown before table initialization without accessing an unavailable instance', () => {\n+    const page = gallery();\n+    page.context.toggleView('table-view');\n+    assert.deepEqual(page.display(), ['none', 'block', 'none']);\n+    assert.equal(page.instances(), 0);\n+    assert.equal(page.adjustments(), 0);\n+});"
+    }
+  ]
+}
