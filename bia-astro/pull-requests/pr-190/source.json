@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "e03b7092efe5ddce45df912f6962feba521c4d38",
+    "body": "Replace the constrained, icon-only Stay in touch group with four labelled links across the homepage\u2019s normal content width.\n\n- Reuse the existing Email, GitHub, Bluesky, and LinkedIn icons at 44 CSS pixels, with a short purpose description beside each.\n- Use four columns on desktop, two at intermediate widths, and one on narrow screens, preserving all destinations.\n- Place LinkedIn immediately after Email us by swapping its complete entry with GitHub, as requested in review. The order is Email us, LinkedIn, Bluesky, GitHub.\n- Make each icon-and-text group one keyboard-accessible link, with visible focus and readable, naturally wrapping text. Align icons at the top so a wrapped description does not move one logo lower.\n\nIssue: [BIOIM-267](https://embl.atlassian.net/browse/BIOIM-267)\n\nValidation:\n\n- Astro source check: zero errors; generated artifacts excluded with a local check configuration.\n- Chromium layout, target-size, and keyboard checks: nine widths from 320 to 1440 CSS pixels passed.\n- 200% text enlargement: passed at 1440, 820, and 320 CSS pixels without contact content overflowing.\n- Diff whitespace check: passed.\n- Initial layout: Node production build and all twelve compiled-page browser cases passed. The final one-line icon alignment correction then passed the development browser checks, including equal icon-top positions within each row. The LinkedIn/GitHub swap also passed all twelve development browser cases, including icon-to-destination matching. The full local production build was not repeated for the icon alignment correction or contact-entry reorder; remote deployment and CI results are tracked separately.\n- Native browser zoom and screen-reader testing have not been exercised. Upstream deployment and CI checks are tracked on this PR.\n\nDepends on [PR #186 \u2014 BIOIM-233](https://github.com/BioImage-Archive/BIA-astro/pull/186). Merge #186 first. This branch includes the LinkedIn commit from #186, followed by the BIOIM-267 layout, icon-alignment and contact-order commits. After #186 merges, rebase onto current main so the remaining comparison contains only those BIOIM-267 changes.\n\nReplaces the closed [PR #181](https://github.com/BioImage-Archive/BIA-astro/pull/181) following deletion of the original fork. The commit sequence is unchanged; earlier review discussion remains available there.\n\n## Validation scope after PR recovery\n\nThe local test, build and browser results above were recorded during preparation of unchanged head `34cdd4520d39dc3bb34eba23c2fb55544c3a1844`. Recovery preserved those commits; it did not rerun the local checks. Current remote outcomes are available in [this PR's Checks tab](https://github.com/BioImage-Archive/BIA-astro/pull/190/checks).\n\nAt the description audit on 5 October 2026 at 22:16 CEST, the [initial replacement-PR GitHub Actions run](https://github.com/BioImage-Archive/BIA-astro/actions/runs/37366934175) reported `action_required`, with zero jobs executed, and was awaiting maintainer approval. That is not a passed CI run; follow the linked run for its current result.\n\nThe successful Netlify deployment status displayed for this unchanged commit points to a preview from the original submission. It does not confirm deployment of this replacement PR. Confirm that a preview belongs to this PR number and branch head before treating it as the replacement preview.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABZcWjMA",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 34bcfef2e24c303b45eedd4c3d08d32863455482 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ac4c61df9e8e10008603859 |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-190--bia-beta-website.netlify.app](https://deploy-preview-190--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE5MC0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.HOb-XAduJZhujxv3f2yjCL4PQJyHW8nnq7co-LxHbd4)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-190--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+        "createdAt": "2026-10-05T20:34:03Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/190#issuecomment-6002418480",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-04T11:34:40Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-04T11:34:40Z",
+        "messageBody": "Refs: BIOIM-233\n\nhttps://embl.atlassian.net/browse/BIOIM-233",
+        "messageHeadline": "feat(home): add linkedin link to stay in touch",
+        "oid": "df78c40c8de3d1f91bc934e8170abbe87e92d7a8"
+      },
+      {
+        "authoredDate": "2026-10-04T13:55:22Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-04T13:55:22Z",
+        "messageBody": "",
+        "messageHeadline": "feat(home): add labelled responsive contact links",
+        "oid": "48d0ae41da924ce71d661115665028722143ca61"
+      },
+      {
+        "authoredDate": "2026-10-04T13:59:14Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-04T13:59:14Z",
+        "messageBody": "",
+        "messageHeadline": "fix(home): align contact icons across wrapped descriptions",
+        "oid": "8a57a4878ab80a97f3c6bc7d04eb6444829f84ed"
+      },
+      {
+        "authoredDate": "2026-10-05T15:24:36Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-05T15:24:36Z",
+        "messageBody": "",
+        "messageHeadline": "fix(home): prioritize linkedin in contact links",
+        "oid": "34cdd4520d39dc3bb34eba23c2fb55544c3a1844"
+      },
+      {
+        "authoredDate": "2026-10-06T09:56:55Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-06T09:56:55Z",
+        "messageBody": "Merge the latest main changes and resolve the homepage conflicts.\nPreserve the reviewed responsive layout and labelled contact links\nin Email, LinkedIn, Bluesky, GitHub order.",
+        "messageHeadline": "fix(home): reconcile BIOIM-267 stay in touch layout with main",
+        "oid": "34bcfef2e24c303b45eedd4c3d08d32863455482"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/pages/index.astro",
+        "additions": 109,
+        "deletions": 46,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "34bcfef2e24c303b45eedd4c3d08d32863455482",
+    "mergeCommit": {
+      "oid": "aa258afa962e95f80bdb314ea099687b73adaacd"
+    },
+    "mergedAt": "2026-10-09T09:59:15Z",
+    "number": 190,
+    "state": "MERGED",
+    "title": "feat(home): BIOIM-267 improve stay in touch layout",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/190"
+  },
+  "files": [
+    {
+      "sha": "ed9eebc00cdb22a1d506cf2c35bb8e0f8d61770a",
+      "filename": "src/pages/index.astro",
+      "status": "modified",
+      "additions": 109,
+      "deletions": 46,
+      "changes": 155,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/34bcfef2e24c303b45eedd4c3d08d32863455482/src%2Fpages%2Findex.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/34bcfef2e24c303b45eedd4c3d08d32863455482/src%2Fpages%2Findex.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Findex.astro?ref=34bcfef2e24c303b45eedd4c3d08d32863455482",
+      "patch": "@@ -62,6 +62,33 @@ const cards = [\n   },\n ];\n \n+const contactLinks = [\n+  {\n+    label: \"Email us\",\n+    description: \"Questions and support\",\n+    img: emailImage.src,\n+    target: \"mailto:bioimage-archive@ebi.ac.uk\",\n+  },\n+  {\n+    label: \"LinkedIn\",\n+    description: \"Follow EMBL-EBI Bioimaging\",\n+    img: linkedinImage.src,\n+    target: \"https://www.linkedin.com/company/embl-ebi-bioimaging/\",\n+  },\n+  {\n+    label: \"Bluesky\",\n+    description: \"Follow BIA updates\",\n+    img: blueskyImage.src,\n+    target: \"https://bsky.app/profile/bioimagearchive.bsky.social\",\n+  },\n+  {\n+    label: \"GitHub\",\n+    description: \"Explore our code\",\n+    img: githubImage.src,\n+    target: \"https://github.com/BioImage-Archive\",\n+  },\n+];\n+\n import multiImageStrip from \"../assets/bioimage-archive/multi_image_strip.webp\";\n import MenuCard from \"../components/cards/LandingPageMenuCard.astro\";\n import bannerImage from \"../assets/bioimage-archive/banner.webp\";\n@@ -153,53 +180,27 @@ import bannerImage from \"../assets/bioimage-archive/banner.webp\";\n   </section>\n   <hr class=\"vf-divider | vf-u-fullbleed\" style=\"margin-left: 5%; margin-right: 5%;width: 90%\">\n   <section\n-  class=\"vf-grid vf-grid__col-2\"\n   style=\"padding: 1% 1%;margin-left: 10%; margin-right: 10%;\"\n   >\n-    <div>\n-      <h2 class=\"vf-section-header vf-section-header__heading\">Stay in touch</h2>\n-      <br/>\n-      <section\n-        class=\"vf-grid | stay-in-touch-links\"\n-      >\n-        <div class=\"column column-block\">\n-          <a href=\"mailto:bioimage-archive@ebi.ac.uk\" class=\"vf-link logo-img\">\n-            <img\n-              class=\"vf-figure__image\"\n-              src={emailImage.src}\n-              alt=\"Email us\"\n-            /></a\n-          >\n-        </div>\n-        <div class=\"column column-block\">\n-          <a target=\"_blank\" href=\"https://github.com/BioImage-Archive\" class=\"vf-link logo-img\">\n-            <img\n-              class=\"vf-figure__image\"\n-              src={githubImage.src}\n-              alt=\"BIA github repo\"\n-            /></a\n-          >\n-        </div>\n-        <div class=\"column column-block\">\n-          <a target=\"_blank\" href=\"https://bsky.app/profile/bioimagearchive.bsky.social\" class=\"vf-link logo-img\">\n-            <img\n-              class=\"vf-figure__image\"\n-              src={blueskyImage.src}\n-              alt=\"BIA Bluesky\"\n-            /></a\n+    <h2 class=\"vf-section-header vf-section-header__heading\">Stay in touch</h2>\n+    <ul class=\"stay-in-touch-links\" role=\"list\">\n+      {contactLinks.map((contact) => (\n+        <li>\n+          <a\n+            class=\"vf-link stay-in-touch-link\"\n+            href={contact.target}\n+            target={contact.target.startsWith(\"https:\") ? \"_blank\" : undefined}\n+            rel={contact.target.startsWith(\"https:\") ? \"noopener noreferrer\" : undefined}\n           >\n-        </div>\n-        <div class=\"column column-block\">\n-          <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.linkedin.com/company/embl-ebi-bioimaging/\" class=\"vf-link logo-img\">\n-            <img\n-              class=\"vf-figure__image\"\n-              src={linkedinImage.src}\n-              alt=\"EMBL-EBI Bioimaging on LinkedIn\"\n-            /></a\n-          >\n-        </div>\n-      </section>\n-    </div>\n+            <img src={contact.img} alt=\"\" width=\"44\" height=\"44\" />\n+            <span>\n+              <span class=\"stay-in-touch-title\">{contact.label}</span>\n+              <span class=\"stay-in-touch-description\">{contact.description}</span>\n+            </span>\n+          </a>\n+        </li>\n+      ))}\n+    </ul>\n   </section>\n \n   <!-- Funding -->\n@@ -218,8 +219,70 @@ import bannerImage from \"../assets/bioimage-archive/banner.webp\";\n   }\n \n   .stay-in-touch-links {\n-    grid-template-columns: repeat(4, minmax(0, 1fr));\n-    max-width: 240px;\n+    display: grid;\n+    grid-template-columns: minmax(0, 1fr);\n+    gap: 16px 32px;\n+    margin: 24px 0 0;\n+    padding: 0;\n+    list-style: none;\n+  }\n+\n+  .stay-in-touch-link {\n+    display: flex;\n+    align-items: flex-start;\n+    gap: 12px;\n+    min-height: 44px;\n+    padding: 8px 0;\n+    border: 0;\n+    text-decoration: none;\n+  }\n+\n+  .stay-in-touch-link img {\n+    flex: 0 0 44px;\n+    width: 44px;\n+    height: 44px;\n+    object-fit: contain;\n+  }\n+\n+  .stay-in-touch-link > span {\n+    min-width: 0;\n+    overflow-wrap: anywhere;\n+  }\n+\n+  .stay-in-touch-title {\n+    display: block;\n+    font-size: 1.125rem;\n+    font-weight: 600;\n+    line-height: 1.4;\n+  }\n+\n+  .stay-in-touch-description {\n+    display: block;\n+    margin-top: 4px;\n+    color: #373a36;\n+    font-size: 1rem;\n+    line-height: 1.5;\n+  }\n+\n+  .stay-in-touch-link:hover .stay-in-touch-title {\n+    text-decoration: underline;\n+  }\n+\n+  .stay-in-touch-link:focus-visible {\n+    outline: 2px solid currentColor;\n+    outline-offset: 4px;\n+  }\n+\n+  @media (min-width: 600px) {\n+    .stay-in-touch-links {\n+      grid-template-columns: repeat(2, minmax(0, 1fr));\n+    }\n+  }\n+\n+  @media (min-width: 1200px) {\n+    .stay-in-touch-links {\n+      grid-template-columns: repeat(4, minmax(0, 1fr));\n+    }\n   }\n   </style>\n "
+    }
+  ]
+}
