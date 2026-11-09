@@ -1,0 +1,24 @@
+{
+  "pdf": "bia-ro-crate-validator.pdf",
+  "sha256": "fe15a62b824c6cf5ea73b65ed7ed331384816a103e9f477e011bd28c48a63c9d",
+  "pages": 18,
+  "source_files": {
+    "shared/style.tex": "0908431830b1fd781d9154c2a9d545ee2671fb464cd34a62c5498658e1310eea",
+    "bia-ro-crate-validator/source/overview.tex": "1eb1c99d02fd9fa0f78a447acd8b19ebb76916a487c927576cb02f39267f6b32",
+    "bia-ro-crate-validator/source/preamble.tex": "c33eb7c4b388806309b8aff7ee87ff6801c5fea25077da38913e5b740faf32d1",
+    "bia-ro-crate-validator/source/summary.tex": "4306f2aa328a8e7d48dde5470272394d1cf918d007e877a567bf4923dff5adb1",
+    "bia-ro-crate-validator/source/deck.tex": "76bb78f3790e55c935a4d4ab4743bb1d54909d7e28df4b7c9949865eb4a61dac",
+    "bia-ro-crate-validator/pull-requests/pr-22/slides.tex": "e4aef0cc1d49c314a10f317bc0d0adf1f7fa77394c15fd40900573df3451bd23",
+    "bia-ro-crate-validator/pull-requests/pr-20/slides.tex": "0c991c5d1f2d1b0e2bedbb672078d7d28ec71901d94a13e3605e9e9c2ef71b49",
+    "bia-ro-crate-validator/pull-requests/pr-18/slides.tex": "0b0862644536d262b71922d8bd9941538d49987c9e692927e74ed52188c50bbf",
+    "bia-ro-crate-validator/pull-requests/pr-19/slides.tex": "550629d58a329f8c6884afb6a92ebf994d4b3b5f60e977b1c7a706bff32b96ff",
+    "bia-ro-crate-validator/pull-requests/pr-21/slides.tex": "f49e53c5626c871981220aa8aa7168b809303ad699739f5baadd4964c260a279"
+  },
+  "layout_warnings": [],
+  "all_fonts_embedded_with_unicode_mappings": true,
+  "all_text_within_page": true,
+  "body_text_clear_of_footer": true,
+  "pr_links_match_inventory": true,
+  "screenshot_hashes_verified": false,
+  "scope": "Presentation output and retained source evidence; no new application tests or live-site claim."
+}

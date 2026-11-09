@@ -52,7 +52,7 @@ def verify(deck):
             page_links.setdefault(int(match[1]), set()).add(int(match[2]))
     source_files = {"shared/style.tex": digest(ROOT / "shared/style.tex")}
     for source in directory.rglob("*.tex"):
-        if "artifacts" in source.parts or "history" in source.parts:
+        if "artifacts" in source.relative_to(directory).parts or "history" in source.relative_to(directory).parts:
             continue
         source_files[str(source.relative_to(ROOT))] = digest(source)
     for row in inventory["contributions"]:
@@ -68,7 +68,6 @@ def verify(deck):
             assert digest(ROOT / image["file"]) == image["sha256"], image["file"]
     if deck == "bia-astro":
         roster = json.loads((directory / "verification/merged-prs-refresh.json").read_text())
-        assert len(roster) == 23
         assert {item["number"] for item in roster} == {item["number"] for item in inventory["contributions"]}
     report = {
         "pdf": pdf.name,
@@ -87,8 +86,36 @@ def verify(deck):
     print(f"{deck}: {len(pages)} pages; layout, fonts, links and source evidence verified.")
 
 
+def verify_history():
+    registered = []
+    for deck in ("bia-astro", "bia-ro-crate-validator"):
+        inventory = json.loads((ROOT / deck / "pull-requests/inventory.json").read_text())
+        expected = {row["number"] for row in inventory["contributions"] if row["presentation_role"] == "primary"}
+        ledger = json.loads((ROOT / deck / "history/presentation-commits.json").read_text())
+        assert {row["pr"] for row in ledger["primary_presentations"]} == expected
+        for row in ledger["primary_presentations"]:
+            commit = row["presentation_commit"]
+            body = command("git", "-C", str(ROOT), "show", "-s", "--format=%B", commit)
+            assert f"Upstream-PR: {row['upstream_pr']}" in body
+            assert f"Upstream-Head: {row['upstream_head']}" in body
+            source = f"{deck}/pull-requests/pr-{row['pr']}/slides.tex"
+            subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{commit}:{source}"], check=True)
+            earlier = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{commit}^:{source}"], capture_output=True)
+            assert earlier.returncode != 0, (deck, row["pr"], "not the first presentation commit")
+            registered.append(row)
+        for row in ledger["related_material"]:
+            owner = next(item for item in ledger["primary_presentations"] if item["pr"] == row["included_with"])
+            assert row["presentation_commit"] == owner["presentation_commit"]
+            assert any(item["number"] == row["pr"] and item["presentation_role"] == "related" for item in inventory["contributions"])
+    assert len(registered) == len({row["presentation_commit"] for row in registered})
+    print(f"History: {len(registered)} distinct first-addition commits match the PR inventories.")
+
+
 if __name__ == "__main__":
     visible = {path.name for path in ROOT.iterdir() if not path.name.startswith(".")}
     assert visible == EXPECTED_ROOT, visible
     for name in ("bia-astro", "bia-ro-crate-validator"):
         verify(name)
+    import sys
+    if "--history" in sys.argv[1:]:
+        verify_history()

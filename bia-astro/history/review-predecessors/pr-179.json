@@ -1,0 +1,62 @@
+{
+  "author": {
+    "id": "U_kgDODUHGkA",
+    "is_bot": false,
+    "login": "bijux",
+    "name": "Bijan Mousavi"
+  },
+  "body": "Add the EMBL-EBI Bioimaging LinkedIn link to the homepage's Stay in touch section.\n\n- Reuse the existing linkedin_embl_green.png asset, matching the other EMBL green social icons.\n- Link to https://www.linkedin.com/company/embl-ebi-bioimaging/ with descriptive alternative text and safe new-tab behavior.\n- Keep all four contact icons in a compact row on desktop and mobile.\n\nIssue: [BIOIM-233](https://embl.atlassian.net/browse/BIOIM-233)\n\nValidation:\n- Astro check: zero errors and zero warnings.\n- Browser checks: icon loading, destination URL, keyboard focus, and layout at 1440, 820, 375, and 320 pixels passed.\n- Production build: passed (output directed to artifacts/build/bioimage-archive).\n- The same browser checks passed against the production preview.\n- Current remote deployment and CI results are tracked on the replacement [PR #186](https://github.com/BioImage-Archive/BIA-astro/pull/186/checks).\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n\n---\n\nOpen replacement PR: [#186](https://github.com/BioImage-Archive/BIA-astro/pull/186).\n\nThis pull request was closed after the original fork was deleted. The same commits have been resubmitted in the replacement above, targeting `BioImage-Archive/BIA-astro:main`. Please continue the review there.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOKve4ws8AAAABZGhc2Q",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | df78c40c8de3d1f91bc934e8170abbe87e92d7a8 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ac23a81e88c9000084f853d |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-179--bia-beta-website.netlify.app](https://deploy-preview-179--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE3OS0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.R9jzUhGH8VTmTduJtHpsN-Km19p506s1YH7XZy8ajhw)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-179--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+      "createdAt": "2026-10-04T11:37:39Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/BioImage-Archive/BIA-astro/pull/179#issuecomment-5979528409",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOKve4ws8AAAABZWlrpQ",
+      "author": {
+        "login": "tzulueta"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "LGTM! If @Mandloi2309  approves I'm happy for you to merge",
+      "createdAt": "2026-10-05T14:20:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/BioImage-Archive/BIA-astro/pull/179#issuecomment-5996374949",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOKve4ws8AAAABZcYu5g",
+      "author": {
+        "login": "bijux"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "This work continues in the open replacement PR **[#186](https://github.com/BioImage-Archive/BIA-astro/pull/186)**, targeting `BioImage-Archive/BIA-astro:main`.\n\nThe replacement preserves this PR's title and commits. Please continue the review there.",
+      "createdAt": "2026-10-05T20:36:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/BioImage-Archive/BIA-astro/pull/179#issuecomment-6002454246",
+      "viewerDidAuthor": true
+    }
+  ],
+  "headRefOid": "df78c40c8de3d1f91bc934e8170abbe87e92d7a8",
+  "mergedAt": null,
+  "number": 179,
+  "state": "CLOSED",
+  "title": "feat(home): BIOIM-233 add linkedin link to stay in touch",
+  "url": "https://github.com/BioImage-Archive/BIA-astro/pull/179"
+}

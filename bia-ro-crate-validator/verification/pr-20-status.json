@@ -1,0 +1,10 @@
+{
+  "headRefOid": "2a31e59e3e65f861a99f3ce905c866162e081ced",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 20,
+  "reviewDecision": "CHANGES_REQUESTED",
+  "state": "OPEN",
+  "title": "fix(jsonld)!: preserve context semantics",
+  "url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/20"
+}

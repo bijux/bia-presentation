@@ -1,0 +1,62 @@
+{
+  "author": {
+    "id": "U_kgDODUHGkA",
+    "is_bot": false,
+    "login": "bijux",
+    "name": "Bijan Mousavi"
+  },
+  "body": "Add a study file-browsing action immediately after View in BioStudies (or View in EMPIAR) and Cite this entry on standard study pages.\n\n- Use Browse all files to jump to the existing BioFile Finder section when both table and tree views are available.\n- Use Browse HTTP to open the study's HTTP files directory when the embedded browser is unavailable, including incomplete viewer metadata and EMPIAR studies.\n- Preserve Globus access while replacing the separate HTTP action, avoiding duplicate top-level file-browsing buttons.\n- Reuse the existing study action styles and named slots.\n\nIssue: [BIOIM-259](https://embl.atlassian.net/browse/BIOIM-259)\n\nThe conditional label addresses the blocking review comment on PR #180. S-BIAD3971 uses Browse HTTP; S-BIAD2625 retains Browse all files for the in-page file list.\n\nValidation of the label change:\n\n- Astro source check: 113 files, zero errors, with generated artifacts excluded using a local verification configuration.\n- Development browser checks: all 15 pass for S-BIAD3971, S-BIAD2625, S-BIAD3397, S-BIAD3785, and EMPIAR-12780 at 1440, 820, and 375 pixels. Checks cover labels, action order, anchor navigation, HTTP fallback destinations and target/rel attributes, Globus availability, keyboard focus, citation dialog, and button bounds.\n- Diff whitespace check: passes.\n- A local production build was not rerun for this label-only correction. Netlify deployment and GitHub Actions results are checked separately on the published head. Embedded viewer content is not retested.\n\nReview head: `36a5a3e12becf77b545a93f9998a49b92744aa55`.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n\n---\n\nOpen replacement PR: [#187](https://github.com/BioImage-Archive/BIA-astro/pull/187).\n\nThis pull request was closed after the original fork was deleted. The same commits have been resubmitted in the replacement above, targeting `BioImage-Archive/BIA-astro:main`. Please continue the review there.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOKve4ws8AAAABZGngPw",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 36a5a3e12becf77b545a93f9998a49b92744aa55 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ac3bf5be4dd020008511443 |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-180--bia-beta-website.netlify.app](https://deploy-preview-180--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE4MC0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.b9d9rfAGTi_F0r4AMTD9Rhtjf_7Pdc1hfUQdEv5THYo)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-180--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+      "createdAt": "2026-10-04T11:50:46Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/BioImage-Archive/BIA-astro/pull/180#issuecomment-5979627583",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOKve4ws8AAAABZW-2Sg",
+      "author": {
+        "login": "tzulueta"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "[![issue(blocking)](https://img.shields.io/badge/issue-blocking-374151?labelColor=EF4444)](https://pullpo.io/cc?l=issue&d=blocking) \r\nFor submissions where we don't have the file list available in a section called \"Browse all files\", the button called **Browse all files** actually allows you to navigate the files using HTTP. Can we please rename the button in these instances to **Browse HTTP**?\r\n\r\nFor example here: https://deploy-preview-180--bia-beta-website.netlify.app/bioimage-archive/study/s-biad3971/\r\n\r\nThis is to differentiate this behaviour with the Browse all files button we have in submissions that have a file list display, that takes you to the Browse all files section: https://deploy-preview-180--bia-beta-website.netlify.app/bioimage-archive/study/s-biad2625/\r\n\r\n\r\n\r\n",
+      "createdAt": "2026-10-05T14:42:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/BioImage-Archive/BIA-astro/pull/180#issuecomment-5996787274",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOKve4ws8AAAABZcYwog",
+      "author": {
+        "login": "bijux"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "This work continues in the open replacement PR **[#187](https://github.com/BioImage-Archive/BIA-astro/pull/187)**, targeting `BioImage-Archive/BIA-astro:main`.\n\nThe replacement preserves this PR's title and commits. Please continue the review there.",
+      "createdAt": "2026-10-05T20:36:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/BioImage-Archive/BIA-astro/pull/180#issuecomment-6002454690",
+      "viewerDidAuthor": true
+    }
+  ],
+  "headRefOid": "36a5a3e12becf77b545a93f9998a49b92744aa55",
+  "mergedAt": null,
+  "number": 180,
+  "state": "CLOSED",
+  "title": "feat(study): BIOIM-259 add browse all files action",
+  "url": "https://github.com/BioImage-Archive/BIA-astro/pull/180"
+}

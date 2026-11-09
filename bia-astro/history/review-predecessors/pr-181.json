@@ -1,0 +1,62 @@
+{
+  "author": {
+    "id": "U_kgDODUHGkA",
+    "is_bot": false,
+    "login": "bijux",
+    "name": "Bijan Mousavi"
+  },
+  "body": "Replace the constrained, icon-only Stay in touch group with four labelled links across the homepage\u2019s normal content width.\n\n- Reuse the existing Email, GitHub, Bluesky, and LinkedIn icons at 44 CSS pixels, with a short purpose description beside each.\n- Use four columns on desktop, two at intermediate widths, and one on narrow screens, preserving all destinations.\n- Place LinkedIn immediately after Email us by swapping its complete entry with GitHub, as requested in review. The order is Email us, LinkedIn, Bluesky, GitHub.\n- Make each icon-and-text group one keyboard-accessible link, with visible focus and readable, naturally wrapping text. Align icons at the top so a wrapped description does not move one logo lower.\n\nIssue: [BIOIM-267](https://embl.atlassian.net/browse/BIOIM-267)\n\nValidation:\n\n- Astro source check: zero errors; generated artifacts excluded with a local check configuration.\n- Chromium layout, target-size, and keyboard checks: nine widths from 320 to 1440 CSS pixels passed.\n- 200% text enlargement: passed at 1440, 820, and 320 CSS pixels without contact content overflowing.\n- Diff whitespace check: passed.\n- Initial layout: Node production build and all twelve compiled-page browser cases passed. The final one-line icon alignment correction then passed the development browser checks, including equal icon-top positions within each row. The LinkedIn/GitHub swap also passed all twelve development browser cases, including icon-to-destination matching. The full local production build was not repeated for the icon alignment correction or contact-entry reorder; upstream deployment checks cover the published branch.\n- Native browser zoom and screen-reader testing have not been exercised. Upstream deployment and CI checks are tracked on this PR.\n\nDepends on [PR #186 \u2014 BIOIM-233](https://github.com/BioImage-Archive/BIA-astro/pull/186). Merge #186 first. This branch includes the LinkedIn commit from #186, followed by the BIOIM-267 layout, icon-alignment and contact-order commits. After #186 merges, rebase onto current main so the remaining comparison contains only those BIOIM-267 changes.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n\n---\n\nOpen replacement PR: [#190](https://github.com/BioImage-Archive/BIA-astro/pull/190).\n\nThis pull request was closed after the original fork was deleted. The same commits have been resubmitted in the replacement above, targeting `BioImage-Archive/BIA-astro:main`. Please continue the review there.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOKve4ws8AAAABZHsXMQ",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 34cdd4520d39dc3bb34eba23c2fb55544c3a1844 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ac3c139b21bb0000970b53f |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-181--bia-beta-website.netlify.app](https://deploy-preview-181--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE4MS0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.qRr_UharNYToaA4TssUwRbIL-VJ53c8qKH0-niCHAgM)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-181--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+      "createdAt": "2026-10-04T13:55:43Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/BioImage-Archive/BIA-astro/pull/181#issuecomment-5980755761",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOKve4ws8AAAABZWxmOQ",
+      "author": {
+        "login": "tzulueta"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "[![suggestion(if-minor)](https://img.shields.io/badge/suggestion-if--minor-14B8A6?labelColor=3B82F6)](https://pullpo.io/cc?l=suggestion&d=if-minor) \r\nLooks good to me! My only suggestion would be to please switch the github logo and link with the LinkedIn one. I think LinkedIn is our most popular way of communicating with users right now (other than email)\r\n",
+      "createdAt": "2026-10-05T14:30:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/BioImage-Archive/BIA-astro/pull/181#issuecomment-5996570169",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOKve4ws8AAAABZcY11Q",
+      "author": {
+        "login": "bijux"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "This work continues in the open replacement PR **[#190](https://github.com/BioImage-Archive/BIA-astro/pull/190)**, targeting `BioImage-Archive/BIA-astro:main`.\n\nThe replacement preserves this PR's title and commits. Please continue the review there.",
+      "createdAt": "2026-10-05T20:36:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/BioImage-Archive/BIA-astro/pull/181#issuecomment-6002456021",
+      "viewerDidAuthor": true
+    }
+  ],
+  "headRefOid": "34cdd4520d39dc3bb34eba23c2fb55544c3a1844",
+  "mergedAt": null,
+  "number": 181,
+  "state": "CLOSED",
+  "title": "feat(home): BIOIM-267 improve stay in touch layout",
+  "url": "https://github.com/BioImage-Archive/BIA-astro/pull/181"
+}

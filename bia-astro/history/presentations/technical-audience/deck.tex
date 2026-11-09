@@ -1,0 +1,580 @@
+% Compile with XeLaTeX; see README.md for the reproducible build command.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Scale=0.91,Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyvrb}
+\fvset{listparameters={\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}}
+\usepackage{booktabs,array}
+\title{A clearer, steadier BioImage Archive}
+\author{Bijan Mousavi}
+\date{9 November 2026}
+
+\definecolor{Paper}{HTML}{F7F7F2}
+\definecolor{Ink}{HTML}{152F3A}
+\definecolor{Teal}{HTML}{007F78}
+\definecolor{Mint}{HTML}{E5F1EA}
+\definecolor{Muted}{HTML}{52656B}
+\definecolor{Line}{HTML}{D5DFDA}
+\definecolor{Amber}{HTML}{9A5C12}
+\definecolor{Sand}{HTML}{F5EAD6}
+\definecolor{Rose}{HTML}{F3E7E2}
+\definecolor{Rust}{HTML}{A24B37}
+
+\setbeamercolor{normal text}{fg=Ink,bg=Paper}
+\setbeamercolor{frametitle}{fg=Ink,bg=Paper}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{itemize item}{fg=Teal}
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamerfont{frametitle}{series=\bfseries,size=\LARGE}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\scriptsize\textbullet}}
+\setbeamertemplate{itemize subitem}{\scriptsize\textbullet}
+\setlength{\parskip}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Teal,
+  pdftitle={A clearer, steadier BioImage Archive},
+  pdfauthor={Bijan Mousavi},
+  pdfsubject={23 merged BIA-astro contributions by Bijan Mousavi}}
+
+\newcommand{\prurl}[1]{https://github.com/BioImage-Archive/BIA-astro/pull/#1}
+\newcommand{\prlink}[1]{\href{\prurl{#1}}{PR \##1}}
+\newcommand{\sectionlabel}{TEAM WALKTHROUGH}
+\newcommand{\statuslabel}{9 NOVEMBER 2026}
+\newcommand{\statuscolor}{Muted}
+\newcommand{\sourcelabel}{BioImage-Archive / BIA-astro}
+\newcommand{\sectionmeta}[4]{%
+  \renewcommand{\sectionlabel}{#1}%
+  \renewcommand{\statuslabel}{#2}%
+  \renewcommand{\statuscolor}{#3}%
+  \renewcommand{\sourcelabel}{#4}}
+\newcommand{\eyebrow}[1]{{\fontsize{7.2}{9}\selectfont\addfontfeatures{LetterSpace=9}\color{Muted}\MakeUppercase{#1}}}
+\newcommand{\smallnote}[1]{{\fontsize{8.3}{10.3}\selectfont\color{Muted}#1}}
+\newcommand{\takeaway}[1]{\par\smallskip{\color{Teal}\rule{6mm}{0.6pt}}\hspace{2mm}{\small\bfseries #1}\par}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{1.5mm}%
+  \eyebrow{\sectionlabel}\par\vspace{1mm}%
+  {\fontsize{17.5}{20}\selectfont\bfseries\insertframetitle\par}%
+  \vspace{1.5mm}}
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[Line,line width=0.35pt] ([xshift=9mm,yshift=8mm]current page.south west) -- ([xshift=-9mm,yshift=8mm]current page.south east);
+    \node[anchor=west,inner sep=0pt,text=\statuscolor,font=\fontsize{6.6}{8}\selectfont\bfseries] at ([xshift=9mm,yshift=4.5mm]current page.south west) {\statuslabel};
+    \node[anchor=west,inner sep=0pt,text=Muted,font=\fontsize{6.4}{8}\selectfont] at ([xshift=43mm,yshift=4.5mm]current page.south west) {\sourcelabel};
+    \node[anchor=east,inner sep=0pt,text=Muted,font=\fontsize{7}{8}\selectfont] at ([xshift=-9mm,yshift=4.5mm]current page.south east) {\insertframenumber\,/\,\inserttotalframenumber};
+  \end{tikzpicture}\vspace{9mm}}
+
+\newtcolorbox{panel}[1][]{enhanced,boxrule=0pt,colback=white,coltext=Ink,
+  arc=1.5mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,
+  before upper={\raggedright},before skip=0pt,after skip=0pt,#1}
+\newtcolorbox{codepanel}[1]{enhanced,boxrule=0pt,colback=Ink,coltext=Paper,
+  arc=1.5mm,left=3mm,right=3mm,top=2.4mm,bottom=2.4mm,
+  title={#1},colbacktitle=Ink,coltitle=white,fonttitle=\fontsize{8}{10}\selectfont\bfseries,
+  toptitle=2mm,bottomtitle=0mm,before skip=0pt,after skip=0pt}
+\newcommand{\pill}[2]{\tikz[baseline=-0.6ex]\node[rounded corners=1mm,fill=#1!10,text=#1,inner xsep=1.7mm,inner ysep=1mm,font=\fontsize{7}{8}\selectfont\bfseries]{#2};}
+\newcommand{\stat}[3]{\begin{panel}\eyebrow{#1}\par{\fontsize{29}{32}\selectfont\bfseries\color{Teal}#2}\par\smallnote{#3}\end{panel}}
+\newcommand{\maprow}[4]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.13\textwidth}\bfseries\prlink{#1}\end{column}
+    \begin{column}{0.65\textwidth}#2\end{column}
+    \begin{column}{0.17\textwidth}\raggedleft\pill{#3}{#4}\end{column}
+  \end{columns}\vspace{4.5mm}}
+
+\newcommand{\PR}[3]{\sectionmeta{#2 / PR #1}{MERGED · #3}{Teal}{\prlink{#1}\enspace / BIA-astro}}
+\newcommand{\point}[2]{\par{\fontsize{10.2}{12}\selectfont\bfseries #1}\par{\fontsize{9.6}{11.8}\selectfont #2}\par\vspace{1mm}}
+\newcommand{\shot}[2][]{\includegraphics[#1]{assets/bia-astro/#2}}
+\newcommand{\captiontext}[1]{\par\vspace{1mm}\smallnote{#1}\par}
+\newcommand{\changeboxes}[2]{%
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.485\textwidth}\begin{panel}[colback=Rose]\eyebrow{Problem}\par\small #1\end{panel}\end{column}
+\begin{column}{0.485\textwidth}\begin{panel}[colback=Mint]\eyebrow{Change}\par\small #2\end{panel}\end{column}
+\end{columns}}
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[Mint] ([xshift=112mm]current page.south west) rectangle (current page.north east);
+\draw[Line,line width=.4pt] ([xshift=112mm]current page.south west) -- ([xshift=112mm]current page.north west);
+\node[anchor=north west,inner sep=0pt] at ([xshift=10mm,yshift=-10mm]current page.north west) {\eyebrow{BioImage Archive / web application}};
+\node[anchor=north west,inner sep=0pt,text width=99mm] at ([xshift=10mm,yshift=-24mm]current page.north west) {\fontsize{28}{31}\selectfont\bfseries A clearer, steadier\\BioImage Archive};
+\node[anchor=north west,inner sep=0pt,text width=90mm] at ([xshift=10mm,yshift=-52mm]current page.north west) {\fontsize{12}{16}\selectfont Small changes that make content easier\\to find, read and use.};
+\node[anchor=south west,inner sep=0pt] at ([xshift=10mm,yshift=14mm]current page.south west) {\pill{Teal}{23 MERGED PULL REQUESTS}};
+\node[anchor=south west,inner sep=0pt,text=Muted,font=\fontsize{8}{10}\selectfont] at ([xshift=10mm,yshift=7mm]current page.south west) {Bijan Mousavi\hspace{4mm}9 November 2026};
+\foreach \y/\label in {63/{Find},47/{Read},31/{Interact},15/{Maintain}} {
+\node[anchor=center,fill=white,rounded corners=1.5mm,minimum width=34mm,minimum height=11mm,text=Teal,font=\fontsize{12}{14}\selectfont\bfseries] at ([xshift=136mm,yshift=\y mm]current page.south west) {\label};}
+\end{tikzpicture}
+\end{frame}
+
+\sectionmeta{The contribution map}{VERIFIED · 9 NOV 2026}{Muted}{23 merged PRs by \texttt{bijux}}
+\begin{frame}{Four parts of the same user experience}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}
+\begin{panel}[height=20mm]\eyebrow{01 / Find and reach}\par\textbf{6 contributions}\par\small Contacts, news, study actions and files.\end{panel}\vspace{3mm}
+\begin{panel}[height=20mm]\eyebrow{03 / Interact reliably}\par\textbf{5 contributions}\par\small Search state, tables and optional controls.\end{panel}
+\end{column}
+\begin{column}{.485\textwidth}
+\begin{panel}[height=20mm]\eyebrow{02 / Read the metadata}\par\textbf{4 contributions}\par\small Dimensions, ontology links and grouping.\end{panel}\vspace{3mm}
+\begin{panel}[height=20mm]\eyebrow{04 / Maintain the application}\par\textbf{8 contributions}\par\small Valid templates, document structure and source.\end{panel}
+\end{column}
+\end{columns}
+\captiontext{Each PR has its own slide; two larger changes have a second page. Screenshots are retained review captures.}
+\end{frame}
+
+\PR{186}{Find and reach}{6 OCT 2026}
+\begin{frame}{One more way to reach the team}
+\begin{panel}\shot[width=\linewidth]{linkedin-row.png}\end{panel}
+\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}\point{The gap}{The homepage contact row did not include the team's LinkedIn page.}\end{column}
+\begin{column}{.48\textwidth}\point{The change}{Add the EMBL-EBI Bioimaging LinkedIn link, matching the existing contact icons.}\end{column}
+\end{columns}
+\takeaway{Visitors can find the team where they already follow its work.}
+\captiontext{Historical review capture. PR \#190 subsequently replaced this compact icon row with labelled links.}
+\end{frame}
+
+\PR{190}{Find and reach}{9 OCT 2026}
+\begin{frame}{Make each contact link explain itself}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.72\textwidth}
+\begin{panel}\shot[width=\linewidth]{contact-desktop.png}\end{panel}\vspace{3mm}
+\point{Purpose beside the icon}{Support by email, updates on social channels, and code on GitHub.}
+\point{One layout across screen sizes}{Four columns on desktop, two in the middle, one on mobile. Keep keyboard focus visible.}
+\end{column}
+\begin{column}{.235\textwidth}
+\begin{panel}[left=1mm,right=1mm,top=1mm,bottom=1mm]\shot[width=\linewidth]{contact-mobile.png}\end{panel}
+\end{column}
+\end{columns}
+\captiontext{Review captures: final link order, same destinations.}
+\end{frame}
+
+\PR{187}{Find and reach}{6 OCT 2026}
+\begin{frame}{A direct route from a study to its files}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.71\textwidth}
+\begin{panel}[colback=Mint]\point{Browse all files}{Jump to the study's embedded file browser when its table and tree are available.}\end{panel}\vspace{3mm}
+\begin{panel}\point{Browse HTTP}{Open the HTTP directory when the embedded browser is unavailable or incomplete.}\end{panel}
+\vspace{2mm}\smallnote{The action follows the existing study and citation actions. Existing Globus access is retained.}
+\end{column}
+\begin{column}{.235\textwidth}
+\eyebrow{Two real paths}\par\vspace{2mm}
+\shot[width=.95\linewidth,viewport=0 485 150 540,clip]{browse-embedded.png}\par\vspace{3mm}
+\shot[width=.95\linewidth,viewport=0 290 150 345,clip]{browse-http.png}
+\end{column}
+\end{columns}
+\captiontext{Review examples: S-BIAD2625 uses the embedded browser; S-BIAD3971 uses HTTP.}
+\end{frame}
+
+\PR{188}{Find and reach}{6 OCT 2026}
+\begin{frame}{A released button should look released}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.64\textwidth}
+\point{The problem}{Study actions could keep a depressed appearance after activation because focus reused the pressed geometry.}
+\point{The change}{Separate focus, hover and active styling. Releasing the control restores its resting appearance.}
+\point{Keep keyboard access}{Focus remains visible; navigation actions use a single styled link. The citation dialog still uses a button.}
+\end{column}
+\begin{column}{.30\textwidth}
+\begin{panel}\shot[width=\linewidth]{keyboard-focus.png}\end{panel}
+\captiontext{Keyboard-focus review capture. The outline is intentional.}
+\end{column}
+\end{columns}
+\takeaway{A focus indicator remains; a stuck pressed state does not.}
+\end{frame}
+
+\PR{189}{Find and reach}{12 OCT 2026}
+\begin{frame}{Show the newest news story first}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}\eyebrow{Before / review capture}\par\vspace{1mm}\shot[width=\linewidth,viewport=0 160 1024 438,clip]{news-before.png}\end{column}
+\begin{column}{.485\textwidth}\eyebrow{After / review capture}\par\vspace{1mm}\shot[width=\linewidth,viewport=0 160 1024 438,clip]{news-after.png}\end{column}
+\end{columns}
+\vspace{3mm}
+\point{Sort by the editorial date}{Newest first, with a deterministic tie-break for equal dates. Reject missing or impossible calendar dates.}
+\point{Preserve the carousel}{Keep autoplay, wrapping and manual navigation.}
+\captiontext{Review catalogue; the newest article can change.}
+\end{frame}
+
+\PR{198}{Find and reach}{19 OCT 2026}
+\begin{frame}[fragile]{Give the mailing-list button a square shape}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.44\textwidth}
+\eyebrow{Before / screenshot from review}\par\vspace{2mm}
+\shot[width=\linewidth]{pr198-review-mailing-button.png}
+\captiontext{The local rounded-corner override stood out from the Visual Framework button.}
+\end{column}
+\begin{column}{.51\textwidth}
+\begin{codepanel}{Final change — News.astro}
+\begin{Verbatim}[fontsize=\fontsize{9}{12}\selectfont]
+Remove:
+style="border-radius:10px;"
+\end{Verbatim}
+\end{codepanel}\vspace{3mm}
+\point{Inherit the existing square style}{Keep the subscription destination, size, colour and shadow.}
+\end{column}
+\end{columns}
+\takeaway{The merged change affects the homepage mailing-list button only.}
+\captiontext{The broader button inventory discussed during review was outside the final diff.}
+\end{frame}
+
+\PR{191}{Read the metadata}{6 OCT 2026}
+\begin{frame}[fragile]{Tiny physical dimensions stay readable}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.65\textwidth}
+\begin{codepanel}{Physical image size — S-BIAD1154 review example}
+\begin{Verbatim}[fontsize=\fontsize{9}{12}\selectfont]
+Before
+0.000010 x 0.000010 x 0.0000052 m
+
+After
+1.0e-5 x 1.0e-5 x 5.2e-6 m
+\end{Verbatim}
+\end{codepanel}\vspace{3mm}
+\point{One notation, two significant digits}{Format the original values directly in exponential notation. Keep units and missing-value behaviour.}
+\end{column}
+\begin{column}{.30\textwidth}
+\begin{panel}[left=1mm,right=1mm]\shot[width=\linewidth,viewport=75 1680 360 1900,clip]{dimensions-after.png}\end{panel}
+\captiontext{Crop from the changed-source image-page review.}
+\end{column}
+\end{columns}
+\captiontext{Display formatting only: pixel dimensions, channel counts, time steps and source data are unchanged.}
+\end{frame}
+
+\PR{192}{Read the metadata}{12 OCT 2026}
+\begin{frame}[fragile]{Turn an imaging-method ID into a useful lookup}
+\begin{panel}\shot[width=\linewidth,viewport=385 460 1190 525,clip]{fbbi-study.png}\end{panel}
+\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}\point{From identifier to search}{Recognise supported FBBI IDs and OBO IRIs, preserve all eight digits, and link to an FBBI-scoped OLS search.}\end{column}
+\begin{column}{.485\textwidth}\point{Keep uncertain input visible}{Unknown values remain escaped text. Missing IDs add no empty row; names and IDs are not paired by position.}\end{column}
+\end{columns}
+\takeaway{A route to look up a term; the link does not validate that term.}
+\captiontext{Historical study-page review capture; the shared row also appears in image metadata.}
+\end{frame}
+
+\PR{196}{Read the metadata}{16 OCT 2026}
+\begin{frame}{Give long dataset metadata a clear hierarchy}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\point{The problem}{Long metadata blocks obscured which records belonged to each dataset.}
+\point{The change}{Dataset headings, named groups and independent native disclosure controls make the structure visible.}
+\point{Keep the overview visible}{Keep descriptions, file counts, formats and voxel information outside the disclosures.}
+\end{column}
+\begin{column}{.475\textwidth}
+\begin{panel}[left=1mm,right=1mm,top=1mm,bottom=1mm]\shot[width=\linewidth,viewport=0 190 704 601,clip]{dataset-open.png}\end{panel}
+\captiontext{Retained local study capture of the grouped layout.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{A clearer layout must keep the information}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\eyebrow{Review: a missing repetition marker}\par\vspace{2mm}
+\shot[width=.75\linewidth]{pr196-review-beta.png}\par\vspace{2mm}
+\shot[width=.75\linewidth]{pr196-review-proposal.png}
+\captiontext{PR screenshots: baseline above; intermediate proposal below, corrected before merge.}
+\end{column}
+\begin{column}{.48\textwidth}
+\begin{panel}[colback=Mint]\point{Retained in the final change}{Restore ``(as above)'', preserve metadata order and values, and keep zero file counts valid.}\point{Related safeguards}{Escape text without damaging scientific notation; use distinct viewer-pane IDs.}\end{panel}
+\end{column}
+\end{columns}
+\takeaway{Improve navigation while preserving the study's meaning.}
+\end{frame}
+
+\PR{207}{Read the metadata}{5 NOV 2026}
+\begin{frame}{Keep descriptions when taxonomy is missing}
+\changeboxes{AI dataset rendering assumed biological entities were present and tied useful fields to taxonomy.}{Handle missing or null entities safely; render descriptions and imaging methods when independently available.}
+\vspace{3mm}
+\begin{panel}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.42\textwidth}\eyebrow{Example input}\par\small No organism classification.\\Description and imaging method exist.\end{column}
+\begin{column}{.08\textwidth}\centering\Large\color{Teal}$\longrightarrow$\end{column}
+\begin{column}{.43\textwidth}\eyebrow{Result}\par\small Show the available information.\\Keep valid neighbouring records.\end{column}
+\end{columns}
+\end{panel}
+\takeaway{Incomplete optional metadata need not break the page.}
+\end{frame}
+
+\PR{197}{Interact reliably}{16 OCT 2026}
+\begin{frame}{The checkbox should match the active filter}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.30\textwidth}\eyebrow{Before}\par\vspace{2mm}\shot[width=\linewidth]{facet-before.png}\end{column}
+\begin{column}{.30\textwidth}\eyebrow{After}\par\vspace{2mm}\shot[width=\linewidth]{facet-after.png}\end{column}
+\begin{column}{.34\textwidth}\point{The problem}{A numeric filter could stay active while its checkbox looked unchecked. A later submission could drop it.}\point{The change}{Retain selected numeric options, even when the API omits their bucket.}\end{column}
+\end{columns}
+\takeaway{Search state and visible controls tell the same story.}
+\captiontext{Retained browser review captures using saved API responses. No backend change.}
+\end{frame}
+
+\begin{frame}[fragile]{A minus sign is not always a range separator}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{codepanel}{A physical-size interval}
+\begin{Verbatim}[fontsize=\fontsize{12}{16}\selectfont]
+1e-7 - 2e-7
+\end{Verbatim}
+\end{codepanel}\vspace{3mm}
+\begin{panel}[colback=Mint]\small\textbf{Parse two complete numbers.}\\The minus in \texttt{1e-7} belongs to the exponent.\end{panel}
+\end{column}
+\begin{column}{.47\textwidth}
+\point{Preserve the authored endpoints}{Send lower and upper bounds without truncating exponent notation.}
+\point{Keep existing search semantics}{Retain API bucket order and supported legacy URL values. A missing count stays unknown rather than becoming zero.}
+\end{column}
+\end{columns}
+\captiontext{Illustrative interval from the merged parser's supported syntax; not a scientific measurement.}
+\end{frame}
+
+\PR{205}{Interact reliably}{20 OCT 2026}
+\begin{frame}[fragile]{Guard optional controls in JavaScript}
+\changeboxes{Scripts accessed an image table or copy button even when that element was absent.}{Check that the element exists before reading its data or installing its handler.}
+\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}\begin{codepanel}{Viewable-images table — simplified}
+\begin{Verbatim}[fontsize=\small]
+if (tableEl) {
+  // initialise the table
+}
+\end{Verbatim}
+\end{codepanel}\end{column}
+\begin{column}{.485\textwidth}\begin{codepanel}{Image copy control — simplified}
+\begin{Verbatim}[fontsize=\small]
+if (copyUrlButton) {
+  // install the copy handler
+}
+\end{Verbatim}
+\end{codepanel}\end{column}
+\end{columns}
+\captiontext{Existing controls retain their behaviour. Focused regression tests cover the missing-element paths.}
+\end{frame}
+
+\PR{206}{Interact reliably}{20 OCT 2026}
+\begin{frame}[fragile]{Share the table instance with the view switch}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{panel}[colback=Rose]\eyebrow{Before}\par\small The table instance was local to the initialisation callback. The view-switch handler could not access it.\par\vspace{2mm}\texttt{dataTable is not defined}\end{panel}
+\end{column}
+\begin{column}{.475\textwidth}
+\begin{codepanel}{Shared scope — simplified}
+\begin{Verbatim}[fontsize=\small]
+let dataTable;
+
+// initialisation assigns it
+// view switching reuses it
+\end{Verbatim}
+\end{codepanel}
+\end{column}
+\end{columns}
+\vspace{3mm}\point{Switch the Volume EM gallery without recreating the table}{Keep the existing instance and its state available when adjusting columns after a view change.}
+\captiontext{This fixes instance scope. PR \#209 separately fixes dependency loading order.}
+\end{frame}
+
+\PR{209}{Interact reliably}{5 NOV 2026}
+\begin{frame}{Load jQuery before DataTables}
+\point{The problem}{DataTables could execute before jQuery, producing \texttt{jQuery is not defined}, especially with a slow response.}
+\vspace{3mm}
+\begin{tikzpicture}[node distance=6mm,>=Stealth]
+\node[fill=Mint,rounded corners=1.5mm,minimum width=35mm,minimum height=14mm,font=\bfseries] (a) {jQuery};
+\node[right=of a,fill=Mint,rounded corners=1.5mm,minimum width=35mm,minimum height=14mm,font=\bfseries] (b) {DataTables};
+\node[right=of b,fill=white,rounded corners=1.5mm,minimum width=41mm,minimum height=14mm,font=\small\bfseries] (c) {Existing initialisation};
+\draw[->,Teal,line width=.8pt] (a) -- (b);\draw[->,Teal,line width=.8pt] (b) -- (c);
+\end{tikzpicture}
+\vspace{3mm}
+\point{The change}{Use ordered deferred classic scripts in the three affected layouts and the Volume EM page. Keep dependency URLs and versions.}
+\takeaway{Make the dependency relationship explicit instead of relying on network timing.}
+\end{frame}
+
+\PR{211}{Interact reliably}{5 NOV 2026}
+\begin{frame}[fragile]{One model link, one interactive element}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}\begin{codepanel}{Before — simplified}
+\begin{Verbatim}[fontsize=\small]
+<a href={modelUrl}>
+  <button>Link to model</button>
+</a>
+\end{Verbatim}
+\end{codepanel}\end{column}
+\begin{column}{.485\textwidth}\begin{codepanel}{After — simplified}
+\begin{Verbatim}[fontsize=\small]
+<a href={modelUrl}
+   class="vf-button ...">
+  Link to model
+</a>
+\end{Verbatim}
+\end{codepanel}\end{column}
+\end{columns}
+\vspace{3mm}
+\point{Use native navigation}{Replace the nested button with a single styled link. Preserve the destination and appearance, with one keyboard stop.}
+\takeaway{Navigation behaves like a link because it is a link.}
+\end{frame}
+
+\PR{200}{Maintain the application}{16 OCT 2026}
+\begin{frame}[fragile]{Close the template before interpreting the page}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}
+\point{The problem}{Five Astro parser errors blocked source checking. Shared interfaces and component markup had missing or unmatched boundaries.}
+\point{The change}{Close two frontmatter blocks; balance the citation and EMPIAR markup; remove orphan SVG closers from a gallery card.}
+\end{column}
+\begin{column}{.45\textwidth}
+\begin{codepanel}{An interface-only Astro component}
+\begin{Verbatim}[fontsize=\small]
+---
+export interface Example {
+  uuid: string;
+}
+---
+\end{Verbatim}
+\end{codepanel}
+\captiontext{Illustrative delimiter repair.}
+\end{column}
+\end{columns}
+\takeaway{A source-structure repair, with existing content and logic retained.}
+\end{frame}
+
+\PR{201}{Maintain the application}{20 OCT 2026}
+\begin{frame}{Keep AI metadata inside its own layout}
+\changeboxes{Unbalanced containers and stray punctuation broke AI metadata templates.}{Balance the markup and let the shared layout own the document body.}
+\vspace{2mm}
+\point{Four application surfaces}{Dataset and model pages, AI-ready studies and the analysed-studies index.}
+\point{Also in the final diff}{Restore the preview-deployment wait to 180 seconds. Preserve metadata values and filtering logic.}
+\end{frame}
+
+\PR{202}{Maintain the application}{20 OCT 2026}
+\begin{frame}[fragile]{Match the image-page layout boundaries}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{codepanel}{Correct layout boundary — simplified}
+\begin{Verbatim}[fontsize=\fontsize{9}{12}\selectfont]
+<BaseLayoutWithBreadcrumbs ...>
+  <div>
+    ...image content...
+  </div>
+</BaseLayoutWithBreadcrumbs>
+\end{Verbatim}
+\end{codepanel}
+\end{column}
+\begin{column}{.475\textwidth}
+\point{Three image routes}{Standard image, AI gallery image and spatial-omics image.}
+\point{The repair}{Match the closing layout name, close the content wrapper and remove nested body tags where present.}
+\point{The effect}{Resolve three parser failures while retaining image content, scripts and destinations.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\PR{203}{Maintain the application}{20 OCT 2026}
+\begin{frame}{Let gallery components own only their markup}
+\begin{panel}
+\begin{tabular}{@{}L{.34\linewidth}L{.58\linewidth}@{}}
+\textbf{Gallery collection} & Remove a closing body tag owned by the layout.\\[3mm]
+\textbf{Tomogram card} & Remove a closing link tag whose opener is commented out.\\[3mm]
+\textbf{Volume EM gallery} & Remove nested body tags and an extra control-container closer.
+\end{tabular}
+\end{panel}
+\vspace{3mm}
+\point{The result}{Balanced gallery templates with the existing cards, view controls and content retained.}
+\takeaway{No new gallery feature; a clear boundary between page and component.}
+\end{frame}
+
+\PR{204}{Maintain the application}{20 OCT 2026}
+\begin{frame}{Repair home, project and study markup}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}
+\begin{panel}[height=34mm]\eyebrow{Home and project}\par\vspace{2mm}\small Close the homepage banner container and the project banner section.\end{panel}
+\end{column}
+\begin{column}{.485\textwidth}
+\begin{panel}[height=34mm]\eyebrow{Study routes}\par\vspace{2mm}\small Match the breadcrumb-layout closer, remove page-owned body tags, and close the spatial-omics licence container.\end{panel}
+\end{column}
+\end{columns}
+\vspace{3mm}
+\takeaway{Restore valid template structure without changing study content or links.}
+\end{frame}
+
+\PR{210}{Maintain the application}{5 NOV 2026}
+\begin{frame}[fragile]{Keep document infrastructure inside the body}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.44\textwidth}
+\begin{codepanel}{Document ownership — simplified}
+\begin{Verbatim}[fontsize=\small]
+<html>
+  <head>styles and links</head>
+  <body>
+    masthead
+    page content
+    BIA footer
+    EMBL footer loader
+  </body>
+</html>
+\end{Verbatim}
+\end{codepanel}
+\end{column}
+\begin{column}{.51\textwidth}
+\point{Four shared layouts}{Base, EMPIAR, Minimal and Projects.}
+\point{Place infrastructure inside the body}{Move masthead and footer scripts into the document; keep styles and resource links in the head.}
+\point{Keep footer injection working}{Give the EMBL loader an explicit body target so its footer follows the BIA footer.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\PR{212}{Maintain the application}{5 NOV 2026}
+\begin{frame}{Remove dead code while keeping live behaviour}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}
+\begin{panel}[colback=Rose,height=28mm]\eyebrow{Remove}\par\vspace{2mm}\small Unused imports, unused exported helpers and unused local bindings across seven files.\end{panel}
+\end{column}
+\begin{column}{.485\textwidth}
+\begin{panel}[colback=Mint,height=28mm]\eyebrow{Preserve}\par\vspace{2mm}\small Internally used helpers as private functions; DataTable initialisation and callback argument positions.\end{panel}
+\end{column}
+\end{columns}
+\vspace{3mm}
+\point{The practical benefit}{A smaller public surface and less misleading source, with existing page behaviour retained.}
+\captiontext{Maintenance work; the final diff does not establish a measured performance gain.}
+\end{frame}
+
+\PR{213}{Maintain the application}{5 NOV 2026}
+\begin{frame}[fragile]{Delete obsolete selectors; keep the active rules}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\point{The change}{Remove unused card, search, SPORA, citation and footer selectors across eight files.}
+\point{The important detail}{Check child and dynamic markup. When only one selector in a group is unused, retain the active members.}
+\end{column}
+\begin{column}{.475\textwidth}
+\begin{codepanel}{Selector group — simplified}
+\begin{Verbatim}[fontsize=\small]
+Before
+.physical-size,
+.image-size,
+.voxel-size { ... }
+
+After
+.physical-size,
+.image-size { ... }
+\end{Verbatim}
+\end{codepanel}
+\end{column}
+\end{columns}
+\captiontext{The declarations still apply to the two active selectors. No visual redesign is claimed.}
+\end{frame}
+
+\sectionmeta{What these contributions add up to}{23 MERGED PRs}{Teal}{BioImage-Archive / BIA-astro}
+\begin{frame}{A steadier experience, from page to source}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}
+\point{Easier to find}{Clear contact links, newer news first and direct file access.}
+\point{Easier to read}{Consistent dimensions, useful ontology lookups and grouped metadata.}
+\end{column}
+\begin{column}{.485\textwidth}
+\point{Easier to use}{Filters that stay selected and controls that survive missing optional data.}
+\point{Easier to maintain}{Valid templates, explicit dependencies and less unused source.}
+\end{column}
+\end{columns}
+\vspace{3mm}
+\begin{panel}[colback=Mint]\small\textbf{Traceable to the merged changes.}\quad Every PR is linked in the footer. Final diffs, screenshot provenance and short presenter notes accompany the deck.\end{panel}
+\captiontext{Coverage verified on 9 November 2026. Merged source and historical review captures; no new live-site certification.}
+\end{frame}
+\end{document}

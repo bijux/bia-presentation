@@ -1,0 +1,416 @@
+% Compile with XeLaTeX; see README.md for the reproducible build command.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{texgyrecursor}[Scale=0.91,Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyvrb}
+\fvset{listparameters={\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}}
+\usepackage{booktabs,array}
+\title{More dependable BIA metadata}
+\author{Bijan Mousavi}
+\date{9 November 2026}
+
+\definecolor{Paper}{HTML}{F7F7F2}
+\definecolor{Ink}{HTML}{152F3A}
+\definecolor{Teal}{HTML}{007F78}
+\definecolor{Mint}{HTML}{E5F1EA}
+\definecolor{Muted}{HTML}{52656B}
+\definecolor{Line}{HTML}{D5DFDA}
+\definecolor{Amber}{HTML}{9A5C12}
+\definecolor{Sand}{HTML}{F5EAD6}
+\definecolor{Rose}{HTML}{F3E7E2}
+\definecolor{Rust}{HTML}{A24B37}
+
+\setbeamercolor{normal text}{fg=Ink,bg=Paper}
+\setbeamercolor{frametitle}{fg=Ink,bg=Paper}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{itemize item}{fg=Teal}
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamerfont{frametitle}{series=\bfseries,size=\LARGE}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\scriptsize\textbullet}}
+\setbeamertemplate{itemize subitem}{\scriptsize\textbullet}
+\setlength{\parskip}{0.25em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Teal,
+  pdftitle={More dependable BIA metadata},
+  pdfauthor={Bijan Mousavi},
+  pdfsubject={Merged pull requests 18, 19 and 21, with context-preservation PR 20 in review}}
+
+\newcommand{\prurl}[1]{https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/#1}
+\newcommand{\prlink}[1]{\href{\prurl{#1}}{PR \##1}}
+\newcommand{\sectionlabel}{TEAM WALKTHROUGH}
+\newcommand{\statuslabel}{9 NOVEMBER 2026}
+\newcommand{\statuscolor}{Muted}
+\newcommand{\sourcelabel}{BioImage-Archive / bia-ro-crate-validator}
+\newcommand{\sectionmeta}[4]{%
+  \renewcommand{\sectionlabel}{#1}%
+  \renewcommand{\statuslabel}{#2}%
+  \renewcommand{\statuscolor}{#3}%
+  \renewcommand{\sourcelabel}{#4}}
+\newcommand{\eyebrow}[1]{{\fontsize{7.2}{9}\selectfont\addfontfeatures{LetterSpace=9}\color{Muted}\MakeUppercase{#1}}}
+\newcommand{\smallnote}[1]{{\fontsize{8.3}{11}\selectfont\color{Muted}#1}}
+\newcommand{\takeaway}[1]{\par\smallskip{\color{Teal}\rule{6mm}{0.6pt}}\hspace{2mm}{\small\bfseries #1}\par}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{3mm}%
+  \eyebrow{\sectionlabel}\par\vspace{1.6mm}%
+  {\fontsize{20}{23}\selectfont\bfseries\insertframetitle\par}%
+  \vspace{2mm}}
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[Line,line width=0.35pt] ([xshift=9mm,yshift=8mm]current page.south west) -- ([xshift=-9mm,yshift=8mm]current page.south east);
+    \node[anchor=west,inner sep=0pt,text=\statuscolor,font=\fontsize{6.6}{8}\selectfont\bfseries] at ([xshift=9mm,yshift=4.5mm]current page.south west) {\statuslabel};
+    \node[anchor=west,inner sep=0pt,text=Muted,font=\fontsize{6.4}{8}\selectfont] at ([xshift=43mm,yshift=4.5mm]current page.south west) {\sourcelabel};
+    \node[anchor=east,inner sep=0pt,text=Muted,font=\fontsize{7}{8}\selectfont] at ([xshift=-9mm,yshift=4.5mm]current page.south east) {\insertframenumber\,/\,\inserttotalframenumber};
+  \end{tikzpicture}\vspace{9mm}}
+
+\newtcolorbox{panel}[1][]{enhanced,boxrule=0pt,colback=white,coltext=Ink,
+  arc=1.5mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  before upper={\raggedright},before skip=0pt,after skip=0pt,#1}
+\newtcolorbox{codepanel}[1]{enhanced,boxrule=0pt,colback=Ink,coltext=Paper,
+  arc=1.5mm,left=3mm,right=3mm,top=2.4mm,bottom=2.4mm,
+  title={#1},colbacktitle=Ink,coltitle=white,fonttitle=\fontsize{8}{10}\selectfont\bfseries,
+  toptitle=2mm,bottomtitle=0mm,before skip=0pt,after skip=0pt}
+\newcommand{\pill}[2]{\tikz[baseline=-0.6ex]\node[rounded corners=1mm,fill=#1!10,text=#1,inner xsep=1.7mm,inner ysep=1mm,font=\fontsize{7}{8}\selectfont\bfseries]{#2};}
+\newcommand{\stat}[3]{\begin{panel}\eyebrow{#1}\par{\fontsize{29}{32}\selectfont\bfseries\color{Teal}#2}\par\smallnote{#3}\end{panel}}
+\newcommand{\maprow}[4]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.13\textwidth}\bfseries\prlink{#1}\end{column}
+    \begin{column}{0.65\textwidth}#2\end{column}
+    \begin{column}{0.17\textwidth}\raggedleft\pill{#3}{#4}\end{column}
+  \end{columns}\vspace{4.5mm}}
+
+\begin{document}
+
+% 01 — Opening.
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Mint] ([xshift=112mm]current page.south west) rectangle (current page.north east);
+  \draw[Line,line width=0.4pt] ([xshift=112mm]current page.south west) -- ([xshift=112mm]current page.north west);
+  \node[anchor=north west,inner sep=0pt] at ([xshift=10mm,yshift=-10mm]current page.north west) {\eyebrow{BioImage Archive / engineering contributions}};
+  \node[anchor=north west,inner sep=0pt,text width=99mm] at ([xshift=10mm,yshift=-24mm]current page.north west) {\fontsize{29}{32}\selectfont\bfseries More dependable\\BIA metadata};
+  \node[anchor=north west,inner sep=0pt,text width=91mm] at ([xshift=10mm,yshift=-52mm]current page.north west) {\fontsize{12}{16}\selectfont Vocabulary, dates, ontology checks\\and JSON-LD context preservation.};
+  \node[anchor=south west,inner sep=0pt] at ([xshift=10mm,yshift=14mm]current page.south west) {\pill{Teal}{3 MERGED}\hspace{2mm}\pill{Amber}{1 IN REVIEW}};
+  \node[anchor=south west,inner sep=0pt,text=Muted,font=\fontsize{8}{10}\selectfont] at ([xshift=10mm,yshift=7mm]current page.south west) {Bijan Mousavi\hspace{4mm}9 November 2026};
+  \foreach \y/\label in {56/{context},39/{ro-crate-metadata.json},22/{file\_list.tsv}} {
+    \node[anchor=center,draw=Teal!20,fill=white,rounded corners=1.5mm,minimum width=37mm,minimum height=12mm,text=Ink,font=\ttfamily\fontsize{9}{11}\selectfont] at ([xshift=136mm,yshift=\y mm]current page.south west) {\label};
+  }
+  \draw[-{Stealth[length=1.8mm]},Teal,line width=0.7pt] ([xshift=136mm,yshift=49mm]current page.south west) -- ([xshift=136mm,yshift=46mm]current page.south west);
+  \draw[-{Stealth[length=1.8mm]},Teal,line width=0.7pt] ([xshift=136mm,yshift=32mm]current page.south west) -- ([xshift=136mm,yshift=29mm]current page.south west);
+\end{tikzpicture}
+\end{frame}
+
+% 02 — Delivery map.
+\sectionmeta{The four contributions}{STATUS AS OF 9 NOV 2026}{Muted}{\href{https://github.com/BioImage-Archive/bia-ro-crate-validator/pulls}{Pull requests and final diffs}}
+\begin{frame}{Four changes, four clear responsibilities}
+\maprow{18}{\textbf{Vocabulary}\quad Declare existing terms in Python.}{Teal}{MERGED}
+\maprow{19}{\textbf{Metadata}\quad Add dates and protocol abstracts.}{Teal}{MERGED}
+\maprow{21}{\textbf{Ontology checks}\quad Test the vocabulary in CI.}{Teal}{MERGED}
+\maprow{20}{\textbf{Context meaning}\quad Preserve supported mappings.}{Amber}{IN REVIEW}
+\smallnote{Three merged contributions; context preservation remains in review.}
+\end{frame}
+
+% 03–04 — PR 18: two slides.
+\sectionmeta{Vocabulary / PR 18}{MERGED · 23 OCT 2026}{Teal}{\prlink{18}\enspace / namespace declarations and parser regression}
+\begin{frame}[fragile]{The ontology knew the term.\\Python did not declare it.}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.60\textwidth}
+\begin{panel}[colback=Rose]
+\eyebrow{Before}\par\small
+\texttt{BIA.voxelSizeX} emitted a warning even though the term existed in the ontology.
+\end{panel}
+\vspace{2.5mm}
+\begin{panel}[colback=Mint]
+\eyebrow{After}\par\small
+Python declares the existing voxel-size, image-dimension and representation terms.
+\end{panel}
+\end{column}
+\begin{column}{0.35\textwidth}
+\stat{Added in the final diff}{17}{Existing ontology terms declared in Python.}
+\vspace{2.5mm}
+\smallnote{The URI could already be formed. The fix closes the declaration gap; it does not invent new ontology terms.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Fractional voxel sizes survive\\the real parser}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\begin{codepanel}{Illustrative first row from the regression}
+\begin{Verbatim}[fontsize=\small]
+voxelSizeX  1.25e-7
+voxelSizeY  2.50e-7
+voxelSizeZ  3.75e-7
+\end{Verbatim}
+\end{codepanel}
+\vspace{2mm}
+\smallnote{Selected values from \texttt{file\_list.tsv}.}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{itemize}
+\setlength\itemsep{2.2mm}
+\item Voxel term lookups are warning-free.
+\item Parsed columns retain their fractional values.
+\item Parsing leaves the source TSV bytes unchanged.
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Verify the vocabulary link and the data path together.}
+\smallnote{Synthetic values; physical units are not inferred.}
+\end{frame}
+
+% 05–07 — PR 19: three slides.
+\sectionmeta{Metadata / PR 19}{MERGED · 22 OCT 2026}{Teal}{\prlink{19}\enspace / study dates and protocol abstracts}
+\begin{frame}[fragile]{Study dates become dates,\\not just strings}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{codepanel}{Input JSON — selected Study fields}
+\begin{Verbatim}[fontsize=\small]
+"datePublished": "2024-02-29",
+"dateModified":  "2024-03-01"
+\end{Verbatim}
+\end{codepanel}
+\vspace{3mm}
+\smallnote{\texttt{datePublished} remains required.\newline\texttt{dateModified} is optional.}
+\end{column}
+\begin{column}{0.47\textwidth}
+\eyebrow{What changes}\par
+\begin{itemize}
+\setlength\itemsep{2mm}
+\item Python models hold native \texttt{date} objects.
+\item Invalid calendar dates are rejected by the model.
+\item JSON-mode output keeps ISO date strings.
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Useful types inside Python; familiar values on the wire.}
+\end{frame}
+
+\begin{frame}[fragile]{An abstract adds a summary.\\It does not replace the method.}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.59\textwidth}
+\begin{codepanel}{Protocol example — selected fields}
+\begin{Verbatim}[fontsize=\small]
+"name": "Confocal imaging",
+"abstract": "Image labelled cells.",
+"description": "Acquire z-stacks ..."
+\end{Verbatim}
+\end{codepanel}
+\vspace{2mm}
+\smallnote{The merged mapping is \texttt{schema:abstract}.}
+\end{column}
+\begin{column}{0.36\textwidth}
+\stat{Shared protocol mixin}{6}{Protocol families gain the optional abstract field.}
+\vspace{2mm}
+\smallnote{Name and description stay required. Contexts include the new fields.}
+\end{column}
+\end{columns}
+\takeaway{A short overview can accompany the full protocol description.}
+\end{frame}
+
+\begin{frame}{Make the compatibility change explicit}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}L{53mm}L{78mm}@{}}
+\eyebrow{Input or consumer} & \eyebrow{Expected behavior}\\[-1mm]
+\toprule
+\texttt{2024-02-29} & Accepted as a valid calendar date.\\
+\texttt{2023-02-29} & Rejected: that date does not exist.\\
+\texttt{2024-02-29T01:00:00Z} & Rejected: no silent loss of the nonzero time.\\
+Python callers & Receive \texttt{date} objects, not plain strings.\\
+\bottomrule
+\end{tabular}\par
+\vspace{2mm}
+\smallnote{JSON-mode dumps still emit date strings. Use a refreshed context for the new metadata fields.}
+\end{frame}
+
+% 08–11 — PR 21: four slides.
+\sectionmeta{Ontology checks / PR 21}{MERGED · 5 NOV 2026}{Teal}{\prlink{21}\enspace / development and CI tooling}
+\begin{frame}{Check the vocabulary itself\\before relying on it}
+\small The ontology is an input to the system. It needs its own checks.
+\vspace{4mm}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \x/\n/\title/\desc in {
+  0/1/{Read the RDF}/{Structure and literals},
+  47/2/{Check the profile}/{Valid OWL 2 DL},
+  94/3/{Check the logic}/{Consistency and classes}} {
+  \node[anchor=north west,fill=white,rounded corners=1.5mm,minimum width=43mm,minimum height=25mm,inner sep=0pt] at (\x,0) {};
+  \node[anchor=north west,text=Teal,font=\fontsize{19}{21}\selectfont\bfseries] at (\x+3,-2) {\n};
+  \node[anchor=north west,text=Ink,font=\small\bfseries] at (\x+3,-11) {\title};
+  \node[anchor=north west,text=Muted,font=\fontsize{8}{10}\selectfont] at (\x+3,-17) {\desc};
+}
+\draw[-{Stealth[length=1.5mm]},Teal] (44,-12) -- (46,-12);
+\draw[-{Stealth[length=1.5mm]},Teal] (91,-12) -- (93,-12);
+\end{tikzpicture}
+\vspace{3mm}
+\takeaway{Development and CI checks—not a new submission-validation stage.}
+\end{frame}
+
+\begin{frame}{Valid syntax can still describe\\an impossible class}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{panel}[colback=Sand]
+\eyebrow{Illustrative rule set}\par
+\textbf{Every A is a B.}\par
+\textbf{No A can be a B.}\par\vspace{1mm}
+\small These statements can be written in valid Turtle.
+\end{panel}
+\end{column}
+\begin{column}{0.47\textwidth}
+\eyebrow{What the new check detects}\par
+No instance of A can exist under both rules. A is \textbf{unsatisfiable}.
+\medskip
+\small The ontology may still be consistent if there are no A instances. The class check catches what a consistency check alone can miss.
+\end{column}
+\end{columns}
+\takeaway{Check both overall consistency and whether named classes are possible.}
+\end{frame}
+
+\begin{frame}{A failed tool must never\\look like a passed check}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.47\textwidth}
+\begin{panel}
+\eyebrow{Trust the execution}\par
+\begin{itemize}
+\setlength\itemsep{1.8mm}
+\item Verify the pinned tool checksum.
+\item Reject timeouts and tool failures.
+\item Require both success reports.
+\end{itemize}
+\end{panel}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{panel}[colback=Mint]
+\eyebrow{Retain the evidence}\par
+\texttt{inputs.sha256}\par
+\texttt{profile.txt}\par
+\texttt{reason.txt}\par
+\texttt{java.log}
+\end{panel}
+\end{column}
+\end{columns}
+\takeaway{Captured inputs and diagnostics make a failed check explainable.}
+\end{frame}
+
+\begin{frame}{Keep the reasoning boundary\\small and explicit}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{panel}[colback=Mint]
+\eyebrow{Included}\par\small
+BIA's local axioms and explicit declarations for referenced external vocabulary.\par
+JDK 17 in CI; checksum-pinned OWLAPI/HermiT tooling.
+\end{panel}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{panel}
+\eyebrow{Outside this guarantee}\par\small
+Full external-ontology imports, submission data validation and scientific correctness.\par
+Uncontrolled imports are rejected.
+\end{panel}
+\end{column}
+\end{columns}
+\vspace{2.5mm}
+\smallnote{One concrete vocabulary correction in this PR: the literal-valued \texttt{bia:website} range becomes \texttt{xsd:string}. It does not introduce new runtime URL-validation code.}
+\end{frame}
+
+% 12–14 — PR 20: three slides, explicitly pending.
+\sectionmeta{Context preservation / PR 20}{OPEN · IN REVIEW}{Amber}{\prlink{20}\enspace / current head 2a31e59}
+\begin{frame}[fragile]{A link must remain a link\\when its context is rebuilt}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.54\textwidth}
+\begin{codepanel}{Context entry (top); input value (bottom)}
+\begin{Verbatim}[fontsize=\small]
+"author": {
+  "@id": "http://schema.org/author",
+  "@type": "@id"
+}
+
+"author": "urn:author"
+\end{Verbatim}
+\end{codepanel}
+\end{column}
+\begin{column}{0.41\textwidth}
+\begin{panel}[colback=Rose]
+\eyebrow{If coercion is lost}\par\small
+The value becomes literal text: \texttt{"urn:author"}.
+\end{panel}
+\vspace{2.5mm}
+\begin{panel}[colback=Mint]
+\eyebrow{With coercion preserved}\par\small
+It remains a reference to the node \texttt{urn:author}.
+\end{panel}
+\end{column}
+\end{columns}
+\vspace{2mm}
+\smallnote{This illustrates context expansion, not a complete valid submission.}
+\end{frame}
+
+\begin{frame}[fragile]{Use the keys we actually write}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.52\textwidth}
+\begin{panel}
+\eyebrow{One field, two names}\par
+Python field\hfill\texttt{target}\par
+Serialized alias\hfill\texttt{destination}\par
+Context entry\hfill\texttt{destination}
+\end{panel}
+\vspace{2.5mm}
+\smallnote{\texttt{by\_alias=True} aligns context generation with the serialized output.}
+\end{column}
+\begin{column}{0.43\textwidth}
+\begin{itemize}
+\setlength\itemsep{2mm}
+\item Excluded fields stay out of the context.
+\item Conflicting aliases raise an error.
+\item Plain string IDs also cover the fix in \prlink{16}.
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{The emitted context must describe the emitted metadata keys.}
+\end{frame}
+
+\begin{frame}{Preserve supported meaning.\\Reject lossy conversions.}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{panel}[colback=Mint]
+\eyebrow{What this PR keeps}\par\small
+Reference coercions, reverse direction, containers, prefixes and keyword mappings.\par
+Conflicting merges and unsupported context settings raise errors.
+\end{panel}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{panel}[colback=Sand]
+\eyebrow{Compatibility and scope}\par\small
+\texttt{ContextTerm} is immutable: construct a new term instead of mutating it.\par
+Expanded model-consistency checks are deferred to \href{https://embl.atlassian.net/browse/BIOIM-572}{BIOIM-572}.
+\end{panel}
+\end{column}
+\end{columns}
+\vspace{2.5mm}
+\smallnote{Six CI checks passed at this head. Final reviewer approval is pending. These finite checks do not establish a universally lossless round trip.}
+\end{frame}
+
+% 15 — Closing.
+\sectionmeta{What the team gets}{3 MERGED · 1 IN REVIEW}{Muted}{Sources and exact revisions: README.md beside this presentation}
+\begin{frame}{More dependable metadata,\\at four different boundaries}
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{14mm}L{98mm}l@{}}
+\prlink{18} & Vocabulary declarations align with the ontology. & \pill{Teal}{MERGED}\\
+\prlink{19} & Dates have useful types; protocols gain summaries. & \pill{Teal}{MERGED}\\
+\prlink{21} & Ontology defects are checked in development and CI. & \pill{Teal}{MERGED}\\
+\prlink{20} & Supported context mappings survive conversion and merging. & \pill{Amber}{IN REVIEW}\\
+\end{tabular}\par
+\vspace{3mm}
+\smallnote{All PR labels are clickable. Status was checked on 9 November 2026. PR \#20 is included for the upcoming review/merge discussion; it is not presented as merged.}
+\end{frame}
+
+\end{document}

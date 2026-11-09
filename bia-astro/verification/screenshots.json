@@ -1,0 +1,199 @@
+[
+  {
+    "pr": 186,
+    "file": "bia-astro/pull-requests/pr-186/screenshots/linkedin-row.png",
+    "sha256": "6d9efe8600dcbfaadaa6e4b8378db97646d1631081c36df02ee33b9657ff8326",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/stay-in-touch-1440.png"
+  },
+  {
+    "pr": 190,
+    "file": "bia-astro/pull-requests/pr-190/screenshots/contact-desktop.png",
+    "sha256": "d7b380ad775969e0c0fd69b854ef10659ba4fabb1ccc64e7aef323538814e1ff",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/contact-link-order/layout-1440.png"
+  },
+  {
+    "pr": 190,
+    "file": "bia-astro/pull-requests/pr-190/screenshots/contact-mobile.png",
+    "sha256": "5e050fffed7f81c2d347b93cdd31df4422a39669496ce171f5cb41181a039065",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/contact-link-order/layout-375.png"
+  },
+  {
+    "pr": 187,
+    "file": "bia-astro/pull-requests/pr-187/screenshots/browse-embedded.png",
+    "sha256": "d41c6bcbb835eb9af9d1e825b3fd65afbf34841ef5f3a5a1a07a8eb8f082a08c",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/http-browse-label/S-BIAD2625-1440.png"
+  },
+  {
+    "pr": 187,
+    "file": "bia-astro/pull-requests/pr-187/screenshots/browse-http.png",
+    "sha256": "4d08ad16c21504ed47f47a8e8b0e7e5bd7bf581fe0278f23ca6c248c18106000",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/http-browse-label/S-BIAD3971-1440.png"
+  },
+  {
+    "pr": 188,
+    "file": "bia-astro/pull-requests/pr-188/screenshots/keyboard-focus.png",
+    "sha256": "ef7d7a3c89901086a8662a6a4066ecdd49274d1972f2a8028d38b80da6529caf",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/study-action-focus/keyboard-focus.png"
+  },
+  {
+    "pr": 189,
+    "file": "bia-astro/pull-requests/pr-189/screenshots/news-before.png",
+    "sha256": "c94b91b0827d02298491143c5b31a0118751a85326dd3a5c3633fe1980b13ac1",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/news-date-order/before-1440.png"
+  },
+  {
+    "pr": 189,
+    "file": "bia-astro/pull-requests/pr-189/screenshots/news-after.png",
+    "sha256": "6179ec7f84efba5b85a74fd62cacab1b68b9949ecc6f5dc3559583a9e34bac80",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/news-date-order/after-1440.png"
+  },
+  {
+    "pr": 191,
+    "file": "bia-astro/pull-requests/pr-191/screenshots/dimensions-before.png",
+    "sha256": "3b59ba80bb328e313bb6790acd7d4e1e288f74df6b265f5efb9330b9e0be65e4",
+    "used": false,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/scientific-image-dimensions/decimal-before-1440.png"
+  },
+  {
+    "pr": 191,
+    "file": "bia-astro/pull-requests/pr-191/screenshots/dimensions-after.png",
+    "sha256": "a0db75827644a3c67227e8cc6d72b139bc1da592e56d2d3bfbd56a2b02523907",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/scientific-image-dimensions/decimal-after-1440.png"
+  },
+  {
+    "pr": 192,
+    "file": "bia-astro/pull-requests/pr-192/screenshots/fbbi-study.png",
+    "sha256": "7fc8badc78c7dd3f22fd16ef9cea7fa0d00c8a43d7d2d74284977f77d1051ab2",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/fbbi-term-links/final-publication-review/-study-S-BIAD3335-1440.png"
+  },
+  {
+    "pr": 196,
+    "file": "bia-astro/pull-requests/pr-196/screenshots/dataset-open.png",
+    "sha256": "ded6c190d5c94d702d8ea93ce8a045cf83747e813c3aa9624115459400545521",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "interpretation": "Baseline/intermediate proposal if a PR attachment; local study images illustrate layout or repetition markers. Read the per-PR presenter note for exact stage.",
+    "original_source": "BIA-astro/artifacts/dataset-metadata-layout/local-study-verification/repeated-dataset-open.png"
+  },
+  {
+    "pr": 196,
+    "file": "bia-astro/pull-requests/pr-196/screenshots/repeated-protocol.png",
+    "sha256": "7b59e3042d244154ffc64de8b60a4ed5390b7a4fa9b5644fc7ebc0b9e14bd855",
+    "used": false,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "interpretation": "Baseline/intermediate proposal if a PR attachment; local study images illustrate layout or repetition markers. Read the per-PR presenter note for exact stage.",
+    "original_source": "BIA-astro/artifacts/dataset-metadata-layout/content-preservation-review/repeated-fib-sem.png"
+  },
+  {
+    "pr": 197,
+    "file": "bia-astro/pull-requests/pr-197/screenshots/facet-before.png",
+    "sha256": "d1baadcf1ea2abb0fccf9a7949011c89a6e97b6ff53be865a1638b6f7f586b9f",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/numeric-facet-selection/unchecked-applied-numeric.png"
+  },
+  {
+    "pr": 197,
+    "file": "bia-astro/pull-requests/pr-197/screenshots/facet-after.png",
+    "sha256": "d0d7739374661721dfd731af87db6ebe41e141fe202fe183b7483971a5bb6479",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/numeric-facet-selection/checked-numeric-preview.png"
+  },
+  {
+    "pr": 198,
+    "file": "bia-astro/pull-requests/pr-198/screenshots/mailing-button-before.png",
+    "sha256": "b978b65dfa83ae29dcc577aff409cf29cefb3421dea65bdcf578bd5ac1d58518",
+    "used": false,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/button-shapes/newsletter-scope/main-1440.png"
+  },
+  {
+    "pr": 198,
+    "file": "bia-astro/pull-requests/pr-198/screenshots/mailing-button-after.png",
+    "sha256": "a65ad6b5ed00c1b3ce3ccce2b4cee0665ee2771cdee2c594f2960926861a650e",
+    "used": false,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/button-shapes/newsletter-scope/change-1440.png"
+  },
+  {
+    "file": "bia-astro/pull-requests/pr-196/screenshots/pr196-review-beta.png",
+    "source_url": "https://github.com/user-attachments/assets/bac494c9-cae3-457a-8d5f-a3d70c533516",
+    "media_type": "image/png",
+    "bytes": 9422,
+    "sha256": "e66a46d2e78eaf65bd9be9471eb89b5c4179409879501803be0ae9c98c79f672",
+    "downloaded": true,
+    "pr": 196,
+    "used": true,
+    "interpretation": "Baseline/intermediate proposal if a PR attachment; local study images illustrate layout or repetition markers. Read the per-PR presenter note for exact stage."
+  },
+  {
+    "file": "bia-astro/pull-requests/pr-196/screenshots/pr196-review-proposal.png",
+    "source_url": "https://github.com/user-attachments/assets/18123db6-7197-439c-a718-9607f983875b",
+    "media_type": "image/png",
+    "bytes": 9649,
+    "sha256": "2661ba461ed0d6a0fbc9b151d25b48eda6503ed3f1604cc031eef6a8ae816be3",
+    "downloaded": true,
+    "pr": 196,
+    "used": true,
+    "interpretation": "Baseline/intermediate proposal if a PR attachment; local study images illustrate layout or repetition markers. Read the per-PR presenter note for exact stage."
+  },
+  {
+    "file": "bia-astro/pull-requests/pr-198/screenshots/pr198-review-mailing-button.png",
+    "source_url": "https://github.com/user-attachments/assets/f6dd93c0-3f68-46b2-b867-b1ff303820f4",
+    "media_type": "image/png",
+    "bytes": 8816,
+    "sha256": "c324fac73034d01bf6aefc280913b87a6ddcd5b704b252d19af07a529cace78e",
+    "downloaded": true,
+    "pr": 198,
+    "used": true
+  },
+  {
+    "file": "bia-astro/pull-requests/pr-198/screenshots/pr198-author-button-summary.png",
+    "source_url": "https://github.com/user-attachments/assets/d3e8b063-4cc4-4838-83cd-af847b6e16a1",
+    "media_type": "image/png",
+    "bytes": 1210000,
+    "sha256": "b35ed5501b1ad5e56383359671d0cc710ecdc93ccacad433f2a50005575f16e2",
+    "downloaded": true,
+    "pr": 198,
+    "used": false,
+    "interpretation": "Excluded: broad inventory exceeds final one-button scope."
+  },
+  {
+    "pr": 210,
+    "file": "bia-astro/pull-requests/pr-210/screenshots/document-boundaries.png",
+    "sha256": "26b1fd9791b50f9be045aca11f533e218a36b399294eefeca09a905342ea60ca",
+    "provided_by": "User",
+    "interpretation": "User-supplied explanatory comparison. Screen text checked against archived merged diff; see presenter notes for qualifications.",
+    "original_source": "presentation/Screenshot 2026-11-09 at 21.34.38.png"
+  },
+  {
+    "pr": 211,
+    "file": "bia-astro/pull-requests/pr-211/screenshots/model-keyboard-navigation.png",
+    "sha256": "4e53445d611cc2a9284847096c9f75ed8813997449641003902ee6eeaa2bed70",
+    "provided_by": "User",
+    "interpretation": "User-supplied explanatory comparison. Screen text checked against archived merged diff; see presenter notes for qualifications.",
+    "original_source": "presentation/Screenshot 2026-11-09 at 21.34.58.png"
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "primary_presentations": [
+    {
+      "deck": "bia-ro-crate-validator",
+      "pr": 19,
+      "presentation_commit": "e3451591645a56a338061512acbc6db74c8de20f",
+      "upstream_pr": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/19",
+      "upstream_head": "6c4885c53e3b69085294b7655fd7629acba88263",
+      "upstream_merge": {
+        "oid": "ac6f50b0f4b60fb4e40efb05cbe5de5202ddcf3d"
+      },
+      "state": "MERGED",
+      "related_prs": []
+    },
+    {
+      "deck": "bia-ro-crate-validator",
+      "pr": 18,
+      "presentation_commit": "edf8884865f7782031ef8ffafaa5b19a5e835302",
+      "upstream_pr": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/18",
+      "upstream_head": "84d60b2fa7be1d3499f9af3dd60896269b32277c",
+      "upstream_merge": {
+        "oid": "89b5b71fa4e821bcdeef55e8469d7aecef3dec44"
+      },
+      "state": "MERGED",
+      "related_prs": [
+        22
+      ]
+    },
+    {
+      "deck": "bia-ro-crate-validator",
+      "pr": 21,
+      "presentation_commit": "0798fbdc6623ee7951983b0bd6de31eb5ab4777d",
+      "upstream_pr": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/21",
+      "upstream_head": "c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "upstream_merge": {
+        "oid": "cda44ee8e9340137b409614294e0bba227bce008"
+      },
+      "state": "MERGED",
+      "related_prs": []
+    },
+    {
+      "deck": "bia-ro-crate-validator",
+      "pr": 20,
+      "presentation_commit": "81af38abbc3baa2aba8123daf21cd52b2d00d89e",
+      "upstream_pr": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/20",
+      "upstream_head": "2a31e59e3e65f861a99f3ce905c866162e081ced",
+      "upstream_merge": null,
+      "state": "OPEN",
+      "related_prs": []
+    }
+  ],
+  "related_material": [
+    {
+      "pr": 22,
+      "included_with": 18,
+      "presentation_commit": "edf8884865f7782031ef8ffafaa5b19a5e835302",
+      "author": "Fran\u00e7ois Sherwood"
+    }
+  ]
+}

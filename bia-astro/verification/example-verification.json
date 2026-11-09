@@ -1,0 +1,16 @@
+{
+  "source": "Functions reconstructed from the archived final added-file patches for PRs 191 and 197.",
+  "physicalSize": {
+    "before": "0.000010 x 0.000010 x 0.0000052 m",
+    "after": "1.0e-5 x 1.0e-5 x 5.2e-6 m",
+    "passed": true
+  },
+  "interval": {
+    "input": "1e-7 - 2e-7",
+    "parsed": {
+      "start": "1e-7",
+      "end": "2e-7"
+    },
+    "passed": true
+  }
+}

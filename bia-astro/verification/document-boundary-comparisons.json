@@ -1,0 +1,686 @@
+{
+  "scope": "Exact PR base/head; four representative layout fixtures at 1440px and 375px; identical captured external assets; unrelated remote requests blocked; not a live deployment test.",
+  "chromium": "147.0.7727.15",
+  "pairs": [
+    {
+      "layout": "BaseLayout",
+      "width": 1440,
+      "contentAndLinksEqual": true,
+      "screenshotBytesEqual": true
+    },
+    {
+      "layout": "BaseLayout",
+      "width": 375,
+      "contentAndLinksEqual": true,
+      "screenshotBytesEqual": true
+    },
+    {
+      "layout": "EMPIARLayout",
+      "width": 1440,
+      "contentAndLinksEqual": true,
+      "screenshotBytesEqual": true
+    },
+    {
+      "layout": "EMPIARLayout",
+      "width": 375,
+      "contentAndLinksEqual": true,
+      "screenshotBytesEqual": true
+    },
+    {
+      "layout": "ProjectsLayout",
+      "width": 1440,
+      "contentAndLinksEqual": true,
+      "screenshotBytesEqual": true
+    },
+    {
+      "layout": "ProjectsLayout",
+      "width": 375,
+      "contentAndLinksEqual": true,
+      "screenshotBytesEqual": true
+    },
+    {
+      "layout": "MinimalLayout",
+      "width": 1440,
+      "contentAndLinksEqual": true,
+      "screenshotBytesEqual": true
+    },
+    {
+      "layout": "MinimalLayout",
+      "width": 375,
+      "contentAndLinksEqual": true,
+      "screenshotBytesEqual": true
+    }
+  ],
+  "structure": {
+    "before": {
+      "raw": {
+        "htmlElementChildren": [
+          "head",
+          "header",
+          "script",
+          "link",
+          "link",
+          "body"
+        ],
+        "mastheadInBody": false,
+        "descriptorInHead": false,
+        "descriptorTarget": "self",
+        "footerStylesInHead": false
+      },
+      "browser": {
+        "bodies": 1,
+        "mastheads": 1,
+        "mastheadInsideBody": true,
+        "mastheadText": "EMBL-EBI\nAbout us\nTraining\nResearch\nServices\nEMBL-EBI home",
+        "injectedFooters": 1,
+        "injectedInsideBody": true,
+        "afterLocalFooter": true,
+        "footerText": "EMBL-EBI is the home for big data in biology.\n\nWe help scientists exploit complex information to make discoveries that benefit humankind.\n\nSERVICES\nData resources and tools\nData submission\nSupport and feedback\nLicensing\nLong-term data preservation\nRESEARCH\nPublications\nResearch groups\nPostdocs and PhDs\nTRAINING\nLive training\nOn-demand training\nSupport for trainers\nContact organisers\nINDUSTRY\nMembers Area\nContact Industry team\nABOUT\nFAQ\nContact us\nEvents\nJobs\nNews\nPeople and groups\nIntranet for staff\n\nEMBL-EBI, Wellcome Genome Campus, Hinxton, Cambridgeshire, CB10 1SD, UK.\nTel: +44 (0)1223 49 44 44\nFull contact details\n\nCopyright \u00a9 EMBL 2026\nEMBL-EBI is part of the European Molecular Biology Laboratory\nTerms of use",
+        "footerLinks": [
+          [
+            "EMBL-EBI is the home for big data in biology.",
+            "//www.ebi.ac.uk/about/our-impact"
+          ],
+          [
+            "Services",
+            "//www.ebi.ac.uk/services"
+          ],
+          [
+            "Data resources and tools",
+            "//www.ebi.ac.uk/services/data-resources-and-tools"
+          ],
+          [
+            "Data submission",
+            "//www.ebi.ac.uk/submission"
+          ],
+          [
+            "Support and feedback",
+            "//www.ebi.ac.uk/support"
+          ],
+          [
+            "Licensing",
+            "//www.ebi.ac.uk/licencing"
+          ],
+          [
+            "Long-term data preservation",
+            "//www.ebi.ac.uk/long-term-data-preservation"
+          ],
+          [
+            "Research",
+            "//www.ebi.ac.uk/research"
+          ],
+          [
+            "Publications",
+            "//www.ebi.ac.uk/research/publications"
+          ],
+          [
+            "Research groups",
+            "//www.ebi.ac.uk/research/groups"
+          ],
+          [
+            "Postdocs",
+            "//www.ebi.ac.uk/research/postdocs"
+          ],
+          [
+            "PhDs",
+            "//www.ebi.ac.uk/research/eipp"
+          ],
+          [
+            "Training",
+            "//www.ebi.ac.uk/training"
+          ],
+          [
+            "Live training",
+            "//www.ebi.ac.uk/training/live-events"
+          ],
+          [
+            "On-demand training",
+            "//www.ebi.ac.uk/training/on-demand"
+          ],
+          [
+            "Support for trainers",
+            "//www.ebi.ac.uk/training/trainer-support"
+          ],
+          [
+            "Contact organisers",
+            "//www.ebi.ac.uk/training/contact-us"
+          ],
+          [
+            "Industry",
+            "//www.ebi.ac.uk/industry"
+          ],
+          [
+            "Members Area",
+            "//www.ebi.ac.uk/industry/private/members-area/"
+          ],
+          [
+            "Contact Industry team",
+            "//www.ebi.ac.uk/industry/contact-us"
+          ],
+          [
+            "About",
+            "//www.ebi.ac.uk/about"
+          ],
+          [
+            "FAQ",
+            "//www.ebi.ac.uk/about/faq"
+          ],
+          [
+            "Contact us",
+            "//www.ebi.ac.uk/about/contact"
+          ],
+          [
+            "Events",
+            "//www.ebi.ac.uk/about/events"
+          ],
+          [
+            "Jobs",
+            "//www.ebi.ac.uk/about/jobs"
+          ],
+          [
+            "News",
+            "//www.ebi.ac.uk/about/news"
+          ],
+          [
+            "People and groups",
+            "//www.ebi.ac.uk/about/people"
+          ],
+          [
+            "Intranet for staff",
+            "//intranet.ebi.ac.uk"
+          ],
+          [
+            "EMBL-EBI, Wellcome Genome Campus, Hinxton, Cambridgeshire, CB10 1SD, UK.",
+            "https://www.google.co.uk/maps/place/Hinxton,+Saffron+Walden+CB10+1SD/@52.0815334,0.1891518,17z/data=!3m1!4b1!4m5!3m4!1s0x47d87ccbfbd2538b:0x7bbdb4cde2779ff3!8m2!3d52.0800838!4d0.186415"
+          ],
+          [
+            "Tel: +44 (0)1223 49 44 44",
+            "tel:00441223494444"
+          ],
+          [
+            "Full contact details",
+            "//www.ebi.ac.uk/about/contact"
+          ],
+          [
+            "European Molecular Biology Laboratory",
+            "//www.embl.org"
+          ],
+          [
+            "Terms of use",
+            "//www.ebi.ac.uk/about/terms-of-use"
+          ]
+        ],
+        "localFooterText": "The BioImage Archive is an ELIXIR Deposition Database and Core Data Resource.\n\nThe BioImage Archive is developed in collaboration with Euro-BioImaging.",
+        "fixture": "<a href=\"/bioimage-archive/studies\">Study catalogue</a><p>Supplied content &amp; links remain in the page.</p>",
+        "navigation": [
+          [
+            "EMBL-EBI",
+            "https://www.ebi.ac.uk"
+          ],
+          [
+            "Search",
+            "#"
+          ],
+          [
+            "About us",
+            "https://www.ebi.ac.uk/about"
+          ],
+          [
+            "Training",
+            "https://www.ebi.ac.uk/training"
+          ],
+          [
+            "Research",
+            "https://www.ebi.ac.uk/research"
+          ],
+          [
+            "Services",
+            "https://www.ebi.ac.uk/services"
+          ],
+          [
+            "EMBL-EBI home",
+            "https://www.ebi.ac.uk"
+          ],
+          [
+            "BioImage Archive",
+            "/bioimage-archive/"
+          ],
+          [
+            "Home",
+            "/bioimage-archive/"
+          ],
+          [
+            "Browse",
+            "/bioimage-archive/studies"
+          ],
+          [
+            "Studies",
+            "/bioimage-archive/studies"
+          ],
+          [
+            "Images",
+            "/bioimage-archive/images"
+          ],
+          [
+            "Submit",
+            "/bioimage-archive/submit"
+          ],
+          [
+            "Galleries",
+            "/bioimage-archive/galleries"
+          ],
+          [
+            "AI Gallery",
+            "/bioimage-archive/galleries/ai"
+          ],
+          [
+            "Volume EM",
+            "/bioimage-archive/galleries/volumeem"
+          ],
+          [
+            "Spatial Omics",
+            "/bioimage-archive/galleries/spatialomics"
+          ],
+          [
+            "Projects",
+            "/bioimage-archive/projects"
+          ],
+          [
+            "Help",
+            "/bioimage-archive/help"
+          ],
+          [
+            "About the New Website",
+            "/bioimage-archive/help/about-the-new-website"
+          ],
+          [
+            "Searching Data",
+            "/bioimage-archive/help/search"
+          ],
+          [
+            "Exploring the File List",
+            "/bioimage-archive/help/explore-file-list"
+          ],
+          [
+            "Downloading Data",
+            "/bioimage-archive/help/downloading-data"
+          ],
+          [
+            "Submitting Data",
+            "/bioimage-archive/help/submitting-data"
+          ],
+          [
+            "Supporting Tools",
+            "/bioimage-archive/help/supporting-tools"
+          ],
+          [
+            "Contribute to Galleries",
+            "/bioimage-archive/help/galleries-contribute"
+          ],
+          [
+            "FAQ",
+            "/bioimage-archive/help/faq"
+          ],
+          [
+            "Policies",
+            "/bioimage-archive/policies"
+          ],
+          [
+            "BioImage Archive Policies",
+            "/bioimage-archive/policies/"
+          ],
+          [
+            "Submission scope",
+            "/bioimage-archive/scope"
+          ],
+          [
+            "Image archiving at EBI",
+            "/bioimage-archive/policies/imagesatebi"
+          ],
+          [
+            "About",
+            "/bioimage-archive/about-us"
+          ],
+          [
+            "Contributors",
+            "/bioimage-archive/contributors"
+          ],
+          [
+            "Case Studies",
+            "/bioimage-archive/case-studies"
+          ],
+          [
+            "Project Developments",
+            "/bioimage-archive/project-developments"
+          ],
+          [
+            "Contact Us",
+            "/bioimage-archive/contact-us"
+          ],
+          [
+            "Logos",
+            "/bioimage-archive/logos"
+          ]
+        ],
+        "preview": "Review preview \u00b7 PR #123 \u00b7 commit abcdef123456 \u00b7 live archive data",
+        "importParent": "BODY",
+        "footerHost": null
+      }
+    },
+    "after": {
+      "raw": {
+        "htmlElementChildren": [
+          "head",
+          "body"
+        ],
+        "mastheadInBody": true,
+        "descriptorInHead": true,
+        "descriptorTarget": "embl-contenthub-footer",
+        "footerStylesInHead": true
+      },
+      "browser": {
+        "bodies": 1,
+        "mastheads": 1,
+        "mastheadInsideBody": true,
+        "mastheadText": "EMBL-EBI\nAbout us\nTraining\nResearch\nServices\nEMBL-EBI home",
+        "injectedFooters": 1,
+        "injectedInsideBody": true,
+        "afterLocalFooter": true,
+        "footerText": "EMBL-EBI is the home for big data in biology.\n\nWe help scientists exploit complex information to make discoveries that benefit humankind.\n\nSERVICES\nData resources and tools\nData submission\nSupport and feedback\nLicensing\nLong-term data preservation\nRESEARCH\nPublications\nResearch groups\nPostdocs and PhDs\nTRAINING\nLive training\nOn-demand training\nSupport for trainers\nContact organisers\nINDUSTRY\nMembers Area\nContact Industry team\nABOUT\nFAQ\nContact us\nEvents\nJobs\nNews\nPeople and groups\nIntranet for staff\n\nEMBL-EBI, Wellcome Genome Campus, Hinxton, Cambridgeshire, CB10 1SD, UK.\nTel: +44 (0)1223 49 44 44\nFull contact details\n\nCopyright \u00a9 EMBL 2026\nEMBL-EBI is part of the European Molecular Biology Laboratory\nTerms of use",
+        "footerLinks": [
+          [
+            "EMBL-EBI is the home for big data in biology.",
+            "//www.ebi.ac.uk/about/our-impact"
+          ],
+          [
+            "Services",
+            "//www.ebi.ac.uk/services"
+          ],
+          [
+            "Data resources and tools",
+            "//www.ebi.ac.uk/services/data-resources-and-tools"
+          ],
+          [
+            "Data submission",
+            "//www.ebi.ac.uk/submission"
+          ],
+          [
+            "Support and feedback",
+            "//www.ebi.ac.uk/support"
+          ],
+          [
+            "Licensing",
+            "//www.ebi.ac.uk/licencing"
+          ],
+          [
+            "Long-term data preservation",
+            "//www.ebi.ac.uk/long-term-data-preservation"
+          ],
+          [
+            "Research",
+            "//www.ebi.ac.uk/research"
+          ],
+          [
+            "Publications",
+            "//www.ebi.ac.uk/research/publications"
+          ],
+          [
+            "Research groups",
+            "//www.ebi.ac.uk/research/groups"
+          ],
+          [
+            "Postdocs",
+            "//www.ebi.ac.uk/research/postdocs"
+          ],
+          [
+            "PhDs",
+            "//www.ebi.ac.uk/research/eipp"
+          ],
+          [
+            "Training",
+            "//www.ebi.ac.uk/training"
+          ],
+          [
+            "Live training",
+            "//www.ebi.ac.uk/training/live-events"
+          ],
+          [
+            "On-demand training",
+            "//www.ebi.ac.uk/training/on-demand"
+          ],
+          [
+            "Support for trainers",
+            "//www.ebi.ac.uk/training/trainer-support"
+          ],
+          [
+            "Contact organisers",
+            "//www.ebi.ac.uk/training/contact-us"
+          ],
+          [
+            "Industry",
+            "//www.ebi.ac.uk/industry"
+          ],
+          [
+            "Members Area",
+            "//www.ebi.ac.uk/industry/private/members-area/"
+          ],
+          [
+            "Contact Industry team",
+            "//www.ebi.ac.uk/industry/contact-us"
+          ],
+          [
+            "About",
+            "//www.ebi.ac.uk/about"
+          ],
+          [
+            "FAQ",
+            "//www.ebi.ac.uk/about/faq"
+          ],
+          [
+            "Contact us",
+            "//www.ebi.ac.uk/about/contact"
+          ],
+          [
+            "Events",
+            "//www.ebi.ac.uk/about/events"
+          ],
+          [
+            "Jobs",
+            "//www.ebi.ac.uk/about/jobs"
+          ],
+          [
+            "News",
+            "//www.ebi.ac.uk/about/news"
+          ],
+          [
+            "People and groups",
+            "//www.ebi.ac.uk/about/people"
+          ],
+          [
+            "Intranet for staff",
+            "//intranet.ebi.ac.uk"
+          ],
+          [
+            "EMBL-EBI, Wellcome Genome Campus, Hinxton, Cambridgeshire, CB10 1SD, UK.",
+            "https://www.google.co.uk/maps/place/Hinxton,+Saffron+Walden+CB10+1SD/@52.0815334,0.1891518,17z/data=!3m1!4b1!4m5!3m4!1s0x47d87ccbfbd2538b:0x7bbdb4cde2779ff3!8m2!3d52.0800838!4d0.186415"
+          ],
+          [
+            "Tel: +44 (0)1223 49 44 44",
+            "tel:00441223494444"
+          ],
+          [
+            "Full contact details",
+            "//www.ebi.ac.uk/about/contact"
+          ],
+          [
+            "European Molecular Biology Laboratory",
+            "//www.embl.org"
+          ],
+          [
+            "Terms of use",
+            "//www.ebi.ac.uk/about/terms-of-use"
+          ]
+        ],
+        "localFooterText": "The BioImage Archive is an ELIXIR Deposition Database and Core Data Resource.\n\nThe BioImage Archive is developed in collaboration with Euro-BioImaging.",
+        "fixture": "<a href=\"/bioimage-archive/studies\">Study catalogue</a><p>Supplied content &amp; links remain in the page.</p>",
+        "navigation": [
+          [
+            "EMBL-EBI",
+            "https://www.ebi.ac.uk"
+          ],
+          [
+            "Search",
+            "#"
+          ],
+          [
+            "About us",
+            "https://www.ebi.ac.uk/about"
+          ],
+          [
+            "Training",
+            "https://www.ebi.ac.uk/training"
+          ],
+          [
+            "Research",
+            "https://www.ebi.ac.uk/research"
+          ],
+          [
+            "Services",
+            "https://www.ebi.ac.uk/services"
+          ],
+          [
+            "EMBL-EBI home",
+            "https://www.ebi.ac.uk"
+          ],
+          [
+            "BioImage Archive",
+            "/bioimage-archive/"
+          ],
+          [
+            "Home",
+            "/bioimage-archive/"
+          ],
+          [
+            "Browse",
+            "/bioimage-archive/studies"
+          ],
+          [
+            "Studies",
+            "/bioimage-archive/studies"
+          ],
+          [
+            "Images",
+            "/bioimage-archive/images"
+          ],
+          [
+            "Submit",
+            "/bioimage-archive/submit"
+          ],
+          [
+            "Galleries",
+            "/bioimage-archive/galleries"
+          ],
+          [
+            "AI Gallery",
+            "/bioimage-archive/galleries/ai"
+          ],
+          [
+            "Volume EM",
+            "/bioimage-archive/galleries/volumeem"
+          ],
+          [
+            "Spatial Omics",
+            "/bioimage-archive/galleries/spatialomics"
+          ],
+          [
+            "Projects",
+            "/bioimage-archive/projects"
+          ],
+          [
+            "Help",
+            "/bioimage-archive/help"
+          ],
+          [
+            "About the New Website",
+            "/bioimage-archive/help/about-the-new-website"
+          ],
+          [
+            "Searching Data",
+            "/bioimage-archive/help/search"
+          ],
+          [
+            "Exploring the File List",
+            "/bioimage-archive/help/explore-file-list"
+          ],
+          [
+            "Downloading Data",
+            "/bioimage-archive/help/downloading-data"
+          ],
+          [
+            "Submitting Data",
+            "/bioimage-archive/help/submitting-data"
+          ],
+          [
+            "Supporting Tools",
+            "/bioimage-archive/help/supporting-tools"
+          ],
+          [
+            "Contribute to Galleries",
+            "/bioimage-archive/help/galleries-contribute"
+          ],
+          [
+            "FAQ",
+            "/bioimage-archive/help/faq"
+          ],
+          [
+            "Policies",
+            "/bioimage-archive/policies"
+          ],
+          [
+            "BioImage Archive Policies",
+            "/bioimage-archive/policies/"
+          ],
+          [
+            "Submission scope",
+            "/bioimage-archive/scope"
+          ],
+          [
+            "Image archiving at EBI",
+            "/bioimage-archive/policies/imagesatebi"
+          ],
+          [
+            "About",
+            "/bioimage-archive/about-us"
+          ],
+          [
+            "Contributors",
+            "/bioimage-archive/contributors"
+          ],
+          [
+            "Case Studies",
+            "/bioimage-archive/case-studies"
+          ],
+          [
+            "Project Developments",
+            "/bioimage-archive/project-developments"
+          ],
+          [
+            "Contact Us",
+            "/bioimage-archive/contact-us"
+          ],
+          [
+            "Logos",
+            "/bioimage-archive/logos"
+          ]
+        ],
+        "preview": "Review preview \u00b7 PR #123 \u00b7 commit abcdef123456 \u00b7 live archive data",
+        "importParent": "HEAD",
+        "footerHost": {
+          "name": "DIV",
+          "class": "embl-contenthub-footer vf-content-hub-html contentDbItem00000",
+          "parent": "BODY"
+        }
+      }
+    }
+  }
+}

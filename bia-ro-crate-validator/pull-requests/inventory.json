@@ -1,0 +1,102 @@
+{
+  "repository": "BioImage-Archive/bia-ro-crate-validator",
+  "verified_at": "2026-11-09T21:55:27.848410+00:00",
+  "pages": 18,
+  "background_pages": [
+    1,
+    2,
+    3
+  ],
+  "summary_page": 18,
+  "contributions": [
+    {
+      "number": 18,
+      "title": "fix(ontology): complete BIA namespace declarations",
+      "url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/18",
+      "head": "84d60b2fa7be1d3499f9af3dd60896269b32277c",
+      "merge_commit": "89b5b71fa4e821bcdeef55e8469d7aecef3dec44",
+      "status": "MERGED",
+      "author": "bijux",
+      "slides": [
+        4,
+        5
+      ],
+      "role": "Original contribution",
+      "research": "bia-ro-crate-validator/pull-requests/pr-18/source.json",
+      "source_file": "bia-ro-crate-validator/pull-requests/pr-18/slides.tex",
+      "presentation_role": "primary"
+    },
+    {
+      "number": 22,
+      "title": "refactor(bia_ontology.ttl): Removed unused properties",
+      "url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/22",
+      "head": "1717fa21e031e2346b9f96c6b18ba8ecad6f049f",
+      "merge_commit": "4fae69bfca9c782153da3d0e88de1ea21d7c0849",
+      "status": "MERGED",
+      "author": "sherwoodf",
+      "slides": [
+        6
+      ],
+      "role": "Related follow-up by Fran\u00e7ois Sherwood",
+      "research": "bia-ro-crate-validator/pull-requests/pr-22/source.json",
+      "source_file": "bia-ro-crate-validator/pull-requests/pr-22/slides.tex",
+      "presentation_role": "related"
+    },
+    {
+      "number": 19,
+      "title": "feat(models)!: add study dates and protocol abstracts",
+      "url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/19",
+      "head": "6c4885c53e3b69085294b7655fd7629acba88263",
+      "merge_commit": "ac6f50b0f4b60fb4e40efb05cbe5de5202ddcf3d",
+      "status": "MERGED",
+      "author": "bijux",
+      "slides": [
+        7,
+        8,
+        9
+      ],
+      "role": "Original contribution",
+      "research": "bia-ro-crate-validator/pull-requests/pr-19/source.json",
+      "source_file": "bia-ro-crate-validator/pull-requests/pr-19/slides.tex",
+      "presentation_role": "primary"
+    },
+    {
+      "number": 21,
+      "title": "test(ontology): enforce OWL profile and consistency checks",
+      "url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/21",
+      "head": "c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "merge_commit": "cda44ee8e9340137b409614294e0bba227bce008",
+      "status": "MERGED",
+      "author": "bijux",
+      "slides": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "role": "Original contribution",
+      "research": "bia-ro-crate-validator/pull-requests/pr-21/source.json",
+      "source_file": "bia-ro-crate-validator/pull-requests/pr-21/slides.tex",
+      "presentation_role": "primary"
+    },
+    {
+      "number": 20,
+      "title": "fix(jsonld)!: preserve context semantics",
+      "url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/20",
+      "head": "2a31e59e3e65f861a99f3ce905c866162e081ced",
+      "merge_commit": null,
+      "status": "OPEN",
+      "author": "bijux",
+      "slides": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "role": "Original contribution; in review",
+      "research": "bia-ro-crate-validator/pull-requests/pr-20/source.json",
+      "source_file": "bia-ro-crate-validator/pull-requests/pr-20/slides.tex",
+      "presentation_role": "primary"
+    }
+  ]
+}

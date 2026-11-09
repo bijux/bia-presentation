@@ -1,0 +1,29 @@
+\cover{BioImage Archive / BIA RO-Crate validator}{Metadata and\\validation changes}{What the metadata describes, what went wrong, and what changed.}{Bijan Mousavi · 9 November 2026}
+
+\sectionmeta{Background}{Team introduction}{Muted}{RO-Crate files and metadata}
+\begin{frame}{A RO-Crate carries files and their descriptions}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}
+\begin{panel}[height=35mm]\eyebrow{The data}\par\vspace{2mm}\textbf{Images and file lists}\par\small A file list can give each image a row of values, such as its name and voxel size.\end{panel}
+\end{column}
+\begin{column}{.485\textwidth}
+\begin{panel}[height=35mm]\eyebrow{The description}\par\vspace{2mm}\textbf{Who, what and how}\par\small Metadata identifies the study, describes its samples and protocols, and explains the file-list columns.\end{panel}
+\end{column}
+\end{columns}
+\vspace{2mm}
+\point{The validator connects these pieces}{It reads the metadata and checks it against the supported BIA structure. The following changes affect different parts of that process.}
+\end{frame}
+
+\begin{frame}{Shared terms explain a field's meaning}
+\begin{panel}[colback=Mint]
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.36\textwidth}\eyebrow{A value}\par\textbf{0.000000125}\par\small A number in a file-list column.\end{column}
+\begin{column}{.08\textwidth}\centering\color{Teal}$\longrightarrow$\end{column}
+\begin{column}{.49\textwidth}\eyebrow{Its meaning}\par\textbf{voxelSizeX}\par\small The voxel-size value along the X axis.\end{column}
+\end{columns}
+\end{panel}
+\vspace{2mm}
+\point{Vocabulary}{The shared dictionary of terms and relationships is also called the ontology.}
+\point{Context}{A JSON-LD context maps short JSON keys to those terms and tells us, for example, whether a value is text or a link.}
+\captiontext{This is an explanatory excerpt. The number alone does not establish a physical unit.}
+\end{frame}

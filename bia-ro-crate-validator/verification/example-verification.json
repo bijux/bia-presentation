@@ -1,0 +1,10 @@
+{
+  "date_examples": "verified",
+  "protocol_families": 6,
+  "abstract_iri": "http://schema.org/abstract",
+  "namespace_lookup": "warning free",
+  "link_expansion_example": "verified before/after",
+  "serialization_alias_example": "verified",
+  "pr18_added_declarations": 17,
+  "statement_basis": "final published PR diffs and current retained implementation"
+}

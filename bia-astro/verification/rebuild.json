@@ -1,0 +1,8 @@
+{
+  "method": "Build from exported Git index containing tracked files only",
+  "source_modules_match": true,
+  "pdf_text_matches": true,
+  "layout_warnings": [],
+  "original_layout_archive_required": false,
+  "pages": 28
+}

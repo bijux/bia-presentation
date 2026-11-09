@@ -1,0 +1,47 @@
+{
+  "author": {
+    "id": "U_kgDODUHGkA",
+    "is_bot": false,
+    "login": "bijux",
+    "name": "Bijan Mousavi"
+  },
+  "body": "BIOM-305 requests scientific notation for physical image and voxel dimensions. Use `toExponential(1)` directly on the original values, giving two significant digits: `0.000012345` now displays as `1.2e-5`.\n\nExtract only the physical-dimension functions into a dependency-free formatting module and re-export the existing public names. Add regression coverage using Node's built-in test runner, with no new dependencies.\n\nThe shared helper serves the standard image page, browse image cards, compact search cards, and search results tables. Preserve `m` and `m/pixel`, axis order, the ` x ` separator, `Unknown`, and existing numeric-one omission and coercion. Zero displays as `0.0e+0`. Pixel sizes, channel and timestep counts, data values, APIs, units, and viewer configuration remain unchanged. Gallery-specific formatters are outside this change.\n\nReal image examples from the default search API:\n\n- S-BIAD1154, image `002b40ab-7904-4e5d-90c1-29ddc6d16e41`: physical size `0.000010 x 0.000010 x 0.0000052 m` becomes `1.0e-5 x 1.0e-5 x 5.2e-6 m`; voxel size remains `4.7e-8 x 4.7e-8 x 2.1e-7 m/pixel`.\n- S-BIAD1201, image `0003c996-7d5d-400d-b10b-f73cf265cebd`: physical size `0.000079 x 0.000079 m` becomes `7.9e-5 x 7.9e-5 m`; voxel size remains `1.5e-7 x 1.5e-7 m/pixel`.\n- S-BIAD1333, image `0051e529-70f6-4933-a706-649cf65b0c8b`: both physical labels remain `Unknown`.\n\nValidation:\n\n- `npm test`: 38 tests pass against the production exports. Covers all three axes, rounding across exponent boundaries, numeric strings, zero, negatives, missing values, exact numeric-one omission, malformed values, and immutable input objects.\n- Extraction commit: 14 characterization tests pass.\n- Source-only `astro check` before and after: 0 errors using a local tsconfig excluding generated artifacts.\n- Default `astro check` before and after: blocked by 28 existing diagnostics at the same locations and with the same codes. The broad repository tsconfig includes old review artifacts and generated JavaScript. No unrelated typecheck fixes are included.\n- Production `astro build` before and after: passes with the repository config, a local output/cache override under `artifacts/`, and the Node standalone adapter. The two public files are copied as in the build script.\n- Full `npm run build` in a clean committed-file snapshot: passes, including the default Astro check (0 errors), production build, and both postbuild file copies. `npm test` also passes all 38 tests in that snapshot.\n- Additional local review through the original shared exports: 11,664 physical-dimension cases pass for both extraction equivalence and the scientific-notation policy; 5,832 pixel-dimension cases and six byte-formatting cases remain unchanged. All 47 public export names are preserved.\n- Built image-page browser comparison: 9 before and 9 after checks pass at 1440, 375, and 320 pixels across the three images above. Exact physical strings match the expected output; pixel sizes, channel/timestep counts, voxel text, viewer URL, and OME-Zarr URI match baseline. Metadata containers do not overflow. External viewer navigation and scripts were blocked; actual viewer tile loading is not exercised. Styles, fonts, and images were allowed.\n- Syntax, whitespace, and ordered patch application checks pass; no dependency or lockfile change. Netlify deploy-preview and linkchecker CI results are reported by GitHub after submission and are not part of the local validation above.\n\nThe full `npm run build` pipeline passes in a clean snapshot of the committed files, using the existing installed dependencies. The default Astro check reports zero errors there. The 28 previously recorded errors in the existing working checkout arise from local review artifacts included by its broad tsconfig; no tracked configuration change is needed for this PR.\n\nThe exact image behind the forum's reported literal `0.0000` was not supplied or reproduced. This change addresses consistent notation, without claiming to reconstruct previously rounded measurements. Existing numeric-one omission and invalid-value coercion remain separate input-contract questions.\n\nReview head: `559fd1e41911de9498cc4fb9a8a8680141f6016d` on `fix/BIOM-305-scientific-image-dimensions`. PR base: `BioImage-Archive/BIA-astro` `main` at `808857d90a142ab0dc10c873ec44a2e24a344a76`. Screenshots, raw API responses, logs, and commit patches are local review artifacts and are excluded from the PR.\n\nCommits, in order:\n\n- `1080ff9c2b4b62b10e5de4a6e6b0763cfb46fcfa` \u2014 refactor(image): isolate physical dimension formatters for regression testing\n- `559fd1e41911de9498cc4fb9a8a8680141f6016d` \u2014 fix(image): display physical dimensions in scientific notation\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n\n---\n\nOpen replacement PR: [#191](https://github.com/BioImage-Archive/BIA-astro/pull/191).\n\nThis pull request was closed after the original fork was deleted. The same commits have been resubmitted in the replacement above, targeting `BioImage-Archive/BIA-astro:main`. Please continue the review there.\n",
+  "comments": [
+    {
+      "id": "IC_kwDOKve4ws8AAAABZXYZ1A",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 559fd1e41911de9498cc4fb9a8a8680141f6016d |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ac3bce45ad46400087d7e64 |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-182--bia-beta-website.netlify.app](https://deploy-preview-182--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE4Mi0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.VMFFvtW-DtEtdFcayePezrTOtQ96k-7Ef5lXrILNBPw)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-182--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+      "createdAt": "2026-10-05T15:06:19Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/BioImage-Archive/BIA-astro/pull/182#issuecomment-5997205972",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOKve4ws8AAAABZcY3cQ",
+      "author": {
+        "login": "bijux"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "This work continues in the open replacement PR **[#191](https://github.com/BioImage-Archive/BIA-astro/pull/191)**, targeting `BioImage-Archive/BIA-astro:main`.\n\nThe replacement preserves this PR's title and commits. Please continue the review there.",
+      "createdAt": "2026-10-05T20:36:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/BioImage-Archive/BIA-astro/pull/182#issuecomment-6002456433",
+      "viewerDidAuthor": true
+    }
+  ],
+  "headRefOid": "559fd1e41911de9498cc4fb9a8a8680141f6016d",
+  "mergedAt": null,
+  "number": 182,
+  "state": "CLOSED",
+  "title": "fix(image): BIOM-305 display physical dimensions in scientific notation",
+  "url": "https://github.com/BioImage-Archive/BIA-astro/pull/182"
+}
