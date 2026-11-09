@@ -1,0 +1,21 @@
+\PR{198}{Find and reach}{19 OCT 2026}
+\begin{frame}[fragile]{Give the mailing-list button a square shape}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.44\textwidth}
+\eyebrow{Before / screenshot from review}\par\vspace{2mm}
+\includegraphics[width=\linewidth]{bia-astro/pull-requests/pr-198/screenshots/pr198-review-mailing-button.png}
+\captiontext{The local rounded-corner override stood out from the Visual Framework button.}
+\end{column}
+\begin{column}{.51\textwidth}
+\begin{codepanel}{Final change — News.astro}
+\begin{Verbatim}[fontsize=\fontsize{9}{12}\selectfont]
+Remove:
+style="border-radius:10px;"
+\end{Verbatim}
+\end{codepanel}\vspace{2mm}
+\point{Inherit the existing square style}{Keep the subscription destination, size, colour and shadow.}
+\end{column}
+\end{columns}
+\takeaway{The merged change affects the homepage mailing-list button only.}
+\captiontext{The broader button inventory discussed during review was outside the final diff.}
+\end{frame}

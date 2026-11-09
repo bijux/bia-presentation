@@ -1,0 +1,39 @@
+[
+  {
+    "pr": 198,
+    "file": "bia-astro/pull-requests/pr-198/screenshots/mailing-button-before.png",
+    "sha256": "b978b65dfa83ae29dcc577aff409cf29cefb3421dea65bdcf578bd5ac1d58518",
+    "used": false,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/button-shapes/newsletter-scope/main-1440.png"
+  },
+  {
+    "pr": 198,
+    "file": "bia-astro/pull-requests/pr-198/screenshots/mailing-button-after.png",
+    "sha256": "a65ad6b5ed00c1b3ce3ccce2b4cee0665ee2771cdee2c594f2960926861a650e",
+    "used": false,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/button-shapes/newsletter-scope/change-1440.png"
+  },
+  {
+    "file": "bia-astro/pull-requests/pr-198/screenshots/pr198-review-mailing-button.png",
+    "source_url": "https://github.com/user-attachments/assets/f6dd93c0-3f68-46b2-b867-b1ff303820f4",
+    "media_type": "image/png",
+    "bytes": 8816,
+    "sha256": "c324fac73034d01bf6aefc280913b87a6ddcd5b704b252d19af07a529cace78e",
+    "downloaded": true,
+    "pr": 198,
+    "used": true
+  },
+  {
+    "file": "bia-astro/pull-requests/pr-198/screenshots/pr198-author-button-summary.png",
+    "source_url": "https://github.com/user-attachments/assets/d3e8b063-4cc4-4838-83cd-af847b6e16a1",
+    "media_type": "image/png",
+    "bytes": 1210000,
+    "sha256": "b35ed5501b1ad5e56383359671d0cc710ecdc93ccacad433f2a50005575f16e2",
+    "downloaded": true,
+    "pr": 198,
+    "used": false,
+    "interpretation": "Excluded: broad inventory exceeds final one-button scope."
+  }
+]

@@ -1,0 +1,362 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "90efa2a9c338392c530504a879bfdde326efd344",
+    "body": "Remove the homepage mailing-list button\u2019s rounded-corner override so it uses the existing square Visual Framework style.\n\nVerified: 153 tests passed; Astro reported no errors or warnings. Browser comparisons at 1440px, 375px and 320px confirm square corners while preserving size, colours, shadow and destination.\n\nIssue: [BIOIM-46](https://embl.atlassian.net/browse/BIOIM-46)\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABbkUk6w",
+        "author": {
+          "login": "bijux"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "# Reviewing button shapes \u2014 PR #198\n\n[PR #198](https://github.com/BioImage-Archive/BIA-astro/pull/198) makes rectangular application actions square. Review head: `63ecfdd3eb836d6be433281471187312238d5190`.\n\nPlease compare the PR and main side by side, using the same pages, data and browser width. Start at desktop width, then repeat at 375px. The intended difference is the action corners; colours, spacing, focus and selected/disabled feedback should remain consistent.\n\n**Pages to check**\n\nPaths below follow `/bioimage-archive` on either site.\n\n| Page | Please try | Expected result |\n| --- | --- | --- |\n| `/study/EMPIAR-12104#viewable_images` | Inspect browse/download actions and Cite; try file Table/Tree views where offered; paginate and change the row count. | Actions and redrawn paging controls are square. File views and citation remain usable; the selected page stays clear. The terminal-image switch stays rounded and still filters. |\n| `/galleries/volumeem` | Inspect card actions; switch Card/Table/Grid; try Copy OME-Zarr URI and any download-command dialog it opens. | Actions, view selectors and pagination are square. Copied values match their labels. Information panels keep 4px corners; the outer card stays rounded. |\n| `/projects/spora/dataset` | Open Cite and Download; try copying, Close and Escape; change a filter. | Dialog Copy/Close buttons are square. Row Cite/Download and Clear filters stay unboxed; badges and dialog containers stay rounded. Regenerated rows still work. |\n| `/images` and `/studies` | Change search scope and view; submit a search. | Scope/submit and view-selection controls are square. Selection stays clear; checkbox switches and filter chips retain their shapes. |\n\nTab to a changed control and check its focus indicator. Use Enter for links, and Enter/Space for buttons. Check a copy action by pasting its result. In DevTools, all four corner radii of adopted rectangular actions should read `0px`, including after hover, focus and redraw.\n\nAlso follow an image from `/galleries/ai/analysed-studies`: viewer links should retain their destinations and support opening in a new tab; repeated metadata panes should have distinct IDs and working annotation controls.\n\nSome controls depend on available data. Existing optional-control and gallery-initialisation problems also occur on main; compare the same action there and report the page, steps and Console error.\n\n**Run locally if needed**\n\nUse a separate checkout outside your existing source tree, with Node 22:\n\n```sh\ngit clone https://github.com/BioImage-Archive/BIA-astro.git BIA-astro-buttons-review\ncd BIA-astro-buttons-review\ngit fetch origin pull/198/head\ngit switch --detach FETCH_HEAD\ngit rev-parse HEAD\nnpm ci\nnpm test\nnpm run astro -- check\nnpm run dev -- --host 127.0.0.1 --port 4399\n```\n\nConfirm the SHA above, inspect each command's result, then open `http://localhost:4399/bioimage-archive/`. Stop with Ctrl-C.\n\nRecorded checks at this head: **76 tests passed**, zero Astro errors/warnings. These are earlier results; this shorter guide does not represent a new build/browser run.\n\nFor code review, start with `src/styles/button-shape.css` and `docs/design/buttons.md`, then check the component changes preserve destinations, event hooks and the exceptions above. CI changes run all tests in one job and bound the preview wait.\n",
+        "createdAt": "2026-10-13T11:56:38Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/198#issuecomment-6144992491",
+        "viewerDidAuthor": true
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABbkY-nw",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 2654ecb6e35950317e47b136ce943d88591daa86 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ad2035990a9e07f4523319a |",
+        "createdAt": "2026-10-13T12:00:58Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/198#issuecomment-6145064607",
+        "viewerDidAuthor": false
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABb4c-tA",
+        "author": {
+          "login": "bijux"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "### Button inventory and harmonisation\n\nThe review found a mixture of square, rounded and pill-shaped application actions, including controls generated by scripts and DataTables.\n\n| Area | Original treatment | Decision |\n| --- | --- | --- |\n| Study, image and file actions | Individual component/vendor styles | Adopt one shared square-corner rule. |\n| Search and gallery selectors | Pill or rounded faces/containers | Square them; retain selection feedback. |\n| Gallery and dialog actions | Rounded buttons | Square actions, including generated copy controls. |\n| Table pagination | Library-generated styling | Apply square corners within eight application table families, including after redraws. |\n| Affected navigation controls | Nested links and buttons | Use single native links with the same destinations. |\n\n**Intentionally retained:** rounded switches, cards, badges, inputs and dialog containers; unboxed text commands; arrows and disclosure controls. Volume-EM information panels keep their 4px corners.\n\nCoverage includes **51 action declarations**, **12 selection faces and four containers**, and **eight table families**. These describe source locations, not individual rendered buttons.\n\nThe inventories below were reconstructed from the original and published source and contain the detailed locations, labels and classifications:\n\n- [Original inventory](https://github.com/user-attachments/files/33429945/button-inventory-original.json)\n- [Published inventory](https://github.com/user-attachments/files/33429946/button-inventory-published.json)\n",
+        "createdAt": "2026-10-14T10:18:08Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/198#issuecomment-6166101684",
+        "viewerDidAuthor": true
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABcioH7g",
+        "author": {
+          "login": "Mandloi2309"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "In the PR:\r\n<img width=\"698\" height=\"622\" alt=\"Screenshot 2026-10-16 at 08 21 29\" src=\"https://github.com/user-attachments/assets/9f6054c6-e580-4ebc-920a-b2f3035f5f57\" />\r\nReference:\r\n<img width=\"698\" height=\"622\" alt=\"Screenshot 2026-10-16 at 08 22 32\" src=\"https://github.com/user-attachments/assets/91ccdad7-f8f2-4cfb-be94-9ced21dcbe88\" />\r\n\r\nThe buttons layout should be as it was before in reference. as in in a grid of 2by2. @tzulueta what do you think?",
+        "createdAt": "2026-10-16T07:23:16Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/198#issuecomment-6210324462",
+        "viewerDidAuthor": false
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABclHaQA",
+        "author": {
+          "login": "tzulueta"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "> In the PR: <img alt=\"Screenshot 2026-10-16 at 08 21 29\" width=\"698\" height=\"622\" src=\"https://private-user-images.githubusercontent.com/56352683/675538815-9f6054c6-e580-4ebc-920a-b2f3035f5f57.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTIxNDQ2NTIsIm5iZiI6MTc5MjE0NDM1MiwicGF0aCI6Ii81NjM1MjY4My82NzU1Mzg4MTUtOWY2MDU0YzYtZTU4MC00ZWJjLTkyMGEtYjJmMzAzNWY1ZjU3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEwMTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMDE2VDA5NTIzMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTEyNjRhZWJmMDYyNGQ1YmRjYzczMmM3ZjE2YjYyYmYxNjA3ZjNjMmY5MDEyNGI5OGUwMTAwNTIwZWYxYzg5NDgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.qZQhwdN5uow3-TrIOsun_y7JgsAuXbhhjr8cLw03KcE\"> Reference: <img alt=\"Screenshot 2026-10-16 at 08 22 32\" width=\"698\" height=\"622\" src=\"https://private-user-images.githubusercontent.com/56352683/675539288-91ccdad7-f8f2-4cfb-be94-9ced21dcbe88.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTIxNDQ2NTIsIm5iZiI6MTc5MjE0NDM1MiwicGF0aCI6Ii81NjM1MjY4My82NzU1MzkyODgtOTFjY2RhZDctZjhmMi00Y2ZiLWJlOTQtOWNlZDIxZGNiZTg4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEwMTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMDE2VDA5NTIzMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTA4NzFkM2JiYjYyZWIzOTQwM2ZlMDc3N2Q3OGUzZmE0ZmM3MDgzYWRjMmNmNTQ5YzY1N2FhNjU0NWM5OGEzOGYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.etjhIfOh3JLieSdr8z_4eYh74u9o-FH35chajICW5yM\">\r\n> \r\n> The buttons layout should be as it was before in reference. as in in a grid of 2by2. @tzulueta what do you think?\r\n\r\nAgreed with Tushar here, please preserve the layout. In fact can we keep these cards as they are with the soft corners? All of the elements in the card have soft corners, and the square buttons look weird here so please leave them as they were",
+        "createdAt": "2026-10-16T09:55:49Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/198#issuecomment-6212934208",
+        "viewerDidAuthor": false
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABclVGYw",
+        "author": {
+          "login": "bijux"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "> > In the PR: <img alt=\"Screenshot 2026-10-16 at 08 21 29\" width=\"698\" height=\"622\" src=\"https://private-user-images.githubusercontent.com/56352683/675538815-9f6054c6-e580-4ebc-920a-b2f3035f5f57.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTIxNDQ2NTIsIm5iZiI6MTc5MjE0NDM1MiwicGF0aCI6Ii81NjM1MjY4My82NzU1Mzg4MTUtOWY2MDU0YzYtZTU4MC00ZWJjLTkyMGEtYjJmMzAzNWY1ZjU3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEwMTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMDE2VDA5NTIzMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTEyNjRhZWJmMDYyNGQ1YmRjYzczMmM3ZjE2YjYyYmYxNjA3ZjNjMmY5MDEyNGI5OGUwMTAwNTIwZWYxYzg5NDgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.qZQhwdN5uow3-TrIOsun_y7JgsAuXbhhjr8cLw03KcE\"> Reference: <img alt=\"Screenshot 2026-10-16 at 08 22 32\" width=\"698\" height=\"622\" src=\"https://private-user-images.githubusercontent.com/56352683/675539288-91ccdad7-f8f2-4cfb-be94-9ced21dcbe88.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTIxNDQ2NTIsIm5iZiI6MTc5MjE0NDM1MiwicGF0aCI6Ii81NjM1MjY4My82NzU1MzkyODgtOTFjY2RhZDctZjhmMi00Y2ZiLWJlOTQtOWNlZDIxZGNiZTg4LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEwMTYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMDE2VDA5NTIzMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTA4NzFkM2JiYjYyZWIzOTQwM2ZlMDc3N2Q3OGUzZmE0ZmM3MDgzYWRjMmNmNTQ5YzY1N2FhNjU0NWM5OGEzOGYmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.etjhIfOh3JLieSdr8z_4eYh74u9o-FH35chajICW5yM\">\r\n> > The buttons layout should be as it was before in reference. as in in a grid of 2by2. @tzulueta what do you think?\r\n> \r\n> Agreed with Tushar here, please preserve the layout. In fact can we keep these cards as they are with the soft corners? All of the elements in the card have soft corners, and the square buttons look weird here so please leave them as they were\r\n\r\n=====\r\n\r\n\r\nshould I keep it soft or hard corner ?\r\nplease let me know, I will fix it as your request.\r\n\r\n<img width=\"1370\" height=\"527\" alt=\"Screenshot 2026-10-16 at 12 05 45\" src=\"https://github.com/user-attachments/assets/d3e8b063-4cc4-4838-83cd-af847b6e16a1\" />\r\n",
+        "createdAt": "2026-10-16T10:09:00Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/198#issuecomment-6213158499",
+        "viewerDidAuthor": true
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABcljmsw",
+        "author": {
+          "login": "tzulueta"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "[![suggestion(blocking)](https://img.shields.io/badge/suggestion-blocking-374151?labelColor=3B82F6)](https://pullpo.io/cc?l=suggestion&d=blocking) \r\n\r\nI am sorry the ticket was not clear enough, we should have discussed this before tackling the task. But the only button type I wanted changed were the blue buttons we use to initiate some actions. In fact I can only see one button that first that decsription, the one on the front page:\r\n\r\n<img width=\"570\" height=\"111\" alt=\"Screenshot 2026-10-16 at 11 23 09\" src=\"https://github.com/user-attachments/assets/f6dd93c0-3f68-46b2-b867-b1ff303820f4\" />\r\n\r\nCould you simply modify that one and remove all other changes?\r\n\r\nApologies and thanks",
+        "createdAt": "2026-10-16T10:23:43Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/198#issuecomment-6213396147",
+        "viewerDidAuthor": false
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABcl5Oeg",
+        "author": {
+          "login": "bijux"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "> [![suggestion(blocking)](https://camo.githubusercontent.com/09c9eeb9c4fe2fde9b5279a0a3adee88368e2e8540a7e2a1127e97c8845c3f35/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f73756767657374696f6e2d626c6f636b696e672d3337343135313f6c6162656c436f6c6f723d334238324636)](https://pullpo.io/cc?l=suggestion&d=blocking)\r\n> \r\n> I am sorry the ticket was not clear enough, we should have discussed this before tackling the task. But the only button type I wanted changed were the blue buttons we use to initiate some actions. In fact I can only see one button that first that decsription, the one on the front page:\r\n> \r\n> <img alt=\"Screenshot 2026-10-16 at 11 23 09\" width=\"570\" height=\"111\" src=\"https://private-user-images.githubusercontent.com/119493447/675730081-f6dd93c0-3f68-46b2-b867-b1ff303820f4.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTIxNDY3NTIsIm5iZiI6MTc5MjE0NjQ1MiwicGF0aCI6Ii8xMTk0OTM0NDcvNjc1NzMwMDgxLWY2ZGQ5M2MwLTNmNjgtNDZiMi1iODY3LWIxZmYzMDM4MjBmNC5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMDE2JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTAxNlQxMDI3MzJaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT04OGRhZDY4MGFjYWYxMGUxMjMxMDNhNjdjMWJlZmZkMzQyOTk0ZjkyMjViZjRkOWNiMDRlYTE1YTgyNzQxYzA2JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.ONwVWtm9BN50eqM6AE_Wg1if8vCrPMUi0Wom-5OSxPo\">\r\n> Could you simply modify that one and remove all other changes?\r\n> \r\n> Apologies and thanks\r\n\r\n@tzulueta I think I found inventory of all buttons (with shape you mentioned!)\r\n\r\nyes, this scope is much much smaller than all buttons in repo, you can check these 14, seems the one you mentioned is outlier!, I will check and harmonize all of these group only. leave other buttons untouched...\r\n\r\n[Uploading BUTTONs.pdf\u2026]()\r\n",
+        "createdAt": "2026-10-16T10:43:55Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/198#issuecomment-6213750394",
+        "viewerDidAuthor": true
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABcl6o6w",
+        "author": {
+          "login": "bijux"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "> > [![suggestion(blocking)](https://camo.githubusercontent.com/09c9eeb9c4fe2fde9b5279a0a3adee88368e2e8540a7e2a1127e97c8845c3f35/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f73756767657374696f6e2d626c6f636b696e672d3337343135313f6c6162656c436f6c6f723d334238324636)](https://pullpo.io/cc?l=suggestion&d=blocking)\r\n> > I am sorry the ticket was not clear enough, we should have discussed this before tackling the task. But the only button type I wanted changed were the blue buttons we use to initiate some actions. In fact I can only see one button that first that decsription, the one on the front page:\r\n> > <img alt=\"Screenshot 2026-10-16 at 11 23 09\" width=\"570\" height=\"111\" src=\"https://private-user-images.githubusercontent.com/119493447/675730081-f6dd93c0-3f68-46b2-b867-b1ff303820f4.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTIxNDY3NTIsIm5iZiI6MTc5MjE0NjQ1MiwicGF0aCI6Ii8xMTk0OTM0NDcvNjc1NzMwMDgxLWY2ZGQ5M2MwLTNmNjgtNDZiMi1iODY3LWIxZmYzMDM4MjBmNC5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMDE2JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTAxNlQxMDI3MzJaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT04OGRhZDY4MGFjYWYxMGUxMjMxMDNhNjdjMWJlZmZkMzQyOTk0ZjkyMjViZjRkOWNiMDRlYTE1YTgyNzQxYzA2JlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.ONwVWtm9BN50eqM6AE_Wg1if8vCrPMUi0Wom-5OSxPo\">\r\n> > Could you simply modify that one and remove all other changes?\r\n> > Apologies and thanks\r\n> \r\n> @tzulueta I think I found inventory of all buttons (with shape you mentioned!)\r\n> \r\n> yes, this scope is much much smaller than all buttons in repo, you can check these 14, seems the one you mentioned is outlier!, I will check and harmonize all of these group only. leave other buttons untouched...\r\n> \r\n> Uploading BUTTONs.pdf\u2026\r\n\r\n[BUTTONs.pdf](https://github.com/user-attachments/files/33541952/BUTTONs.pdf)\r\n",
+        "createdAt": "2026-10-16T10:45:16Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/198#issuecomment-6213773547",
+        "viewerDidAuthor": true
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-13T01:10:21Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:21Z",
+        "messageBody": "",
+        "messageHeadline": "style(buttons): share action geometry across document layouts",
+        "oid": "b0ea7240b5100f805e634743fa76f115c8c1a624"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:21Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:21Z",
+        "messageBody": "",
+        "messageHeadline": "style(buttons): harmonise study, search and dialog action geometry",
+        "oid": "d6f93d2b02570679d65ccc2375fffa01d9afb22a"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:21Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:21Z",
+        "messageBody": "",
+        "messageHeadline": "style(tables): scope shared pagination geometry to application tables",
+        "oid": "b3cab7f647b62f014f8def0a784cb3f8672e0a47"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:21Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:21Z",
+        "messageBody": "",
+        "messageHeadline": "fix(buttons): preserve native navigation and repeated viewer contracts",
+        "oid": "3ec3d21a0418f28ea8c71b2768977a10fc1a43e8"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:21Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:21Z",
+        "messageBody": "",
+        "messageHeadline": "ci(checks): run all tests and bound preview readiness",
+        "oid": "053739e8d3315e49416cac754c15fa3631792645"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:21Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:21Z",
+        "messageBody": "",
+        "messageHeadline": "docs(buttons): document action ownership and geometry boundaries",
+        "oid": "3a10805717b131594e03ed37ad3993679c910f83"
+      },
+      {
+        "authoredDate": "2026-10-13T02:19:59Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T02:19:59Z",
+        "messageBody": "",
+        "messageHeadline": "fix(cards): preserve informational panel geometry",
+        "oid": "f6e9af1fccd5fca9fb65692a1d25eca3f5a39083"
+      },
+      {
+        "authoredDate": "2026-10-13T10:39:59Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T10:39:59Z",
+        "messageBody": "",
+        "messageHeadline": "chore(git): preserve accepted terminal switch with button geometry",
+        "oid": "63ecfdd3eb836d6be433281471187312238d5190"
+      },
+      {
+        "authoredDate": "2026-10-16T09:03:23Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T09:03:23Z",
+        "messageBody": "",
+        "messageHeadline": "chore(git): merge accepted metadata and numeric facet fixes",
+        "oid": "25f2c815ab2bc2f4a04c1118618aaed53625f484"
+      },
+      {
+        "authoredDate": "2026-10-16T09:03:31Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T09:03:31Z",
+        "messageBody": "",
+        "messageHeadline": "fix(cards): retain natural action widths in two rows",
+        "oid": "961388ee63b72df173f8c6c86d32c825074cc0bb"
+      },
+      {
+        "authoredDate": "2026-10-16T09:03:42Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T09:03:42Z",
+        "messageBody": "",
+        "messageHeadline": "docs(ui): remove redundant button and metadata guides",
+        "oid": "db191879864a0aadccd4e4ba6eba4f2f6b5b49c9"
+      },
+      {
+        "authoredDate": "2026-10-16T10:55:40Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T10:55:40Z",
+        "messageBody": "",
+        "messageHeadline": "fix(ui): limit button geometry changes to the mailing-list action",
+        "oid": "2654ecb6e35950317e47b136ce943d88591daa86"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/components/News.astro",
+        "additions": 1,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "2654ecb6e35950317e47b136ce943d88591daa86",
+    "mergeCommit": {
+      "oid": "f53280694fb84065e76b1efec090682670c1c9d5"
+    },
+    "mergedAt": "2026-10-19T08:33:33Z",
+    "number": 198,
+    "state": "MERGED",
+    "title": "fix(ui): square the mailing-list subscription button",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/198"
+  },
+  "files": [
+    {
+      "sha": "b042b72567b1953cf0b3d9318acc284c3d0ca94f",
+      "filename": "src/components/News.astro",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/2654ecb6e35950317e47b136ce943d88591daa86/src%2Fcomponents%2FNews.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/2654ecb6e35950317e47b136ce943d88591daa86/src%2Fcomponents%2FNews.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FNews.astro?ref=2654ecb6e35950317e47b136ce943d88591daa86",
+      "patch": "@@ -39,7 +39,7 @@ const items = sortNewsByDate(await getCollection(\"news_articles\"));\n     <div></div>\n     <div>\n       <a href=\"https://listserver.ebi.ac.uk/mailman/listinfo/bioimage-archive-announce\" class=\"vf-link logo-img\">\n-        <button class=\"vf-button vf-button--primary\" style=\"border-radius:10px;\">Subscribe to our mailing list</button>\n+        <button class=\"vf-button vf-button--primary\">Subscribe to our mailing list</button>\n       </a>\n     </div>\n   </section>"
+    }
+  ]
+}
