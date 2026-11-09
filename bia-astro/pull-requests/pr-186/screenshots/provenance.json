@@ -1,0 +1,10 @@
+[
+  {
+    "pr": 186,
+    "file": "bia-astro/pull-requests/pr-186/screenshots/linkedin-row.png",
+    "sha256": "6d9efe8600dcbfaadaa6e4b8378db97646d1631081c36df02ee33b9657ff8326",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/stay-in-touch-1440.png"
+  }
+]

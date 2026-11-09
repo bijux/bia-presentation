@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "808857d90a142ab0dc10c873ec44a2e24a344a76",
+    "body": "Add the EMBL-EBI Bioimaging LinkedIn link to the homepage's Stay in touch section.\n\n- Reuse the existing linkedin_embl_green.png asset, matching the other EMBL green social icons.\n- Link to https://www.linkedin.com/company/embl-ebi-bioimaging/ with descriptive alternative text and safe new-tab behavior.\n- Keep all four contact icons in a compact row on desktop and mobile.\n\nIssue: [BIOIM-233](https://embl.atlassian.net/browse/BIOIM-233)\n\nValidation:\n\n- Astro check: zero errors and zero warnings.\n- Browser checks: icon loading, destination URL, keyboard focus, and layout at 1440, 820, 375, and 320 pixels passed.\n- Production build: passed (output directed to artifacts/build/bioimage-archive).\n- The same browser checks passed against the production preview.\n- Remote Netlify deployment and CI link-checker results are tracked separately on this PR.\n\nReplaces the closed [PR #179](https://github.com/BioImage-Archive/BIA-astro/pull/179) following deletion of the original fork. The commit sequence is unchanged; earlier review discussion remains available there.\n\n## Validation scope after PR recovery\n\nThe local test, build and browser results above were recorded during preparation of unchanged head `df78c40c8de3d1f91bc934e8170abbe87e92d7a8`. Recovery preserved those commits; it did not rerun the local checks. Current remote outcomes are available in [this PR's Checks tab](https://github.com/BioImage-Archive/BIA-astro/pull/186/checks).\n\nAt the description audit on 5 October 2026 at 22:16 CEST, the [initial replacement-PR GitHub Actions run](https://github.com/BioImage-Archive/BIA-astro/actions/runs/37366912516) reported `action_required`, with zero jobs executed, and was awaiting maintainer approval. That is not a passed CI run; follow the linked run for its current result.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABZb6apw",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | df78c40c8de3d1f91bc934e8170abbe87e92d7a8 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ac40192d1cf2d0008181201 |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-186--bia-beta-website.netlify.app](https://deploy-preview-186--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE4Ni0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.qzK6pRmEGqftkJMDav90qkYeU-S_CS_-mqlrnC31P9U)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-186--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+        "createdAt": "2026-10-05T19:59:17Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/186#issuecomment-6001957543",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-04T11:34:40Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-04T11:34:40Z",
+        "messageBody": "Refs: BIOIM-233\n\nhttps://embl.atlassian.net/browse/BIOIM-233",
+        "messageHeadline": "feat(home): add linkedin link to stay in touch",
+        "oid": "df78c40c8de3d1f91bc934e8170abbe87e92d7a8"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/pages/index.astro",
+        "additions": 17,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "df78c40c8de3d1f91bc934e8170abbe87e92d7a8",
+    "mergeCommit": {
+      "oid": "46de0a86db99c0b8b4d5ffa36fb00a38349180dc"
+    },
+    "mergedAt": "2026-10-06T09:25:36Z",
+    "number": 186,
+    "state": "MERGED",
+    "title": "feat(home): BIOIM-233 add linkedin link to stay in touch",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/186"
+  },
+  "files": [
+    {
+      "sha": "3c25546681ce3ea9d11df972252f4eda42cec3e3",
+      "filename": "src/pages/index.astro",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 3,
+      "changes": 20,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/df78c40c8de3d1f91bc934e8170abbe87e92d7a8/src%2Fpages%2Findex.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/df78c40c8de3d1f91bc934e8170abbe87e92d7a8/src%2Fpages%2Findex.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Findex.astro?ref=df78c40c8de3d1f91bc934e8170abbe87e92d7a8",
+      "patch": "@@ -11,6 +11,7 @@ import biaLogo from \"../assets/bioimage-archive/BIA_new_logo.png\"\n import emailImage from \"../assets/bioimage-archive/email_embl_green.png\";\n import githubImage from \"../assets/bioimage-archive/github_embl_green.png\";\n import blueskyImage from \"../assets/bioimage-archive/bluesky_embl_green.png\";\n+import linkedinImage from \"../assets/bioimage-archive/linkedin_embl_green.png\";\n import NewsSection from \"../components/News.astro\"\n import ukriImage from \"../assets/bioimage-archive/uk_ri_logo.jpg\";\n import emblImage from \"../assets/bioimage-archive/EMBL_logo_colour_wordmark.png\";\n@@ -159,8 +160,7 @@ import bannerImage from \"../assets/bioimage-archive/banner.webp\";\n       <h2 class=\"vf-section-header vf-section-header__heading\">Stay in touch</h2>\n       <br/>\n       <section\n-        class=\"vf-grid | vf-grid__col-3\"\n-        style=\"margin-left: 0%; margin-right: 60%;\"\n+        class=\"vf-grid | stay-in-touch-links\"\n       >\n         <div class=\"column column-block\">\n           <a href=\"mailto:bioimage-archive@ebi.ac.uk\" class=\"vf-link logo-img\">\n@@ -189,6 +189,15 @@ import bannerImage from \"../assets/bioimage-archive/banner.webp\";\n             /></a\n           >\n         </div>\n+        <div class=\"column column-block\">\n+          <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.linkedin.com/company/embl-ebi-bioimaging/\" class=\"vf-link logo-img\">\n+            <img\n+              class=\"vf-figure__image\"\n+              src={linkedinImage.src}\n+              alt=\"EMBL-EBI Bioimaging on LinkedIn\"\n+            /></a\n+          >\n+        </div>\n       </section>\n     </div>\n   </section>\n@@ -207,6 +216,11 @@ import bannerImage from \"../assets/bioimage-archive/banner.webp\";\n   .logo-img {\n     border-width: 0px;\n   }\n+\n+  .stay-in-touch-links {\n+    grid-template-columns: repeat(4, minmax(0, 1fr));\n+    max-width: 240px;\n+  }\n   </style>\n \n   <section class=\"vf-content;\" style=\"padding: 1% 1%;margin-left: 10%; margin-right: 10%;\">\n@@ -243,4 +257,4 @@ import bannerImage from \"../assets/bioimage-archive/banner.webp\";\n       </span>\n     </div>\n   </section>\n-</MinimalLayout>\n\\ No newline at end of file\n+</MinimalLayout>"
+    }
+  ]
+}
