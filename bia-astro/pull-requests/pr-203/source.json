@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "460c90d49958802b985173611bef1098ee59f75b",
+    "body": "Fix three gallery template errors identified in #193:\n\n- Remove unmatched closing tags in gallery collections and tomogram cards.\n- Balance volume-EM control containers and leave the document body to its layout.\n\nContent, data, links, styles and scripts are preserved. Restore the original three-minute preview wait, matching #201 and #202; these changes can merge in any order.\n\nVerified: 153 tests passed; zero Astro errors/warnings; eight desktop/mobile static rendering comparisons, parser checks, actionlint and whitespace checks passed. Interactive behaviour and a full live-catalogue build were not rechecked.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABco5g9g",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 413980913fb66844b6f7a44fb407a28fcd46aa54 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ad22af0ec11e2874a7a8b22 |",
+        "createdAt": "2026-10-16T13:47:31Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/203#issuecomment-6216900854",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-16T13:46:47Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T13:46:47Z",
+        "messageBody": "",
+        "messageHeadline": "fix(templates): balance gallery markup boundaries",
+        "oid": "dd16faf1a5a3e2ff43992a617c9d0bb98a2c6f65"
+      },
+      {
+        "authoredDate": "2026-10-16T13:47:00Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T13:47:00Z",
+        "messageBody": "",
+        "messageHeadline": "ci(checks): restore three-minute preview wait",
+        "oid": "413980913fb66844b6f7a44fb407a28fcd46aa54"
+      }
+    ],
+    "files": [
+      {
+        "path": ".github/workflows/basic_checks.yaml",
+        "additions": 1,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/GalleryCollection.astro",
+        "additions": 0,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/cards/TomogramCard.astro",
+        "additions": 0,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/pages/galleries/volumeem.astro",
+        "additions": 0,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "413980913fb66844b6f7a44fb407a28fcd46aa54",
+    "mergeCommit": {
+      "oid": "73db427007716f0a7655c4325354d2133e91425f"
+    },
+    "mergedAt": "2026-10-20T08:50:02Z",
+    "number": 203,
+    "state": "MERGED",
+    "title": "fix(templates): balance gallery markup boundaries",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/203"
+  },
+  "files": [
+    {
+      "sha": "59dffbd4ef2802e50cd612a8efc1497681c35a5a",
+      "filename": ".github/workflows/basic_checks.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/413980913fb66844b6f7a44fb407a28fcd46aa54/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/413980913fb66844b6f7a44fb407a28fcd46aa54/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/.github%2Fworkflows%2Fbasic_checks.yaml?ref=413980913fb66844b6f7a44fb407a28fcd46aa54",
+      "patch": "@@ -25,13 +25,12 @@ jobs:\n \n   wait-for-deploy:\n     runs-on: ubuntu-latest\n-    timeout-minutes: 22\n     steps:\n       - name: Waiting for 200 from the Netlify Preview\n         uses: jakepartusch/wait-for-netlify-action@v1.4\n         with:\n           site_name: ${{ env.site_name }}\n-          max_timeout: 1200\n+          max_timeout: 180\n           base_path: /bioimage-archive/\n \n   link-check:"
+    },
+    {
+      "sha": "eadc037ea9f21c0504e5e4d2639ff8e0e402e309",
+      "filename": "src/components/GalleryCollection.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/413980913fb66844b6f7a44fb407a28fcd46aa54/src%2Fcomponents%2FGalleryCollection.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/413980913fb66844b6f7a44fb407a28fcd46aa54/src%2Fcomponents%2FGalleryCollection.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FGalleryCollection.astro?ref=413980913fb66844b6f7a44fb407a28fcd46aa54",
+      "patch": "@@ -41,5 +41,4 @@ const style = justify ? \"text-align: justify;\" : \"text-align: center;\";\n             }\n         </div>\n     </section>\n-</body> \n </BaseLayout>\n\\ No newline at end of file"
+    },
+    {
+      "sha": "390799508e11847dcf7cf4c9802fb39c13f9d3fd",
+      "filename": "src/components/cards/TomogramCard.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/413980913fb66844b6f7a44fb407a28fcd46aa54/src%2Fcomponents%2Fcards%2FTomogramCard.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/413980913fb66844b6f7a44fb407a28fcd46aa54/src%2Fcomponents%2Fcards%2FTomogramCard.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fcards%2FTomogramCard.astro?ref=413980913fb66844b6f7a44fb407a28fcd46aa54",
+      "patch": "@@ -9,7 +9,6 @@ const { tomogram } = Astro.props;\n             <!-- <a class=\"vf-card__link\" href={ \"/dataset/\" + dataset.accession_id } > -->\n                 { tomogram.name }\n                 <!-- <svg aria-hidden=\"true\" class=\"vf-card__heading__icon | vf-icon vf-icon-arrow--inline-end\" width=\"1em\" height=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M0 12c0 6.627 5.373 12 12 12s12-5.373 12-12S18.627 0 12 0C5.376.008.008 5.376 0 12zm13.707-5.209l4.5 4.5a1 1 0 010 1.414l-4.5 4.5a1 1 0 01-1.414-1.414l2.366-2.367a.25.25 0 00-.177-.424H6a1 1 0 010-2h8.482a.25.25 0 00.177-.427l-2.366-2.368a1 1 0 011.414-1.414z\" fill=\"currentColor\" fill-rule=\"nonzero\"></path></svg> -->\n-            </a>\n         </h3>\n         { tomogram.uuid }<hr>\n         <p class=\"vf-card__text\">"
+    },
+    {
+      "sha": "138557d435d95f987d5f62b31df3bcb9188cd9fa",
+      "filename": "src/pages/galleries/volumeem.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/413980913fb66844b6f7a44fb407a28fcd46aa54/src%2Fpages%2Fgalleries%2Fvolumeem.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/413980913fb66844b6f7a44fb407a28fcd46aa54/src%2Fpages%2Fgalleries%2Fvolumeem.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fgalleries%2Fvolumeem.astro?ref=413980913fb66844b6f7a44fb407a28fcd46aa54",
+      "patch": "@@ -164,7 +164,6 @@ function copyURI(button) {\n     });\n </script>\n <EMPIARLayout pageTitle=\"Volume EM Gallery\">\n-  <body>\n     <section class=\"vf-intro | embl-grid embl-grid--has-centered-content\">\n         <div></div>\n         <div>\n@@ -192,7 +191,6 @@ function copyURI(button) {\n                         <span class=\"toggle-label\">Grid</span>\n                     </label>\n                 </div>\n-                </div>\n             </div>\n         </div>\n     </section> \n@@ -367,5 +365,4 @@ function copyURI(button) {\n             text-align: center;\n         }\n     </style>\n-  </body>\n </EMPIARLayout>"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+\PR{203}{Maintain the application}{20 OCT 2026}
+\begin{frame}{Let gallery components own only their markup}
+\begin{panel}
+\begin{tabular}{@{}L{.34\linewidth}L{.58\linewidth}@{}}
+\textbf{Gallery collection} & Remove a closing body tag owned by the layout.\\[3mm]
+\textbf{Tomogram card} & Remove a closing link tag whose opener is commented out.\\[3mm]
+\textbf{Volume EM gallery} & Remove nested body tags and an extra control-container closer.
+\end{tabular}
+\end{panel}
+\vspace{2mm}
+\point{The result}{Balanced gallery templates with the existing cards, view controls and content retained.}
+\takeaway{No new gallery feature; a clear boundary between page and component.}
+\end{frame}
