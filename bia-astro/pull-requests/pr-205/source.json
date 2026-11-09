@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "460c90d49958802b985173611bef1098ee59f75b",
+    "body": "Prevent page-script errors when optional image controls are absent:\n\n- Skip table setup when a study has no viewable-images table.\n- Register the OME-Zarr copy handler only when its button is present.\n\nPresent controls retain their existing behaviour. Focused follow-up to #193.\n\nAlso restore the original three-minute preview wait, matching #201\u2013#204.\n\nVerified: 157 tests passed, including four functional regressions; zero Astro errors/warnings; actionlint passed. Both absent-control cases fail on main and pass with these guards. Browser E2E and deployment checks were not run.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABcp_N8Q",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 01876aa3a2bdd104b868b966e028de175b0eb488 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ad238dd8e48707b85daf293 |",
+        "createdAt": "2026-10-16T14:46:55Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/205#issuecomment-6218042865",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-16T14:27:23Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T14:27:23Z",
+        "messageBody": "",
+        "messageHeadline": "fix(browser): guard optional image controls",
+        "oid": "b6bdefa297ced746b81af60e91f1125f2cfbc0df"
+      },
+      {
+        "authoredDate": "2026-10-16T14:29:21Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T14:29:21Z",
+        "messageBody": "",
+        "messageHeadline": "ci(checks): restore three-minute preview wait",
+        "oid": "01876aa3a2bdd104b868b966e028de175b0eb488"
+      }
+    ],
+    "files": [
+      {
+        "path": ".github/workflows/basic_checks.yaml",
+        "additions": 1,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/ViewableImageTable.js",
+        "additions": 7,
+        "deletions": 5,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/pages/image/[uuid].astro",
+        "additions": 7,
+        "deletions": 5,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "tests/functional/images/optional-image-controls.test.mjs",
+        "additions": 76,
+        "deletions": 0,
+        "changeType": "ADDED"
+      }
+    ],
+    "headRefOid": "01876aa3a2bdd104b868b966e028de175b0eb488",
+    "mergeCommit": {
+      "oid": "979d67bd0e9e74be5a3b6f854e5557c4dc2d85c8"
+    },
+    "mergedAt": "2026-10-20T08:55:40Z",
+    "number": 205,
+    "state": "MERGED",
+    "title": "fix(browser): guard optional image controls",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/205"
+  },
+  "files": [
+    {
+      "sha": "59dffbd4ef2802e50cd612a8efc1497681c35a5a",
+      "filename": ".github/workflows/basic_checks.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/01876aa3a2bdd104b868b966e028de175b0eb488/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/01876aa3a2bdd104b868b966e028de175b0eb488/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/.github%2Fworkflows%2Fbasic_checks.yaml?ref=01876aa3a2bdd104b868b966e028de175b0eb488",
+      "patch": "@@ -25,13 +25,12 @@ jobs:\n \n   wait-for-deploy:\n     runs-on: ubuntu-latest\n-    timeout-minutes: 22\n     steps:\n       - name: Waiting for 200 from the Netlify Preview\n         uses: jakepartusch/wait-for-netlify-action@v1.4\n         with:\n           site_name: ${{ env.site_name }}\n-          max_timeout: 1200\n+          max_timeout: 180\n           base_path: /bioimage-archive/\n \n   link-check:"
+    },
+    {
+      "sha": "728202c3a8b392ea16e70507d8ac0a8348c47242",
+      "filename": "src/components/ViewableImageTable.js",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 5,
+      "changes": 12,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/01876aa3a2bdd104b868b966e028de175b0eb488/src%2Fcomponents%2FViewableImageTable.js",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/01876aa3a2bdd104b868b966e028de175b0eb488/src%2Fcomponents%2FViewableImageTable.js",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FViewableImageTable.js?ref=01876aa3a2bdd104b868b966e028de175b0eb488",
+      "patch": "@@ -1,10 +1,11 @@\n const tableEl = document.querySelector(\"#viewable_images_table\");\n \n-const studyAccessionID = tableEl.dataset.studyAccessionId;\n-const imagePageRoot = tableEl.dataset.imagePageRoot;\n-const imageFallbackSrc = tableEl.dataset.imageFallbackSrc;\n-const api_path = tableEl.dataset.apiPath;\n-const hasSpecimenTracks = tableEl.dataset.hasSpecimenTracks === \"true\";\n+if (tableEl) {\n+  const studyAccessionID = tableEl.dataset.studyAccessionId;\n+  const imagePageRoot = tableEl.dataset.imagePageRoot;\n+  const imageFallbackSrc = tableEl.dataset.imageFallbackSrc;\n+  const api_path = tableEl.dataset.apiPath;\n+  const hasSpecimenTracks = tableEl.dataset.hasSpecimenTracks === \"true\";\n \n   function imageUrl(image) {\n     return imagePageRoot\n@@ -412,3 +413,4 @@ const hasSpecimenTracks = tableEl.dataset.hasSpecimenTracks === \"true\";\n       saveTableState(table);\n     });\n   });\n+}"
+    },
+    {
+      "sha": "f124b81ae88684c3239f1b1255e3947f98ee4191",
+      "filename": "src/pages/image/[uuid].astro",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 5,
+      "changes": 12,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/01876aa3a2bdd104b868b966e028de175b0eb488/src%2Fpages%2Fimage%2F%5Buuid%5D.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/01876aa3a2bdd104b868b966e028de175b0eb488/src%2Fpages%2Fimage%2F%5Buuid%5D.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fimage%2F%5Buuid%5D.astro?ref=01876aa3a2bdd104b868b966e028de175b0eb488",
+      "patch": "@@ -224,11 +224,13 @@ const breadcrumbs = [\n                 }\n                 <script>\n \n-                    let copyUrlButton = document.getElementById(\"CopyURLButton\")\n-                    let originalText = copyUrlButton.innerText;\n-                    copyUrlButton.onclick=async() => {\n-                        await copyUrl(copyUrlButton.dataset.url, copyUrlButton, originalText);\n-                    };\n+                    const copyUrlButton = document.getElementById(\"CopyURLButton\");\n+                    if (copyUrlButton) {\n+                        const originalText = copyUrlButton.innerText;\n+                        copyUrlButton.onclick = async () => {\n+                            await copyUrl(copyUrlButton.dataset.url, copyUrlButton, originalText);\n+                        };\n+                    }\n \n                     async function copyUrl(url: string, button: HTMLElement, originalText: string) {\n                         await navigator.clipboard.writeText(url);"
+    },
+    {
+      "sha": "6e7ffea569adddfcc245cc72bcf9d19871e5ad9d",
+      "filename": "tests/functional/images/optional-image-controls.test.mjs",
+      "status": "added",
+      "additions": 76,
+      "deletions": 0,
+      "changes": 76,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/01876aa3a2bdd104b868b966e028de175b0eb488/tests%2Ffunctional%2Fimages%2Foptional-image-controls.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/01876aa3a2bdd104b868b966e028de175b0eb488/tests%2Ffunctional%2Fimages%2Foptional-image-controls.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Ffunctional%2Fimages%2Foptional-image-controls.test.mjs?ref=01876aa3a2bdd104b868b966e028de175b0eb488",
+      "patch": "@@ -0,0 +1,76 @@\n+import assert from 'node:assert/strict';\n+import { readFile } from 'node:fs/promises';\n+import { test } from 'node:test';\n+import vm from 'node:vm';\n+import { parse } from '@astrojs/compiler';\n+import ts from 'typescript';\n+\n+const tableScript = await readFile(new URL('../../../src/components/ViewableImageTable.js', import.meta.url), 'utf8');\n+const imageSource = await readFile(new URL('../../../src/pages/image/[uuid].astro', import.meta.url), 'utf8');\n+const response = JSON.parse(await readFile(new URL('../../fixtures/api/browse-image-response.json', import.meta.url)));\n+const accessionID = response.hits.hits[0]._source.accession_id;\n+const { ast } = await parse(imageSource);\n+function scripts(node) {\n+    return [\n+        ...(node.type === 'element' && node.name === 'script' ? [node] : []),\n+        ...(node.children || []).flatMap(scripts),\n+    ];\n+}\n+const copyScripts = scripts(ast).map(node => node.children.map(child => child.value || '').join(''))\n+    .filter(script => script.includes('\"CopyURLButton\"'));\n+assert.equal(copyScripts.length, 1);\n+const copyScript = ts.transpileModule(copyScripts[0], { compilerOptions: { target: ts.ScriptTarget.ES2022, alwaysStrict: true } }).outputText;\n+\n+test('an absent viewable-image table needs no jQuery and registers no handlers', () => {\n+    const events = [];\n+    vm.runInNewContext('\"use strict\";\\n' + tableScript, {\n+        document: { querySelector: () => null, addEventListener: (...args) => events.push(args) },\n+    });\n+    assert.deepEqual(events, []);\n+});\n+\n+test('a present table still initializes and delivers its requested image records', async () => {\n+    const events = new Map(), requests = [];\n+    let options;\n+    const element = { dataset: { studyAccessionId: accessionID, apiPath: '/search/v1' } };\n+    const jquery = () => ({ DataTable(config) { options = config; return { on() {} }; }, on() {} });\n+    jquery.fn = { DataTable: { isDataTable: () => false } };\n+    vm.runInNewContext('\"use strict\";\\n' + tableScript, {\n+        document: {\n+            querySelector: selector => selector === '#viewable_images_table' ? element : null,\n+            addEventListener: (name, handler) => events.set(name, handler),\n+        },\n+        window: { addEventListener() {} }, history: { state: null },\n+        sessionStorage: { getItem: () => null }, $: jquery,\n+        async fetch(url) { requests.push(new URL(url, 'https://example.org')); return { json: async () => structuredClone(response) }; },\n+    });\n+    events.get('DOMContentLoaded')();\n+    let result;\n+    await options.ajax({ start: 0, length: 10, search: { value: 'brain tissue' }, draw: 7 }, value => { result = value; });\n+    assert.equal(requests.length, 1);\n+    assert.equal(requests[0].pathname, '/search/v1/website/browse/image');\n+    assert.equal(requests[0].searchParams.get('facet.accession_id'), accessionID);\n+    assert.equal(requests[0].searchParams.get('query'), 'brain tissue');\n+    assert.equal(result.draw, 7);\n+    assert.equal(result.recordsTotal, response.hits.total.value);\n+    assert.equal(result.data[0].uuid, response.hits.hits[0]._source.uuid);\n+});\n+\n+test('an absent image copy button needs no clipboard API', () => {\n+    vm.runInNewContext(copyScript, { document: { getElementById(id) { assert.equal(id, 'CopyURLButton'); return null; } } });\n+});\n+\n+test('a present copy button copies its URI and restores its original label', async () => {\n+    const button = { innerText: 'Copy OME-Zarr URI', dataset: { url: 'https://example.org/image.ome.zarr?version=1&part=2' } };\n+    const copied = [], timers = [];\n+    vm.runInNewContext(copyScript, {\n+        document: { getElementById(id) { assert.equal(id, 'CopyURLButton'); return button; } },\n+        navigator: { clipboard: { writeText: async value => copied.push(value) } },\n+        setTimeout: callback => timers.push(callback),\n+    });\n+    await button.onclick();\n+    assert.deepEqual(copied, [button.dataset.url]);\n+    assert.equal(button.innerText, 'URI Copied');\n+    timers[0]();\n+    assert.equal(button.innerText, 'Copy OME-Zarr URI');\n+});"
+    }
+  ]
+}

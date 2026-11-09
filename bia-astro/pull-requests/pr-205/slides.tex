@@ -1,0 +1,22 @@
+\PR{205}{Interact reliably}{20 OCT 2026}
+\begin{frame}[fragile]{Guard optional controls in JavaScript}
+\changeboxes{Scripts accessed an image table or copy button even when that element was absent.}{Check that the element exists before reading its data or installing its handler.}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}\begin{codepanel}{Viewable-images table — simplified}
+\begin{Verbatim}[fontsize=\small]
+if (tableEl) {
+  // initialise the table
+}
+\end{Verbatim}
+\end{codepanel}\end{column}
+\begin{column}{.485\textwidth}\begin{codepanel}{Image copy control — simplified}
+\begin{Verbatim}[fontsize=\small]
+if (copyUrlButton) {
+  // install the copy handler
+}
+\end{Verbatim}
+\end{codepanel}\end{column}
+\end{columns}
+\captiontext{Existing controls retain their behaviour. Focused regression tests cover the missing-element paths.}
+\end{frame}
