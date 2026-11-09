@@ -1,0 +1,172 @@
+{
+  "deck": "bia-astro",
+  "repository": "BioImage-Archive/BIA-astro",
+  "pr": 188,
+  "head": "48adc3de068069ad87c6f8557b1caf5e2e585236",
+  "commits": [
+    {
+      "sha": "de92c7efbee55a4c4d29a34fa528429fb6cd7911",
+      "node_id": "C_kwDOU9J3QNoAKGRlOTJjN2VmYmVlNTVhNGM0ZDI5YTM0ZmE1Mjg0MjlmYjZjZDc5MTE",
+      "commit": {
+        "author": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-05T17:27:01Z"
+        },
+        "committer": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-05T17:27:01Z"
+        },
+        "message": "fix(study): separate action focus from pressed appearance",
+        "tree": {
+          "sha": "c41ff80daaf980819bb24b1586d2d38770dba01a",
+          "url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/git/trees/c41ff80daaf980819bb24b1586d2d38770dba01a"
+        },
+        "url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/git/commits/de92c7efbee55a4c4d29a34fa528429fb6cd7911",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/commits/de92c7efbee55a4c4d29a34fa528429fb6cd7911",
+      "html_url": "https://github.com/BioImage-Archive/BIA-astro/commit/de92c7efbee55a4c4d29a34fa528429fb6cd7911",
+      "comments_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/commits/de92c7efbee55a4c4d29a34fa528429fb6cd7911/comments",
+      "author": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "808857d90a142ab0dc10c873ec44a2e24a344a76",
+          "url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/commits/808857d90a142ab0dc10c873ec44a2e24a344a76",
+          "html_url": "https://github.com/BioImage-Archive/BIA-astro/commit/808857d90a142ab0dc10c873ec44a2e24a344a76"
+        }
+      ]
+    },
+    {
+      "sha": "48adc3de068069ad87c6f8557b1caf5e2e585236",
+      "node_id": "C_kwDOU9J3QNoAKDQ4YWRjM2RlMDY4MDY5YWQ4N2M2Zjg1NTdiMWNhZjVlMmU1ODUyMzY",
+      "commit": {
+        "author": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-05T17:28:05Z"
+        },
+        "committer": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-05T17:28:05Z"
+        },
+        "message": "fix(study): use native links for navigation actions",
+        "tree": {
+          "sha": "c76b41ef0ff6fe3dfe8fe7204a5c24d6e2da9cdd",
+          "url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/git/trees/c76b41ef0ff6fe3dfe8fe7204a5c24d6e2da9cdd"
+        },
+        "url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/git/commits/48adc3de068069ad87c6f8557b1caf5e2e585236",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/commits/48adc3de068069ad87c6f8557b1caf5e2e585236",
+      "html_url": "https://github.com/BioImage-Archive/BIA-astro/commit/48adc3de068069ad87c6f8557b1caf5e2e585236",
+      "comments_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/commits/48adc3de068069ad87c6f8557b1caf5e2e585236/comments",
+      "author": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "de92c7efbee55a4c4d29a34fa528429fb6cd7911",
+          "url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/commits/de92c7efbee55a4c4d29a34fa528429fb6cd7911",
+          "html_url": "https://github.com/BioImage-Archive/BIA-astro/commit/de92c7efbee55a4c4d29a34fa528429fb6cd7911"
+        }
+      ]
+    }
+  ]
+}

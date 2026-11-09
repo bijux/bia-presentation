@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "808857d90a142ab0dc10c873ec44a2e24a344a76",
+    "body": "The study page's top actions can retain a depressed appearance after activation. On the compiled S-BIAD3397 page, returning from BioStudies or closing Citation left the focused action translated by 4px with a shortened shadow even after the pointer moved away.\n\nIssue: [BIOIM-260](https://embl.atlassian.net/browse/BIOIM-260)\n\n## Cause and intended behavior\n\nThe loaded Visual Framework 2.5.12 stylesheet gives `:focus` and `:hover` the same translated geometry. Native focus can persist after a click or return from a dialog. That persistence keeps the old focus rule's depressed appearance visible.\n\nThe correction separates focus indication from button depth. Its resting and hover geometry follow the [Visual Framework button stylesheet](https://github.com/visual-framework/vf-core/blob/v2.5.12/components/vf-button/vf-button.scss).\n\n| Interaction | Result |\n| --- | --- |\n| Released, pointer away | Resting transform and raised shadow, including when focus remains |\n| Hover with a fine, hover-capable pointer | Existing 4px hover displacement and shadow |\n| Mouse held, or Space held on a command button | Existing temporary 8px active displacement |\n| Keyboard focus, pointer away | Resting geometry with a visible 2px outline outside the shadow |\n| Touch release | Resting geometry without lingering synthetic-hover displacement |\n\n## Changes and scope\n\n- Add a `study-page-actions` class to the existing action wrapper and import a stylesheet from the shared summary component. Every new selector is restricted to primary actions inside that wrapper. This reaches Citation and actions provided through slots, including the summary's gallery consumers.\n- Reset transform and shadow only while an action is not active. Reapply desktop hover through `(hover: hover) and (pointer: fine)`, keeping touch release independent of synthetic hover.\n- Keep native focus and provide an outline. A `:focus` fallback preserves an indicator when `:focus-visible` is unsupported; browsers supporting it suppress the custom ring when appropriate.\n- Replace buttons nested inside the original-study, HTTP, Globus, and EMPIAR metadata links with single styled anchors. These navigation actions now have one keyboard stop each and retain their native link behavior. Citation remains a `button type=\"button\"` using its existing dialog handlers.\n\nURLs, targets, labels, action order, conditional visibility and citation content matched the compiled baseline for the three studies checked. Citation activation, Escape, Close, backdrop dismissal and focus return passed against the actual component. File-list Table/Tree controls outside the top action group retained their baseline styling and toggle behavior.\n\nThe proposed application diff contains four files. No production JavaScript, dependency, lockfile, API or file-browser logic changes are needed.\n\n## Coordination with BIOIM-259\n\nThis branch starts directly from upstream `main`, independently of [PR #187 \u2014 BIOIM-259](https://github.com/BioImage-Archive/BIA-astro/pull/187). Both changes touch the shared summary and study route. Applying the BIOIM-259 patch at head `36a5a3e` (also the head of PR #187) to an isolated copy of this proposal succeeded without conflicts. That combined copy passed checks for the S-BIAD3397 in-page Browse action and the S-BIAD3785/EMPIAR-12780 HTTP fallbacks, including keyboard focus, navigation, preserved targets and resting geometry after activation.\n\nThose compatibility checks are separate from the submitted diff. Retest the combined result if either PR changes before integration.\n\n## Review by commit\n\n1. `de92c7e fix(study): separate action focus from pressed appearance` \u2014 scoped focus/hover/active styling and the summary wrapper/import. This boundary passed Astro checks and independent pointer, keyboard, Citation and forced-color checks on all three study routes.\n2. `48adc3d fix(study): use native links for navigation actions` \u2014 native navigation links for the original study, HTTP/Globus and EMPIAR metadata actions. The final source check and compiled browser/navigation checks passed before this commit.\n\n## Verification\n\n- **Astro source check:** 113 files, zero errors.\n- **Full `npm run build`:** passed in a clean snapshot of the proposed source, including the default Astro check with zero errors and warnings, production build and both public-file copies. Installed dependencies were reused. All four proposed files match the tested snapshot byte for byte.\n- **Compiled-page Chromium checks:** 38 scenarios passed on S-BIAD3397, S-BIAD3785 and EMPIAR-12780. Coverage includes hover/held/released states, retained focus, repeated activation, pointer cancellation, keyboard order and rings, Enter/Space, the actual Citation dialog, external-tab round trips, HTTP/Globus/metadata actions, touch and forced colors. Layout and focus-ring bounds passed at 1440, 820, 390 and 320 CSS pixels.\n- **Scope checks:** actual file-list focus styles and Table/Tree switching matched the baseline. A negative control removing the action namespace reproduced the 4px focus displacement; restoring it restored resting geometry. Non-primary controls retained their upstream focus styling, and reloading the actual VF stylesheet after local styles did not reinstate the bug.\n- **Shared consumers:** checks passed on AI-ready S-BIAD1269, spatialomics S-BIAD1257 and analysed-study S-BIAD1490. A separate 200% CSS-zoom check passed for all five EMPIAR actions and their focus-ring bounds.\n- **[PR #187](https://github.com/BioImage-Archive/BIA-astro/pull/187) compatibility:** all three study cases passed in the isolated combined source copy.\n- **Review checks:** whitespace checks passed; desktop, mobile and forced-color focus screenshots were inspected.\n\nBrowser checks used the existing local Playwright tooling and Chromium 147.0.7727.15. External destinations were served controlled responses to verify native navigation without depending on remote service availability. Study pages, application scripts and the actual VF stylesheet were loaded normally; embedded remote file-viewer documents were blocked during checks.\n\nWebKit interaction checks could not run because the installed WebKit browser and Playwright versions disagree (`Page.overrideSetting: Unknown setting: PushAPIEnabled`). Firefox, real touchscreen/hybrid hardware, screen readers and native browser zoom have not been tested. The CSS-zoom check is an enlarged-layout check. Remote CI and deployment results are tracked on this PR separately from the local verification above.\n\nReview head: `48adc3de068069ad87c6f8557b1caf5e2e585236` on `fix/BIOIM-260-study-action-focus`. Base: `BioImage-Archive/BIA-astro` `main` at `808857d90a142ab0dc10c873ec44a2e24a344a76`.\n\nReplaces the closed [PR #184](https://github.com/BioImage-Archive/BIA-astro/pull/184) following deletion of the original fork. The commit sequence is unchanged; earlier review discussion remains available there.\n\n## Validation scope after PR recovery\n\nThe local test, build and browser results above were recorded during preparation of unchanged head `48adc3de068069ad87c6f8557b1caf5e2e585236`. Recovery preserved those commits; it did not rerun the local checks. Current remote outcomes are available in [this PR's Checks tab](https://github.com/BioImage-Archive/BIA-astro/pull/188/checks).\n\nAt the description audit on 5 October 2026 at 22:16 CEST, the [initial replacement-PR GitHub Actions run](https://github.com/BioImage-Archive/BIA-astro/actions/runs/37366923785) reported `action_required`, with zero jobs executed, and was awaiting maintainer approval. That is not a passed CI run; follow the linked run for its current result.\n\nThe successful Netlify deployment status displayed for this unchanged commit points to a preview from the original submission. It does not confirm deployment of this replacement PR. Confirm that a preview belongs to this PR number and branch head before treating it as the replacement preview.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABZcJHLg",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 48adc3de068069ad87c6f8557b1caf5e2e585236 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ac40199835cbf00083c7a10 |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-188--bia-beta-website.netlify.app](https://deploy-preview-188--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE4OC0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.lryZAzXNNDqHEnrclex0fssgcjSXAjKKMnoXpb9o1W0)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-188--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+        "createdAt": "2026-10-05T20:17:42Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/188#issuecomment-6002198318",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-05T17:27:01Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-05T17:27:01Z",
+        "messageBody": "",
+        "messageHeadline": "fix(study): separate action focus from pressed appearance",
+        "oid": "de92c7efbee55a4c4d29a34fa528429fb6cd7911"
+      },
+      {
+        "authoredDate": "2026-10-05T17:28:05Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-05T17:28:05Z",
+        "messageBody": "",
+        "messageHeadline": "fix(study): use native links for navigation actions",
+        "oid": "48adc3de068069ad87c6f8557b1caf5e2e585236"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/components/StudyFiles.astro",
+        "additions": 2,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/study-page/StudyContentsSummary.astro",
+        "additions": 5,
+        "deletions": 5,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/pages/study/[accessionID].astro",
+        "additions": 2,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/styles/study-page-actions.css",
+        "additions": 33,
+        "deletions": 0,
+        "changeType": "ADDED"
+      }
+    ],
+    "headRefOid": "48adc3de068069ad87c6f8557b1caf5e2e585236",
+    "mergeCommit": {
+      "oid": "7b72b80b280f0930dc4a295dcee912e8d11b3002"
+    },
+    "mergedAt": "2026-10-06T09:28:43Z",
+    "number": 188,
+    "state": "MERGED",
+    "title": "fix(study): BIOIM-260 prevent study actions staying pressed",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/188"
+  },
+  "files": [
+    {
+      "sha": "62ee304293cb62af59e64e51ba34a0431e387823",
+      "filename": "src/components/StudyFiles.astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/48adc3de068069ad87c6f8557b1caf5e2e585236/src%2Fcomponents%2FStudyFiles.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/48adc3de068069ad87c6f8557b1caf5e2e585236/src%2Fcomponents%2FStudyFiles.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FStudyFiles.astro?ref=48adc3de068069ad87c6f8557b1caf5e2e585236",
+      "patch": "@@ -9,5 +9,5 @@ const ftpHttpsLink = ftpLink?.httpLink || ftpLink;\n const globusLink = accessionID.includes(\"EMPIAR\")? `https://app.globus.org/file-manager?origin_id=47772002-3e5b-4fd3-b97c-18cee38d6df2&origin_path=/empiar/world_availability/${dirNumber}/`: ftpLink?.globusLink || \"\";\n \n ---\n-<a target=\"_blank\" href={ftpHttpsLink+\"/\"}><button class=\"vf-button vf-button--primary vf-button--sm\">Browse files on HTTP</button></a>\n-<a target=\"_blank\" href={globusLink}><button class=\"vf-button vf-button--primary vf-button--sm\">Browse files on Globus</button></a>\n\\ No newline at end of file\n+<a target=\"_blank\" href={ftpHttpsLink+\"/\"} class=\"vf-button vf-button--primary vf-button--sm\">Browse files on HTTP</a>\n+<a target=\"_blank\" href={globusLink} class=\"vf-button vf-button--primary vf-button--sm\">Browse files on Globus</a>"
+    },
+    {
+      "sha": "2760e4eafa9d6d3e3ada7df9a966d6bcec94a6dc",
+      "filename": "src/components/study-page/StudyContentsSummary.astro",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/48adc3de068069ad87c6f8557b1caf5e2e585236/src%2Fcomponents%2Fstudy-page%2FStudyContentsSummary.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/48adc3de068069ad87c6f8557b1caf5e2e585236/src%2Fcomponents%2Fstudy-page%2FStudyContentsSummary.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fstudy-page%2FStudyContentsSummary.astro?ref=48adc3de068069ad87c6f8557b1caf5e2e585236",
+      "patch": "@@ -1,4 +1,6 @@\n ---\n+import \"../../styles/study-page-actions.css\";\n+\n const { tableOfContents, originalStudyLink, headlineStats} = Astro.props;\n \n let original_study_button_label = \"Original submission\";\n@@ -29,11 +31,9 @@ if (originalStudyLink?.startsWith(\"https://www.ebi.ac.uk/empiar/\") || originalSt\n \n   <slot name=\"hero-image\"/>\n \n-  <div>\n-    <a href={originalStudyLink} target=\"_blank\">\n-      <button class=\"vf-button vf-button--primary vf-button--sm\"\n-        >{original_study_button_label}</button\n-      >\n+  <div class=\"study-page-actions\">\n+    <a href={originalStudyLink} target=\"_blank\" class=\"vf-button vf-button--primary vf-button--sm\">\n+      {original_study_button_label}\n     </a>\n     <slot name=\"ftp-link\" />\n     <slot name=\"how-to-cite\" />"
+    },
+    {
+      "sha": "4bb8c70e067551ffffe54ee7b7bc8ed26042d266",
+      "filename": "src/pages/study/[accessionID].astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/48adc3de068069ad87c6f8557b1caf5e2e585236/src%2Fpages%2Fstudy%2F%5BaccessionID%5D.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/48adc3de068069ad87c6f8557b1caf5e2e585236/src%2Fpages%2Fstudy%2F%5BaccessionID%5D.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fstudy%2F%5BaccessionID%5D.astro?ref=48adc3de068069ad87c6f8557b1caf5e2e585236",
+      "patch": "@@ -156,8 +156,8 @@ const breadcrumbs = [\n     {\n       isEMPIAR && (\n         <div slot=\"download-metadata\">\n-          <a target=\"_blank\" href={`https://ftp.ebi.ac.uk/pub/databases/emtest/empiar/headers/${accessionID.replace(\"EMPIAR-\", \"\")}.xml`}>\n-            <button class=\"vf-button vf-button--primary vf-button--sm\">Download Metadata</button>\n+          <a target=\"_blank\" href={`https://ftp.ebi.ac.uk/pub/databases/emtest/empiar/headers/${accessionID.replace(\"EMPIAR-\", \"\")}.xml`} class=\"vf-button vf-button--primary vf-button--sm\">\n+            Download Metadata\n           </a>\n         </div>\n       )"
+    },
+    {
+      "sha": "6c8490f6367ba0192d1b967d4233427410c5004f",
+      "filename": "src/styles/study-page-actions.css",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0,
+      "changes": 33,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/48adc3de068069ad87c6f8557b1caf5e2e585236/src%2Fstyles%2Fstudy-page-actions.css",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/48adc3de068069ad87c6f8557b1caf5e2e585236/src%2Fstyles%2Fstudy-page-actions.css",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fstyles%2Fstudy-page-actions.css?ref=48adc3de068069ad87c6f8557b1caf5e2e585236",
+      "patch": "@@ -0,0 +1,33 @@\n+/* Focus retains keyboard access without retaining the pressed geometry.\n+ * Resting and hover shadows match the Visual Framework 2.5.12 button styles.\n+ * The namespace also reaches actions rendered through the summary's slots.\n+ */\n+.study-page-actions .vf-button--primary:not(:active) {\n+  transform: translate(0, 0);\n+  box-shadow:\n+    8px 8px 0 var(--vf-button-shadow-background-color, var(--vf-button__color__background--default-dark)),\n+    -5px -5px rgba(0, 0, 0, 0);\n+}\n+\n+/* Touch-generated hover must not leave an action looking depressed. */\n+@media (hover: hover) and (pointer: fine) {\n+  .study-page-actions .vf-button--primary:hover:not(:active) {\n+    transform: translate(4px, 4px);\n+    box-shadow:\n+      4px 4px 0 var(--vf-button-shadow-background-color, var(--vf-button__color__background--default-dark)),\n+      2px 2px 4px rgba(0, 0, 0, 0.25),\n+      -5px -5px rgba(0, 0, 0, 0);\n+  }\n+}\n+\n+/* Place keyboard focus beyond the raised shadow; keep a :focus fallback. */\n+.study-page-actions .vf-button--primary:focus {\n+  outline: 2px solid var(--vf-color--black, #000);\n+  outline-offset: 10px;\n+}\n+\n+@supports selector(:focus-visible) {\n+  .study-page-actions .vf-button--primary:focus:not(:focus-visible) {\n+    outline: none;\n+  }\n+}"
+    }
+  ]
+}

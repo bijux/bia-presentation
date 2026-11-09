@@ -1,0 +1,15 @@
+\PR{188}{Find and reach}{6 OCT 2026}
+\begin{frame}{Separate focus from the pressed state}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.64\textwidth}
+\point{The problem}{Study actions could keep a depressed appearance after activation because focus reused the pressed geometry.}
+\point{The change}{Separate focus, hover and active styling. Releasing the control restores its resting appearance.}
+\point{Keep keyboard access}{Focus remains visible; navigation actions use a single styled link. The citation dialog still uses a button.}
+\end{column}
+\begin{column}{.30\textwidth}
+\begin{panel}\includegraphics[width=\linewidth]{bia-astro/pull-requests/pr-188/screenshots/keyboard-focus.png}\end{panel}
+\captiontext{Keyboard-focus review capture. The outline is intentional.}
+\end{column}
+\end{columns}
+\takeaway{Keyboard focus stays visible after the pressed appearance is removed.}
+\end{frame}

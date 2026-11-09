@@ -1,0 +1,10 @@
+[
+  {
+    "pr": 188,
+    "file": "bia-astro/pull-requests/pr-188/screenshots/keyboard-focus.png",
+    "sha256": "ef7d7a3c89901086a8662a6a4066ecdd49274d1972f2a8028d38b80da6529caf",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/study-action-focus/keyboard-focus.png"
+  }
+]
