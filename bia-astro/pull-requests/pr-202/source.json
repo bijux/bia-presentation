@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "90efa2a9c338392c530504a879bfdde326efd344",
+    "body": "Correct image-page markup identified during #193:\n\n- Close the matching layout and outer content wrapper on ordinary, AI and spatialomics image pages.\n- Leave document bodies to the layout and keep the ordinary image page\u2019s scripts inside it.\n\nContent, metadata, viewer links and scripts are preserved. Also restore the original three-minute Netlify preview wait, matching #201; either PR can merge first.\n\nVerified: 153 tests passed; zero Astro errors/warnings; three parser failures resolved; six desktop/mobile static rendering comparisons, actionlint and whitespace checks passed. Interactive browser behaviour and a full live-catalogue build were not rechecked.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABcnAHGA",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 368ab8bc9ae06273b78b7165ccae2a54d474c96a |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ad2101e69b708a9b578b966 |",
+        "createdAt": "2026-10-16T11:53:04Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/202#issuecomment-6214911768",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-16T11:51:44Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T11:51:44Z",
+        "messageBody": "",
+        "messageHeadline": "fix(templates): balance image-page layout boundaries",
+        "oid": "23a8c85f16edb0ab914b1d159321380d89dda9d6"
+      },
+      {
+        "authoredDate": "2026-10-16T11:51:48Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T11:51:48Z",
+        "messageBody": "",
+        "messageHeadline": "ci(preview): restore the three-minute deployment wait",
+        "oid": "368ab8bc9ae06273b78b7165ccae2a54d474c96a"
+      }
+    ],
+    "files": [
+      {
+        "path": ".github/workflows/basic_checks.yaml",
+        "additions": 1,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/pages/galleries/ai/image/[uuid].astro",
+        "additions": 2,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/pages/galleries/spatialomics/image/[uuid].astro",
+        "additions": 2,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/pages/image/[uuid].astro",
+        "additions": 3,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "368ab8bc9ae06273b78b7165ccae2a54d474c96a",
+    "mergeCommit": {
+      "oid": "b35e9ada1307a694bf55328c870a9a996e894bc0"
+    },
+    "mergedAt": "2026-10-20T08:47:47Z",
+    "number": 202,
+    "state": "MERGED",
+    "title": "fix(templates): balance image-page layout boundaries",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/202"
+  },
+  "files": [
+    {
+      "sha": "59dffbd4ef2802e50cd612a8efc1497681c35a5a",
+      "filename": ".github/workflows/basic_checks.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/368ab8bc9ae06273b78b7165ccae2a54d474c96a/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/368ab8bc9ae06273b78b7165ccae2a54d474c96a/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/.github%2Fworkflows%2Fbasic_checks.yaml?ref=368ab8bc9ae06273b78b7165ccae2a54d474c96a",
+      "patch": "@@ -25,13 +25,12 @@ jobs:\n \n   wait-for-deploy:\n     runs-on: ubuntu-latest\n-    timeout-minutes: 22\n     steps:\n       - name: Waiting for 200 from the Netlify Preview\n         uses: jakepartusch/wait-for-netlify-action@v1.4\n         with:\n           site_name: ${{ env.site_name }}\n-          max_timeout: 1200\n+          max_timeout: 180\n           base_path: /bioimage-archive/\n \n   link-check:"
+    },
+    {
+      "sha": "dff2836e27c63e11dccceb5b2eac2cf737056ad6",
+      "filename": "src/pages/galleries/ai/image/[uuid].astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/368ab8bc9ae06273b78b7165ccae2a54d474c96a/src%2Fpages%2Fgalleries%2Fai%2Fimage%2F%5Buuid%5D.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/368ab8bc9ae06273b78b7165ccae2a54d474c96a/src%2Fpages%2Fgalleries%2Fai%2Fimage%2F%5Buuid%5D.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fgalleries%2Fai%2Fimage%2F%5Buuid%5D.astro?ref=368ab8bc9ae06273b78b7165ccae2a54d474c96a",
+      "patch": "@@ -57,4 +57,5 @@ const breadcrumbs = [\n         <StudyComponents title=\"Annotated Datasets\" id =\"annotated_datasets\" content={annotatedDatasetContent} license={license}/>\n         <script type=\"application/json\" id=\"images-length\" set:html={JSON.stringify(annotatedImages.length)} />\n         <script type=\"application/json\" id=\"study-json\" set:html={JSON.stringify(studyInfo.dataset)} />\n-</BaseLayout>\n+    </div>\n+</BaseLayoutWithBreadcrumbs>"
+    },
+    {
+      "sha": "39ec2faed0b83114f5bd57e1e849f8dde51bc61b",
+      "filename": "src/pages/galleries/spatialomics/image/[uuid].astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 3,
+      "changes": 5,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/368ab8bc9ae06273b78b7165ccae2a54d474c96a/src%2Fpages%2Fgalleries%2Fspatialomics%2Fimage%2F%5Buuid%5D.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/368ab8bc9ae06273b78b7165ccae2a54d474c96a/src%2Fpages%2Fgalleries%2Fspatialomics%2Fimage%2F%5Buuid%5D.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fgalleries%2Fspatialomics%2Fimage%2F%5Buuid%5D.astro?ref=368ab8bc9ae06273b78b7165ccae2a54d474c96a",
+      "patch": "@@ -104,7 +104,6 @@ const breadcrumbs = [\n ---\n \n <BaseLayoutWithBreadcrumbs pageTitle={image.uuid} breadcrumbs={breadcrumbs}>\n-    <body>\n       <div class=\"vf-stack vf-stack--500\">\n           <section class=\"vf-content | embl-grid embl-grid--has-centered-content\">\n               <div></div>\n@@ -337,6 +336,6 @@ const breadcrumbs = [\n                   }\n               </div>\n           </section>\n-      </body>\n-  </BaseLayout>\n+      </div>\n+  </BaseLayoutWithBreadcrumbs>\n   "
+    },
+    {
+      "sha": "781a25f34de898608f5e342cafa1287b3c11b62e",
+      "filename": "src/pages/image/[uuid].astro",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/368ab8bc9ae06273b78b7165ccae2a54d474c96a/src%2Fpages%2Fimage%2F%5Buuid%5D.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/368ab8bc9ae06273b78b7165ccae2a54d474c96a/src%2Fpages%2Fimage%2F%5Buuid%5D.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fimage%2F%5Buuid%5D.astro?ref=368ab8bc9ae06273b78b7165ccae2a54d474c96a",
+      "patch": "@@ -95,7 +95,6 @@ const breadcrumbs = [\n ---\n \n <BaseLayoutWithBreadcrumbs pageTitle={image.uuid} breadcrumbs={breadcrumbs}>\n-  <body>\n     <div class=\"vf-stack vf-stack--500\">\n         <section class=\"vf-content | embl-grid embl-grid--has-centered-content\">\n             <div></div>\n@@ -398,8 +397,7 @@ const breadcrumbs = [\n                 </>\n             )\n         }\n-    </body>\n-</BaseLayout>\n+    </div>\n <style>\n   #meta-wrap[data-collapsed=\"true\"] #meta-content { overflow: hidden; }\n </style>\n@@ -495,3 +493,5 @@ const breadcrumbs = [\n     initFilePathCollapse();\n   });\n </script>\n+\n+</BaseLayoutWithBreadcrumbs>"
+    }
+  ]
+}

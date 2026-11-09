@@ -1,0 +1,21 @@
+\PR{202}{Maintain the application}{20 OCT 2026}
+\begin{frame}[fragile]{Match the image-page layout boundaries}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{codepanel}{Correct layout boundary — simplified}
+\begin{Verbatim}[fontsize=\fontsize{9}{12}\selectfont]
+<BaseLayoutWithBreadcrumbs ...>
+  <div>
+    ...image content...
+  </div>
+</BaseLayoutWithBreadcrumbs>
+\end{Verbatim}
+\end{codepanel}
+\end{column}
+\begin{column}{.475\textwidth}
+\point{Three image routes}{Standard image, AI gallery image and spatial-omics image.}
+\point{The repair}{Match the closing layout name, close the content wrapper and remove nested body tags where present.}
+\point{The effect}{Resolve three parser failures while retaining image content, scripts and destinations.}
+\end{column}
+\end{columns}
+\end{frame}
