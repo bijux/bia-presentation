@@ -1,0 +1,209 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "90efa2a9c338392c530504a879bfdde326efd344",
+    "body": "Repair AI gallery markup identified in the larger audit in #193:\n\n- Balance metadata containers and let layouts own the document body.\n- Remove stray component-prop commas and an unmatched body closing.\n- Restore the original three-minute Netlify preview wait, retaining the application base path.\n\nContent, links, styling and data filtering are preserved. Independent of #200.\n\nVerification: 153 tests passed; Astro reported zero errors/warnings; eight static browser comparisons and AST/compiler checks passed. Actionlint and whitespace checks pass. Remote CI and a full live-catalogue build remain unverified.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABcm1Z0g",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | b8de821baaa21e709ce899250244604a78224df6 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ad738061b4829cd2faa4599 |",
+        "createdAt": "2026-10-16T11:43:11Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/201#issuecomment-6214736338",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-16T11:35:34Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T11:35:34Z",
+        "messageBody": "",
+        "messageHeadline": "fix(templates): balance AI benchmarking page markup",
+        "oid": "f198eb94f6a39cc793a68cc05b1cfe876bb02f89"
+      },
+      {
+        "authoredDate": "2026-10-16T11:35:40Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T11:35:40Z",
+        "messageBody": "",
+        "messageHeadline": "fix(templates): remove stray prop comma from AI study page",
+        "oid": "76b52dcd67915311aef039ba161a0854480e5d32"
+      },
+      {
+        "authoredDate": "2026-10-16T11:35:47Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T11:35:47Z",
+        "messageBody": "",
+        "messageHeadline": "fix(templates): remove unmatched body closing from AI study listing",
+        "oid": "171b05728ec9e33c59c4d6d59bc37a10116af6b3"
+      },
+      {
+        "authoredDate": "2026-10-16T11:42:10Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T11:42:10Z",
+        "messageBody": "",
+        "messageHeadline": "ci(preview): restore the three-minute deployment wait",
+        "oid": "dfa2084bf52906b787f38459d94c9117be50ca3e"
+      },
+      {
+        "authoredDate": "2026-10-20T09:43:21Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T09:43:21Z",
+        "messageBody": "",
+        "messageHeadline": "style(gallery): remove redundant spacing after tags label",
+        "oid": "b8de821baaa21e709ce899250244604a78224df6"
+      }
+    ],
+    "files": [
+      {
+        "path": ".github/workflows/basic_checks.yaml",
+        "additions": 1,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/ai-benchmarking/BenchmarkedDatasetPage.astro",
+        "additions": 6,
+        "deletions": 6,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/ai-benchmarking/ModelPage.astro",
+        "additions": 7,
+        "deletions": 7,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/pages/galleries/ai/ai-ready-study/[accessionID].astro",
+        "additions": 1,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/pages/galleries/ai/analysed-studies.astro",
+        "additions": 0,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "b8de821baaa21e709ce899250244604a78224df6",
+    "mergeCommit": {
+      "oid": "70c92aefd4f70684b95cbdbc29e9e58c67c4abb2"
+    },
+    "mergedAt": "2026-10-20T09:48:21Z",
+    "number": 201,
+    "state": "MERGED",
+    "title": "fix(templates): repair AI gallery metadata markup",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/201"
+  },
+  "files": [
+    {
+      "sha": "59dffbd4ef2802e50cd612a8efc1497681c35a5a",
+      "filename": ".github/workflows/basic_checks.yaml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b8de821baaa21e709ce899250244604a78224df6/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b8de821baaa21e709ce899250244604a78224df6/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/.github%2Fworkflows%2Fbasic_checks.yaml?ref=b8de821baaa21e709ce899250244604a78224df6",
+      "patch": "@@ -25,13 +25,12 @@ jobs:\n \n   wait-for-deploy:\n     runs-on: ubuntu-latest\n-    timeout-minutes: 22\n     steps:\n       - name: Waiting for 200 from the Netlify Preview\n         uses: jakepartusch/wait-for-netlify-action@v1.4\n         with:\n           site_name: ${{ env.site_name }}\n-          max_timeout: 1200\n+          max_timeout: 180\n           base_path: /bioimage-archive/\n \n   link-check:"
+    },
+    {
+      "sha": "4bae1719fe97592432312cd8ccebc5e22b504917",
+      "filename": "src/components/ai-benchmarking/BenchmarkedDatasetPage.astro",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b8de821baaa21e709ce899250244604a78224df6/src%2Fcomponents%2Fai-benchmarking%2FBenchmarkedDatasetPage.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b8de821baaa21e709ce899250244604a78224df6/src%2Fcomponents%2Fai-benchmarking%2FBenchmarkedDatasetPage.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fai-benchmarking%2FBenchmarkedDatasetPage.astro?ref=b8de821baaa21e709ce899250244604a78224df6",
+      "patch": "@@ -35,7 +35,7 @@ const exampleAnnotationURI = studyAIInfo.hero_image_gt\n \n ---\n \n-<body>\n+<Fragment>\n     <StudyTitleInfo study_info={study} />\n \n     <StudyContentsSummary \n@@ -83,10 +83,10 @@ const exampleAnnotationURI = studyAIInfo.hero_image_gt\n \n     <div style=\"overflow-wrap: anywhere;\">\n       <div><b>Description: </b> <Fragment set:html={multilineTextRender(study.description)}/></div>\n-      <div><b>Licence: </b> <a href={study.licence_details.uri}>{study.licence_details.label}</a><div>\n+      <div><b>Licence: </b> <a href={study.licence_details.uri}>{study.licence_details.label}</a></div>\n       {\n         studyAIInfo.tags && (\n-          <div><b>Tags:</b> {studyAIInfo.tags.reduce(formatListItem, \"\")}</div>\n+          <div><b>Tags: </b>{studyAIInfo.tags.reduce(formatListItem, \"\")}</div>\n         )\n       }\n     </div>\n@@ -109,9 +109,9 @@ const exampleAnnotationURI = studyAIInfo.hero_image_gt\n \n   <hr/>\n \n-  <BenchmarkingTable  tableRows={filteredTableInfo}, studyOrModelPageMode='study'/>\n+  <BenchmarkingTable  tableRows={filteredTableInfo} studyOrModelPageMode='study'/>\n \n   <hr/>\n \n-  <ModelPredictionTable  tableRows={filteredTableInfo}, studyOrModelPageMode='study'/>\n-</body>\n\\ No newline at end of file\n+  <ModelPredictionTable  tableRows={filteredTableInfo} studyOrModelPageMode='study'/>\n+</Fragment>\n\\ No newline at end of file"
+    },
+    {
+      "sha": "fc8876b94b4791231a514e984fea8a1d11da2a4c",
+      "filename": "src/components/ai-benchmarking/ModelPage.astro",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 7,
+      "changes": 14,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b8de821baaa21e709ce899250244604a78224df6/src%2Fcomponents%2Fai-benchmarking%2FModelPage.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b8de821baaa21e709ce899250244604a78224df6/src%2Fcomponents%2Fai-benchmarking%2FModelPage.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fai-benchmarking%2FModelPage.astro?ref=b8de821baaa21e709ce899250244604a78224df6",
+      "patch": "@@ -22,7 +22,7 @@ const tableOfContents = {\n const filteredTableInfo = tableInfo.filter( row => row.model === modelName)\n \n ---\n-<body>\n+<Fragment>\n     <section class=\"vf-content | embl-grid embl-grid--has-centered-content\">\n     <div>\n \n@@ -99,18 +99,18 @@ const filteredTableInfo = tableInfo.filter( row => row.model === modelName)\n \n     <div style=\"overflow-wrap: anywhere;\">\n       <div><b>Description: </b> <Fragment set:html={multilineTextRender(modelInfo.description)}></Fragment></div>\n-      <div><b>Task: </b> {modelInfo.task}<div></div>\n-      <div><b>Licence: </b> {modelInfo.licence}<div>\n-      <div><b>Tags: </b> {modelInfo.tags.reduce(formatListItem, \"\")}<div></div>\n+      <div><b>Task: </b> {modelInfo.task}</div>\n+      <div><b>Licence: </b> {modelInfo.licence}</div>\n+      <div><b>Tags: </b> {modelInfo.tags.reduce(formatListItem, \"\")}</div>\n     </div>\n   </section>\n \n   <hr/>\n \n-  <BenchmarkingTable  tableRows={filteredTableInfo}, studyOrModelPageMode='model'/>\n+  <BenchmarkingTable  tableRows={filteredTableInfo} studyOrModelPageMode='model'/>\n \n \n   <hr/>\n \n-  <ModelPredictionTable  tableRows={filteredTableInfo}, studyOrModelPageMode='model'/>\n-</body>\n\\ No newline at end of file\n+  <ModelPredictionTable  tableRows={filteredTableInfo} studyOrModelPageMode='model'/>\n+</Fragment>\n\\ No newline at end of file"
+    },
+    {
+      "sha": "4b6cc4e39ac94bf74c371a501da89f33c31ed896",
+      "filename": "src/pages/galleries/ai/ai-ready-study/[accessionID].astro",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b8de821baaa21e709ce899250244604a78224df6/src%2Fpages%2Fgalleries%2Fai%2Fai-ready-study%2F%5BaccessionID%5D.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b8de821baaa21e709ce899250244604a78224df6/src%2Fpages%2Fgalleries%2Fai%2Fai-ready-study%2F%5BaccessionID%5D.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fgalleries%2Fai%2Fai-ready-study%2F%5BaccessionID%5D.astro?ref=b8de821baaa21e709ce899250244604a78224df6",
+      "patch": "@@ -116,7 +116,7 @@ const breadcrumbs = [\n     </div>\n   </StudyContentsSummary>\n   <hr/>\n-  <StudyComponents title=\"Curated Study Information\", id=\"study\" content={studyContent} />\n+  <StudyComponents title=\"Curated Study Information\" id=\"study\" content={studyContent} />\n   {modelInformation === undefined ? <br /> :  <StudyComponents title=\"Models Related To This Work\" id=\"models\" content={modelContent} />}\n   <StudyComponents title=\"Annotated Datasets\" id =\"annotated_datasets\" content={annotatedDatasetContent}/>\n   <section class=\"vf-content | embl-grid embl-grid--has-centered-content\">"
+    },
+    {
+      "sha": "ae028544a7c4ca7fea50bc0ad8077b71e46e1e18",
+      "filename": "src/pages/galleries/ai/analysed-studies.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b8de821baaa21e709ce899250244604a78224df6/src%2Fpages%2Fgalleries%2Fai%2Fanalysed-studies.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b8de821baaa21e709ce899250244604a78224df6/src%2Fpages%2Fgalleries%2Fai%2Fanalysed-studies.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fgalleries%2Fai%2Fanalysed-studies.astro?ref=b8de821baaa21e709ce899250244604a78224df6",
+      "patch": "@@ -30,5 +30,4 @@ const studyMetadata = Object.fromEntries(studiesEntries);\n           { Object.entries(additionalStudyInfo).map(([accessionID, studyAIInfo]) => ( <StudyCard study={ studyMetadata[accessionID] } studyPageRoot={\"galleries/ai/analysed-study\"} taglist={studyAIInfo.tags || []} cardImageOverride={studyAIInfo.hero_image}/> )) }\n         </div>\n     </section>\n-  </body>\n </BaseLayout>\n\\ No newline at end of file"
+    }
+  ]
+}
