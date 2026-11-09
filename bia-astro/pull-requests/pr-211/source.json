@@ -1,0 +1,107 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "12d1144c7e6898fe3bac9f1fc0b64ab1fa2cb5f3",
+    "body": "addressing: https://embl.atlassian.net/browse/BIOIM-478\r\n\r\nReplace the nested button in \u201cLink to model\u201d with one styled navigation link. Preserve its supplied destination, label and styling, while removing the duplicate keyboard stop.\r\n\r\nFocused follow-up to #193, with one compiled-component regression.\r\n\r\nVerified: 160 tests passed on Node 22.23.3; source checking reported zero errors/warnings. Controlled Chromium comparisons preserve normal/hover/focus/active appearance at desktop/mobile widths and verify Enter/click navigation to the original URL.\r\n\r\nAcknowledgement:\r\n\r\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\r\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABduTEkQ",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 48e30e9a7bba4eb8cacc7bd919ce443af4d94c03 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6aec7a81b4a7cc97784dd00d |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-211--bia-beta-website.netlify.app](https://deploy-preview-211--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTIxMS0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.aYLZqFEoDkmjVv7omsB7Kunvn4kLN5fuVGE9taXNsM8)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-211--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+        "createdAt": "2026-10-20T11:19:03Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/211#issuecomment-6289671313",
+        "viewerDidAuthor": false
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABjNrWBQ",
+        "author": {
+          "login": "Mandloi2309"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "Just to clarify, this test builds the entire ModelPage component but only validates the \"Link to model\" anchor and its attributes.\r\n\r\nGiven that the production change is simply replacing a nested button with a styled anchor, do we need a dedicated functional test with a separate Astro application and build process for this?\r\n\r\nI think the change is straightforward enough to verify through code review, or alternatively through a lightweight existing accessibility test.",
+        "createdAt": "2026-11-05T12:35:04Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/211#issuecomment-6658119173",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-20T11:18:40Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T11:18:40Z",
+        "messageBody": "",
+        "messageHeadline": "fix(gallery): use native model navigation",
+        "oid": "7686f33bb5933957099014e71337c78daef2dae3"
+      },
+      {
+        "authoredDate": "2026-11-05T12:44:35Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-11-05T12:44:35Z",
+        "messageBody": "",
+        "messageHeadline": "test(gallery): remove dedicated model-link build harness",
+        "oid": "48e30e9a7bba4eb8cacc7bd919ce443af4d94c03"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/components/ai-benchmarking/ModelPage.astro",
+        "additions": 1,
+        "deletions": 5,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "48e30e9a7bba4eb8cacc7bd919ce443af4d94c03",
+    "mergeCommit": {
+      "oid": "d86acff883c4ec322fbff36b54b60e036429ed4a"
+    },
+    "mergedAt": "2026-11-05T13:21:31Z",
+    "number": 211,
+    "state": "MERGED",
+    "title": "fix(gallery): use native model navigation",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/211"
+  },
+  "files": [
+    {
+      "sha": "897fde09fcbe40421f900c8b66f4b85025937aab",
+      "filename": "src/components/ai-benchmarking/ModelPage.astro",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 5,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/48e30e9a7bba4eb8cacc7bd919ce443af4d94c03/src%2Fcomponents%2Fai-benchmarking%2FModelPage.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/48e30e9a7bba4eb8cacc7bd919ce443af4d94c03/src%2Fcomponents%2Fai-benchmarking%2FModelPage.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fai-benchmarking%2FModelPage.astro?ref=48e30e9a7bba4eb8cacc7bd919ce443af4d94c03",
+      "patch": "@@ -82,11 +82,7 @@ const filteredTableInfo = tableInfo.filter( row => row.model === modelName)\n     </figure>\n   \n     <div>\n-      <a href={modelInfo.model_link}>\n-        <button class=\"vf-button vf-button--primary vf-button--sm\"\n-          >Link to model</button\n-        >\n-      </a>\n+      <a href={modelInfo.model_link} class=\"vf-button vf-button--primary vf-button--sm\">Link to model</a>\n     </div>\n   </section>\n "
+    }
+  ]
+}
