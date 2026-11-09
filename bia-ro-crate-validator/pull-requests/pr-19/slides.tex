@@ -1,0 +1,42 @@
+\merged{19}{Dates and protocol summaries}{22 OCT 2026}
+\begin{frame}{Treat a study date as a date}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{panel}[colback=Mint]\eyebrow{Example}\par\vspace{2mm}{\headingfont\fontsize{24}{28}\selectfont 29 February 2024}\par\vspace{2mm}\texttt{2024-02-29}\end{panel}
+\captiontext{The same calendar date, displayed for people and written in JSON.}
+\end{column}
+\begin{column}{.475\textwidth}
+\point{Before}{The Python study model represented the publication date as text.}
+\point{After}{It holds a date value and rejects invalid calendar dates at model validation. JSON-mode output is still an ISO date string.}
+\point{Also added}{An optional modification date. The publication date remains required.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Add an optional protocol summary}
+\begin{panel}
+\begin{tabular}{@{}L{24mm}L{98mm}@{}}
+\textbf{Name} & Confocal imaging\\[2mm]
+\textbf{Abstract} & A short overview of how the images were acquired.\\[2mm]
+\textbf{Description} & The detailed procedure, settings and preparation steps.
+\end{tabular}
+\end{panel}
+\vspace{2mm}
+\point{The change}{Add an optional abstract shared by the protocol models. Existing names and descriptions remain required.}
+\point{Why it helps}{A short overview can be retained without replacing the full procedure.}
+\captiontext{Illustrative selected fields. The abstract is optional; the detailed description remains required.}
+\end{frame}
+
+\begin{frame}{Explain the date-type change}
+\begin{panel}
+\begin{tabular}{@{}L{.40\linewidth}L{.50\linewidth}@{}}
+\textbf{Input} & \textbf{Date field result}\\[2mm]
+\texttt{2024-02-29} & Accepted: a real leap day.\\[2mm]
+\texttt{2024-02-30} & Rejected: that day does not exist.\\[2mm]
+\texttt{2024-02-29T12:30:00Z} & Rejected: the nonzero time cannot be kept in a date-only field.
+\end{tabular}
+\end{panel}
+\vspace{2mm}
+\point{For Python callers}{Handle a date object instead of assuming a string. Use JSON-mode serialization when writing JSON.}
+\captiontext{Examples concern model validation; existing profile checks also apply.}
+\end{frame}

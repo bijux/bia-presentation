@@ -1,0 +1,554 @@
+{
+  "metadata": {
+    "baseRefOid": "17e0a80ac02ef1f4878aff54cd415c040129d0d5",
+    "body": "Add optional `Study.dateModified` and protocol `abstract`, and validate required `Study.datePublished` as a native Python date.\n\nAddresses [BIOIM-393](https://embl.atlassian.net/browse/BIOIM-393).\n\n- Use Schema.org dates and DCMI abstract across all six protocol models; keep descriptions required.\n- Refresh generated/fixture contexts and add examples to the typical crate.\n- Include PR #17\u2019s compressed Schema.org response fix.\n\n**Breaking:** Python callers receive date objects; JSON-mode dumps emit ISO strings. Existing crates must refresh their BIA context because `abstract` now maps to DCMI rather than Schema.org, even without an abstract value.\n\nVerified locally: 43 tests pass on Python 3.13 and 3.14; both package builds, wheel parser/CLI checks, lock and whitespace checks pass. Dependencies, ontology and TSVs are unchanged. Remote CI and downstream consumers remain unverified.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "commits": [
+      {
+        "authoredDate": "2026-10-14T19:05:39Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-14T19:05:39Z",
+        "messageBody": "",
+        "messageHeadline": "test(pytest): scope discovery and cache output",
+        "oid": "a0dcfad028e1fea3d455195cdcc959457c60b774"
+      },
+      {
+        "authoredDate": "2026-10-14T19:06:03Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-14T19:06:03Z",
+        "messageBody": "Validate study publication dates as native dates, add optional modification\ndates and protocol abstracts, and refresh generated context definitions.\nKeep typical-crate examples and focused contract tests with the model change.\n\nBREAKING CHANGE: Study.datePublished now validates as datetime.date instead\nof arbitrary text. The BIA context maps abstract to DCMI rather than\nSchema.org; existing crates using the base mapping must refresh their context.",
+        "messageHeadline": "feat(models)!: add study dates and protocol abstracts",
+        "oid": "c581720ac6d03d3e29efe9fb3c84eebd7ce104af"
+      },
+      {
+        "authoredDate": "2026-10-15T10:50:41Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-15T10:50:41Z",
+        "messageBody": "",
+        "messageHeadline": "test(ontology): handle compressed schema.org responses",
+        "oid": "21d8410008aa39ccc0cde82d22cbc4653eff8ca3"
+      },
+      {
+        "authoredDate": "2026-10-16T09:56:19Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T09:56:19Z",
+        "messageBody": "Use the existing Schema.org term and refresh the packaged and fixture contexts. Restore the no-remapping guard and retain focused date tests while relying on the typical crate for ordinary field coverage.",
+        "messageHeadline": "fix(models): use schema.org abstracts without context remapping",
+        "oid": "9de5464df7beea3617fc7abfbca1dbb0bb5478c7"
+      },
+      {
+        "authoredDate": "2026-10-16T09:56:30Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-16T09:56:30Z",
+        "messageBody": "",
+        "messageHeadline": "docs(models): remove implementation notes from ontology design",
+        "oid": "6c4885c53e3b69085294b7655fd7629acba88263"
+      }
+    ],
+    "files": [
+      {
+        "path": ".gitignore",
+        "additions": 3,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "pyproject.toml",
+        "additions": 2,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/bia_ro_crate/models/linked_data/bia_ro_crate_context.jsonld",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/bia_ro_crate/models/linked_data/ontology_terms.py",
+        "additions": 2,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/bia_ro_crate/models/ro_crate_models.py",
+        "additions": 6,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/conftest.py",
+        "additions": 18,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/test_generic_bia_ro_crate.py",
+        "additions": 8,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/test_model_metadata_fields.py",
+        "additions": 41,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "test/test_ontology.py",
+        "additions": 24,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_duplicate_entity_id/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_file_list_duplicate_path/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_file_list_metadata_reference_connects_entity/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_file_list_missing_metadata_reference/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_file_list_missing_path_column/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_file_list_roc_id_reference_mismatch/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_file_list_self_reference_mismatch/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_id_reference_mismatch/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_invalid_objects/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_minimal_valid_ro_crate/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_no_file_list/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_redefined_context/ro-crate-metadata.json",
+        "additions": 6,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/validator/input_ro_crate/test_typical_ro_crate/ro-crate-metadata.json",
+        "additions": 10,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "6c4885c53e3b69085294b7655fd7629acba88263",
+    "mergeCommit": {
+      "oid": "ac6f50b0f4b60fb4e40efb05cbe5de5202ddcf3d"
+    },
+    "mergedAt": "2026-10-22T16:27:19Z",
+    "number": 19,
+    "state": "MERGED",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-16T10:11:59Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/38885471926/job/116922039176",
+        "name": "test (ubuntu-22.04, 3.13)",
+        "startedAt": "2026-10-16T10:10:38Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-16T10:11:33Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/38885471926/job/116922039005",
+        "name": "test (ubuntu-22.04, 3.14)",
+        "startedAt": "2026-10-16T10:10:38Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-16T10:11:38Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/38885471926/job/116922039144",
+        "name": "test (macos-latest, 3.13)",
+        "startedAt": "2026-10-16T10:10:42Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-16T10:11:56Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/38885471926/job/116922039037",
+        "name": "test (macos-latest, 3.14)",
+        "startedAt": "2026-10-16T10:10:47Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-16T10:12:04Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/38885471926/job/116922039196",
+        "name": "test (windows-latest, 3.13)",
+        "startedAt": "2026-10-16T10:10:38Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-16T10:12:07Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/38885471926/job/116922039171",
+        "name": "test (windows-latest, 3.14)",
+        "startedAt": "2026-10-16T10:10:38Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ],
+    "title": "feat(models)!: add study dates and protocol abstracts",
+    "url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/19"
+  },
+  "files": [
+    {
+      "sha": "97ecf83cf659c5bb0f5b72daa238b9ca962c5fff",
+      "filename": ".gitignore",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/.gitignore",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/.gitignore",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/.gitignore?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -43,3 +43,6 @@ coverage.xml\n \n # macOS\n .DS_Store\n+\n+# Local validation evidence and isolated tool environments\n+/artifacts/"
+    },
+    {
+      "sha": "ba7f3a1c9d3002e38bdf656c8153b2550323188c",
+      "filename": "pyproject.toml",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/pyproject.toml",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/pyproject.toml",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/pyproject.toml?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -80,6 +80,8 @@ src_paths = [\"src\", \"test\"]\n known_first_party = [\"bia_ro_crate\"]\n \n [tool.pytest.ini_options]\n+testpaths = [\"test\"]\n+cache_dir = \"artifacts/pytest-cache\"\n filterwarnings = [\n     \"ignore::DeprecationWarning:rdflib\",\n ]"
+    },
+    {
+      "sha": "1755893fabfdde8b99f83158a3678083431caf04",
+      "filename": "src/bia_ro_crate/models/linked_data/bia_ro_crate_context.jsonld",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fbia_ro_crate_context.jsonld",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fbia_ro_crate_context.jsonld",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fbia_ro_crate_context.jsonld?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "0ef992d9f87941f4fc8a205fb0e7cd218ae1eea7",
+      "filename": "src/bia_ro_crate/models/linked_data/ontology_terms.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fontology_terms.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fontology_terms.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fontology_terms.py?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -12,10 +12,12 @@ class SCHEMA(DefinedNamespace):\n     ScholarlyArticle: URIRef\n \n     # Properties\n+    abstract: URIRef\n     address: URIRef\n     additionalType: URIRef\n     affiliation: URIRef\n     author: URIRef\n+    dateModified: URIRef\n     datePublished: URIRef\n     description: URIRef\n     email: URIRef"
+    },
+    {
+      "sha": "00f67c60185f87b3f458584c92766cff2a7a9bd3",
+      "filename": "src/bia_ro_crate/models/ro_crate_models.py",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 1,
+      "changes": 7,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/src%2Fbia_ro_crate%2Fmodels%2Fro_crate_models.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/src%2Fbia_ro_crate%2Fmodels%2Fro_crate_models.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/src%2Fbia_ro_crate%2Fmodels%2Fro_crate_models.py?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -1,3 +1,4 @@\n+from datetime import date\n from warnings import warn\n \n from pydantic import AnyUrl, BaseModel, ConfigDict, Field, field_validator\n@@ -38,7 +39,10 @@ class Study(ROCrateModel):\n     ] = Field(min_length=1)\n     description: Annotated[str, FieldContext(SCHEMA.description)] = Field()\n     license: Annotated[AnyUrl, FieldContext(SCHEMA.license)] = Field()\n-    datePublished: Annotated[str, FieldContext(SCHEMA.datePublished)] = Field()\n+    datePublished: Annotated[date, FieldContext(SCHEMA.datePublished)] = Field()\n+    dateModified: Annotated[date | None, FieldContext(SCHEMA.dateModified)] = Field(\n+        default=None\n+    )\n     keywords: Annotated[list[str], FieldContext(SCHEMA.keywords, container=\"@set\")] = (\n         Field(default_factory=list)\n     )\n@@ -389,6 +393,7 @@ class Taxon(ROCrateModel):\n class ProtocolMixin(BaseModel):\n     name: Annotated[str, FieldContext(SCHEMA.name)] = Field()\n     description: Annotated[str, FieldContext(SCHEMA.description)] = Field()\n+    abstract: Annotated[str | None, FieldContext(SCHEMA.abstract)] = Field(default=None)\n \n \n @register_ro_crate_class"
+    },
+    {
+      "sha": "9bae68c85a68e543772823b715d4457804fa0119",
+      "filename": "test/conftest.py",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 3,
+      "changes": 21,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fconftest.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fconftest.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fconftest.py?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -1,4 +1,6 @@\n+import gzip\n from pathlib import Path\n+from urllib import request\n \n import pytest\n from rdflib.graph import Graph\n@@ -22,12 +24,25 @@ def bia_ontology():\n \n \n @pytest.fixture(scope=\"session\")\n-def related_ontologies():\n+def schema_ontology_loader():\n+    def load(url=\"https://schema.org/version/latest/schemaorg-current-http.ttl\"):\n+        query = request.Request(url, headers={\"Accept-Encoding\": \"identity\"})\n+        with request.urlopen(query, timeout=30) as response:\n+            data = response.read()\n+        # Accept plain and gzip bytes without relying on server negotiation.\n+        if data.startswith(b\"\\x1f\\x8b\"):\n+            data = gzip.decompress(data)\n+        return Graph().parse(data=data, format=\"turtle\", publicID=url)\n+\n+    return load\n+\n+\n+@pytest.fixture(scope=\"session\")\n+def related_ontologies(schema_ontology_loader):\n     rdf = Graph()\n     rdf.parse(\"https://www.w3.org/1999/02/22-rdf-syntax-ns#\")\n \n-    schema = Graph()\n-    schema.parse(\"https://schema.org/version/latest/schemaorg-current-http.ttl\")\n+    schema = schema_ontology_loader()\n \n     dc = Graph()\n     dc.parse("
+    },
+    {
+      "sha": "7edd95c97b497d20f1558726c8eabf2acc950607",
+      "filename": "test/test_generic_bia_ro_crate.py",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 2,
+      "changes": 10,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Ftest_generic_bia_ro_crate.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Ftest_generic_bia_ro_crate.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Ftest_generic_bia_ro_crate.py?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -127,7 +127,9 @@ def test_ro_crate_context_does_not_duplicate_term_labels():\n     prefixless_context = SimpleJSONLDContext(terms=json_ld_context.terms.values())\n     standard_context = prefixless_context.to_dict()\n \n-    ro_crate_context = json.loads(requests.get(\"https://w3id.org/ro/crate/1.1/context\").content).get(\"@context\", {})\n+    response = requests.get(\"https://w3id.org/ro/crate/1.1/context\", timeout=30)\n+    response.raise_for_status()\n+    ro_crate_context = response.json()[\"@context\"]\n \n     inverse_map = DefaultDict(set)\n     [inverse_map[str(term_map[\"@id\"])].add(term_field_name) for term_field_name, term_map in standard_context.items()]\n@@ -138,7 +140,11 @@ def test_ro_crate_context_does_not_duplicate_term_labels():\n         term_id = str(term_map.get(\"@id\"))\n \n         if ro_crate_context_term:\n-            check.assert_equal(term_id, ro_crate_context_term, msg=f\"term_field_name remapped from {ro_crate_context_term} to {term_id}\")\n+            check.equal(\n+                term_id,\n+                ro_crate_context_term,\n+                msg=f\"{term_field_name} remapped from {ro_crate_context_term} to {term_id}\",\n+            )\n \n         field_labels = inverse_map.get(term_id,[])\n         check.equal(len(field_labels), 1, msg=f\"{term_id} has more than 1 label: {field_labels}\")"
+    },
+    {
+      "sha": "41d1501bbac653aa956d9950f79c1938296660a9",
+      "filename": "test/test_model_metadata_fields.py",
+      "status": "added",
+      "additions": 41,
+      "deletions": 0,
+      "changes": 41,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Ftest_model_metadata_fields.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Ftest_model_metadata_fields.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Ftest_model_metadata_fields.py?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -0,0 +1,41 @@\n+import json\n+from datetime import date\n+from pathlib import Path\n+\n+import pytest\n+from pydantic import ValidationError\n+\n+from bia_ro_crate.models import ro_crate_models as models\n+\n+FIXTURES = Path(__file__).parent / \"validator\" / \"input_ro_crate\"\n+STUDY = next(\n+    entity\n+    for entity in json.loads(\n+        (\n+            FIXTURES / \"test_minimal_valid_ro_crate\" / \"ro-crate-metadata.json\"\n+        ).read_text()\n+    )[\"@graph\"]\n+    if entity[\"@id\"] == \"./\"\n+)\n+\n+\n+def test_study_dates_keep_native_types_and_iso_json_without_changing_input():\n+    supplied = STUDY | {\"datePublished\": \"2024-02-29\", \"dateModified\": \"2024-03-01\"}\n+    before = json.loads(json.dumps(supplied))\n+    study = models.Study.model_validate(supplied)\n+    assert study.datePublished == date(2024, 2, 29)\n+    assert type(study.datePublished) is date\n+    assert study.dateModified == date(2024, 3, 1)\n+    assert type(study.dateModified) is date\n+    dumped = json.loads(study.model_dump_json(by_alias=True))\n+    assert dumped[\"datePublished\"] == \"2024-02-29\"\n+    assert dumped[\"dateModified\"] == \"2024-03-01\"\n+    assert supplied == before\n+\n+\n+@pytest.mark.parametrize(\"field\", [\"datePublished\", \"dateModified\"])\n+@pytest.mark.parametrize(\"value\", [\"2023-02-29\", \"2024-02-29T01:00:00Z\"])\n+def test_invalid_or_inexact_study_dates_are_not_silently_truncated(field, value):\n+    with pytest.raises(ValidationError) as error:\n+        models.Study.model_validate(STUDY | {field: value})\n+    assert error.value.errors()[0][\"loc\"] == (field,)"
+    },
+    {
+      "sha": "ca1a7371baf7d34dec06df8b874a79fa8c4a9e15",
+      "filename": "test/test_ontology.py",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 3,
+      "changes": 27,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Ftest_ontology.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Ftest_ontology.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Ftest_ontology.py?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -1,3 +1,6 @@\n+import gzip\n+from io import BytesIO\n+\n import pytest\n import pytest_check as check\n from bia_ro_crate.models.linked_data.ontology_terms import (\n@@ -140,9 +143,13 @@ def test_bia_namespace_terms(bia_ontology: Graph):\n         ),\n     ),\n )\n-def test_other_namespace_terms(python_terms: Namespace, ontology_url: str):\n-    ontology = Graph()\n-    ontology.parse(ontology_url)\n+def test_other_namespace_terms(\n+    python_terms: Namespace, ontology_url: str, schema_ontology_loader\n+):\n+    if python_terms is SCHEMA:\n+        ontology = schema_ontology_loader(ontology_url)\n+    else:\n+        ontology = Graph().parse(ontology_url)\n     defined_terms = list(\n         term for term in ontology.subjects(unique=True) if isinstance(term, URIRef)\n     )\n@@ -152,3 +159,17 @@ def test_other_namespace_terms(python_terms: Namespace, ontology_url: str):\n             check.is_true(\n                 attribute in defined_terms, msg=f\"{attribute} not in {ontology_url}\"\n             )\n+\n+\n+@pytest.mark.parametrize(\"compressed\", [False, True])\n+def test_schema_loader_accepts_plain_and_gzip_turtle(\n+    schema_ontology_loader, monkeypatch, compressed\n+):\n+    data = b\"<Thing> a <http://www.w3.org/2002/07/owl#Class> .\"\n+    if compressed:\n+        data = gzip.compress(data)\n+    monkeypatch.setattr(\"urllib.request.urlopen\", lambda *args, **kwargs: BytesIO(data))\n+    graph = schema_ontology_loader(\"https://example.org/vocab/schema.ttl\")\n+    assert set(graph) == {\n+        (URIRef(\"https://example.org/vocab/Thing\"), RDF.type, OWL.Class)\n+    }"
+    },
+    {
+      "sha": "798e2f2f187b82eb29ba7c9d2f70d5dfd072bc75",
+      "filename": "test/validator/input_ro_crate/test_duplicate_entity_id/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_duplicate_entity_id%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_duplicate_entity_id%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_duplicate_entity_id%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "24918b44ef18ad60e7208798d787b538b2c0b723",
+      "filename": "test/validator/input_ro_crate/test_file_list_duplicate_path/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_duplicate_path%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_duplicate_path%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_duplicate_path%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "dd55c2228c64b3e38e3ed8e1680b0b16fe506e5a",
+      "filename": "test/validator/input_ro_crate/test_file_list_metadata_reference_connects_entity/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_metadata_reference_connects_entity%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_metadata_reference_connects_entity%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_metadata_reference_connects_entity%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "682658a677c5d6b10e73425e84c04f0dd508737f",
+      "filename": "test/validator/input_ro_crate/test_file_list_missing_metadata_reference/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_missing_metadata_reference%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_missing_metadata_reference%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_missing_metadata_reference%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "f1246697aedaf3c842bd5251c23922c09117b35b",
+      "filename": "test/validator/input_ro_crate/test_file_list_missing_path_column/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_missing_path_column%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_missing_path_column%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_missing_path_column%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "24918b44ef18ad60e7208798d787b538b2c0b723",
+      "filename": "test/validator/input_ro_crate/test_file_list_roc_id_reference_mismatch/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_roc_id_reference_mismatch%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_roc_id_reference_mismatch%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_roc_id_reference_mismatch%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "564f2d4fc8619d3bbf5fd69b2ac23831fb5623e9",
+      "filename": "test/validator/input_ro_crate/test_file_list_self_reference_mismatch/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_self_reference_mismatch%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_self_reference_mismatch%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_file_list_self_reference_mismatch%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "51f0e7e74d3b7f7dac6ae3393ff4b02d0d0b32c9",
+      "filename": "test/validator/input_ro_crate/test_id_reference_mismatch/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_id_reference_mismatch%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_id_reference_mismatch%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_id_reference_mismatch%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "e04a14bbc4601a58bc644185702708bfd5e99d98",
+      "filename": "test/validator/input_ro_crate/test_invalid_objects/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_invalid_objects%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_invalid_objects%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_invalid_objects%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "2a053d21d96c344d455139deb7fec0996a884cdb",
+      "filename": "test/validator/input_ro_crate/test_minimal_valid_ro_crate/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_minimal_valid_ro_crate%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_minimal_valid_ro_crate%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_minimal_valid_ro_crate%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "2a053d21d96c344d455139deb7fec0996a884cdb",
+      "filename": "test/validator/input_ro_crate/test_no_file_list/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_no_file_list%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_no_file_list%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_no_file_list%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "223df8c26a25f0e46ffbd8ec865948edb84b534c",
+      "filename": "test/validator/input_ro_crate/test_redefined_context/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_redefined_context%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_redefined_context%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_redefined_context%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"http://SOME/OTHER/PROPERTY\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },"
+    },
+    {
+      "sha": "0e53894d91ab31656b7dd72bba48ec0425b8969f",
+      "filename": "test/validator/input_ro_crate/test_typical_ro_crate/ro-crate-metadata.json",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 1,
+      "changes": 11,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_typical_ro_crate%2Fro-crate-metadata.json",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/6c4885c53e3b69085294b7655fd7629acba88263/test%2Fvalidator%2Finput_ro_crate%2Ftest_typical_ro_crate%2Fro-crate-metadata.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fvalidator%2Finput_ro_crate%2Ftest_typical_ro_crate%2Fro-crate-metadata.json?ref=6c4885c53e3b69085294b7655fd7629acba88263",
+      "patch": "@@ -5,6 +5,9 @@\n       \"@type\": {\n         \"@container\": \"@set\"\n       },\n+      \"abstract\": {\n+        \"@id\": \"schema:abstract\"\n+      },\n       \"accessionId\": {\n         \"@id\": \"bia:accessionId\"\n       },\n@@ -97,6 +100,9 @@\n         \"@id\": \"http://rs.tdwg.org/dwc/terms/vernacularName\"\n       },\n       \"csvw\": \"http://www.w3.org/ns/csvw#\",\n+      \"dateModified\": {\n+        \"@id\": \"schema:dateModified\"\n+      },\n       \"datePublished\": {\n         \"@id\": \"schema:datePublished\"\n       },\n@@ -281,6 +287,7 @@\n       \"description\": \"\",\n       \"license\": \"https://creativecommons.org/publicdomain/zero/1.0/\",\n       \"datePublished\": \"2023-09-05\",\n+      \"dateModified\": \"2023-09-06\",\n       \"acknowledgement\": null,\n       \"hasPart\": [\n         {\n@@ -346,7 +353,8 @@\n         \"bia:AnnotationMethod\"\n       ],\n       \"name\": \"Cell boundary annotation.\",\n-      \"description\": \"Hand annotated\"\n+      \"description\": \"Hand annotated\",\n+      \"abstract\": \"Cell boundary annotation.\"\n     },\n     {\n       \"@id\": \"#Imaging%20Method\",\n@@ -355,6 +363,7 @@\n       ],\n       \"name\": \"Microscopy\",\n       \"description\": \"Microscopy with a 2x magnification setting\",\n+      \"abstract\": \"Microscopy\",\n       \"imagingInstrumentDescription\": \"Microscope\"\n     },\n     {"
+    }
+  ]
+}
