@@ -1,0 +1,24 @@
+\PR{213}{Maintain the application}{5 NOV 2026}
+\begin{frame}[fragile]{Delete obsolete selectors; keep the active rules}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\point{The change}{Remove unused card, search, SPORA, citation and footer selectors across eight files.}
+\point{The important detail}{Keep styles used by child components or created markup. In grouped rules, remove only the unused selector.}
+\end{column}
+\begin{column}{.475\textwidth}
+\begin{codepanel}{Selector group — simplified}
+\begin{Verbatim}[fontsize=\small]
+Before
+.physical-size,
+.image-size,
+.voxel-size { ... }
+
+After
+.physical-size,
+.image-size { ... }
+\end{Verbatim}
+\end{codepanel}
+\end{column}
+\end{columns}
+\captiontext{The declarations still apply to the two active selectors. No visual redesign is claimed.}
+\end{frame}

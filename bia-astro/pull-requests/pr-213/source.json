@@ -1,0 +1,263 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "12d1144c7e6898fe3bac9f1fc0b64ab1fa2cb5f3",
+    "body": "addressing: https://embl.atlassian.net/browse/BIOIM-480\r\n\r\nRemove unused component-scoped selectors while preserving active grouped rules, dynamic classes and child-component styles.\r\n\r\nFocused follow-up to the audit in #193.\r\n\r\nVerification: 159 tests pass; source checking reports no errors or warnings. Chromium, Firefox and WebKit before/after comparisons, including current catalogue samples, preserve content, layout, dialogs, copying and hover feedback.\r\n\r\nAcknowledgement:\r\n\r\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\r\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABdvTKkA",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | f97d381d5fced22ffbd926d3876376b3f8c98330 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ad75cd1116136529106b80b |",
+        "createdAt": "2026-10-20T12:21:42Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/213#issuecomment-6290721424",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-20T12:13:59Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T12:13:59Z",
+        "messageBody": "",
+        "messageHeadline": "refactor(cards): remove unused image-card selectors",
+        "oid": "1efb20356cfded7ca3d7eb81534ea2dd2ee8e731"
+      },
+      {
+        "authoredDate": "2026-10-20T12:14:04Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T12:14:04Z",
+        "messageBody": "",
+        "messageHeadline": "refactor(study): remove unused citation and ORCID selectors",
+        "oid": "e8d001cfc182d5e2f76d03f4c2de542397437fb8"
+      },
+      {
+        "authoredDate": "2026-10-20T12:14:09Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T12:14:09Z",
+        "messageBody": "",
+        "messageHeadline": "refactor(case-studies): remove ineffective image selectors",
+        "oid": "fb751f33ec46397a78c63a5de8461be9bf0cfc88"
+      },
+      {
+        "authoredDate": "2026-10-20T12:14:15Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T12:14:15Z",
+        "messageBody": "",
+        "messageHeadline": "refactor(footer): remove unused block modifier selector",
+        "oid": "ed34a942ce88199ee91a6b89312430e195fb8396"
+      },
+      {
+        "authoredDate": "2026-10-20T12:14:29Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T12:14:29Z",
+        "messageBody": "",
+        "messageHeadline": "refactor(spora): remove unused page selectors",
+        "oid": "f97d381d5fced22ffbd926d3876376b3f8c98330"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/components/CaseStudy.astro",
+        "additions": 0,
+        "deletions": 7,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/Citation.astro",
+        "additions": 0,
+        "deletions": 5,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/Footer.astro",
+        "additions": 1,
+        "deletions": 2,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/cards/BrowseImageCard.astro",
+        "additions": 1,
+        "deletions": 51,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/cards/VolumeEMImageCard.astro",
+        "additions": 0,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/search/SearchCompactCards.astro",
+        "additions": 0,
+        "deletions": 27,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/study-page/StudyTitleInfo.astro",
+        "additions": 0,
+        "deletions": 6,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/pages/projects/spora.astro",
+        "additions": 2,
+        "deletions": 32,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "f97d381d5fced22ffbd926d3876376b3f8c98330",
+    "mergeCommit": {
+      "oid": "4f9dc0564b0356f6d79f0711fc1fec97fd06c3e7"
+    },
+    "mergedAt": "2026-11-05T11:58:20Z",
+    "number": 213,
+    "state": "MERGED",
+    "title": "refactor(styles): remove unused component selectors",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/213"
+  },
+  "files": [
+    {
+      "sha": "19c70063a5a7f981560be4c9c12780680a99490d",
+      "filename": "src/components/CaseStudy.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 7,
+      "changes": 7,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2FCaseStudy.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2FCaseStudy.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FCaseStudy.astro?ref=f97d381d5fced22ffbd926d3876376b3f8c98330",
+      "patch": "@@ -4,10 +4,3 @@ import { Image } from 'astro:assets';\n const { src, alt } = Astro.props;\n ---\n <Image src={src} {alt} width=\"250\"/>\n-\n-<style>\n-  img :global(img), svg {\n-    margin-block: 2.5rem;\n-    border-radius: 0.75rem;\n-  }\n-</style>\n\\ No newline at end of file"
+    },
+    {
+      "sha": "2d81cc6f91d8d4b353bf51e1e147ecc7a14e39ce",
+      "filename": "src/components/Citation.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5,
+      "changes": 5,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2FCitation.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2FCitation.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FCitation.astro?ref=f97d381d5fced22ffbd926d3876376b3f8c98330",
+      "patch": "@@ -59,10 +59,5 @@ const { howToCite } = Astro.props;\n   padding: 0.75rem;\n }\n \n-.cite-dialog__actions {\n-  display: flex;\n-  gap: 0.75rem;\n-}\n-\n </style>\n "
+    },
+    {
+      "sha": "e14df968cd77a2dd2194060bb803314f4531ef15",
+      "filename": "src/components/Footer.astro",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2FFooter.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2FFooter.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FFooter.astro?ref=f97d381d5fced22ffbd926d3876376b3f8c98330",
+      "patch": "@@ -70,8 +70,7 @@ import elixirCoreLogo from \"../assets/bioimage-archive/ELIXIR service logos_CDR_\n     gap: 10px;\n   }\n \n-  .bia-footer-block,\n-  .bia-footer-block--eubi {\n+  .bia-footer-block {\n     align-items: center;\n     flex-wrap: wrap;\n     justify-content: flex-start;"
+    },
+    {
+      "sha": "9af6e10b7797fc8171c2d754e1b9a3b55e2db4c4",
+      "filename": "src/components/cards/BrowseImageCard.astro",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 51,
+      "changes": 52,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2Fcards%2FBrowseImageCard.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2Fcards%2FBrowseImageCard.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fcards%2FBrowseImageCard.astro?ref=f97d381d5fced22ffbd926d3876376b3f8c98330",
+      "patch": "@@ -127,16 +127,6 @@ const highlightedImageLink = highlightLinks(base, highlight, query);\n     </div>\n </article>\n <style>\n-    .row {\n-        margin-bottom: 5px;\n-    }\n-    .button-container {\n-        display: flex;\n-        flex-wrap: wrap;\n-        gap: 4px;\n-        padding: 8px 12px 4px 12px;\n-        justify-content: center;\n-    }\n     button {\n         padding: 6px 12px;\n         border: 1px solid #666;\n@@ -148,30 +138,6 @@ const highlightedImageLink = highlightLinks(base, highlight, query);\n         background: #e0e0e0;\n         transform: translateY(-1px);\n     }\n-    button a {\n-        text-decoration: none;\n-        color: #333;\n-    }\n-    .title-container {\n-        height: 2em;  /* Two lines of text */\n-        margin: 0;\n-        overflow: hidden;\n-    }\n-    .title-text {\n-        display: -webkit-box;\n-        -webkit-line-clamp: 2;\n-        -webkit-box-orient: vertical;\n-        overflow: hidden;\n-        text-overflow: ellipsis;\n-        font-size: 0.8em;\n-        line-height: 1.2em;\n-    }\n-    .subtitle-text {\n-        font-size: 0.9em;\n-        color: #666;\n-        margin: 0;\n-        padding: 0;\n-    }\n     .image-container {\n         width: 100%;\n         overflow: hidden;\n@@ -190,21 +156,12 @@ const highlightedImageLink = highlightLinks(base, highlight, query);\n         border-radius: 4px;\n         max-width: 80%;\n     }\n-    .physical-size, .image-size, .voxel-size {\n+    .physical-size, .image-size {\n         min-width: 0;\n         white-space: nowrap;\n         overflow: hidden;\n         text-overflow: ellipsis;\n     }\n-    .x-text {\n-        font-size: 0.8em;\n-        vertical-align: middle;\n-        color: #666;\n-    }\n-    .unit-text {\n-        font-size: 0.8em;\n-        color: #666;\n-    }\n \n     .study-link {\n         position: absolute;\n@@ -215,13 +172,6 @@ const highlightedImageLink = highlightLinks(base, highlight, query);\n         border-radius: 4px;\n         font-size: 0.9em;\n     }\n-    .study-link a {\n-        color: #333;\n-        text-decoration: none;\n-    }\n-    .study-link a:hover {\n-        text-decoration: underline;\n-    }\n     .license-badge {\n         position: absolute;\n         top: 7px;"
+    },
+    {
+      "sha": "670b96105a2e038f8a6afb382601998fe995c0b9",
+      "filename": "src/components/cards/VolumeEMImageCard.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3,
+      "changes": 3,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2Fcards%2FVolumeEMImageCard.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2Fcards%2FVolumeEMImageCard.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fcards%2FVolumeEMImageCard.astro?ref=f97d381d5fced22ffbd926d3876376b3f8c98330",
+      "patch": "@@ -67,9 +67,6 @@ const rawDataLink = accessionID.startsWith(\"S-BIAD\")\n </article>\n \n <style>\n-    .row {\n-        margin-bottom: 5px;\n-    }\n     .button-container {\n         display: flex;\n         flex-wrap: wrap;"
+    },
+    {
+      "sha": "bcdcf5133317918274e4daffd9af3e8cb9d97aa2",
+      "filename": "src/components/search/SearchCompactCards.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 27,
+      "changes": 27,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2Fsearch%2FSearchCompactCards.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2Fsearch%2FSearchCompactCards.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fsearch%2FSearchCompactCards.astro?ref=f97d381d5fced22ffbd926d3876376b3f8c98330",
+      "patch": "@@ -132,33 +132,6 @@ const showSizeBar = hasPhysical || hasPixel;\n         border-radius: 4px;\n         font-size: 0.9em;\n     }\n-    .view-link, .metadata-link {\n-        background: rgba(243, 243, 243, 0.9);\n-        padding: 4px;\n-        border-radius: 4px;\n-        display: flex;\n-        align-items: center;\n-        justify-content: center;\n-        color: #333;\n-        transition: all 0.2s ease;\n-    }\n-    .view-link:hover, .metadata-link:hover, .s3-link:hover {\n-        background: rgba(243, 243, 243, 1);\n-        transform: translateY(-1px);\n-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);\n-    }\n-    .s3-link {\n-        background: rgba(243, 243, 243, 0.9);\n-        padding: 4px;\n-        border-radius: 4px;\n-        display: flex;\n-        align-items: center;\n-        justify-content: center;\n-        color: #333;\n-        transition: all 0.2s ease;\n-        border: none;\n-        cursor: pointer;\n-    }\n     .image-overlay {\n         position: absolute;\n         inset: 0;"
+    },
+    {
+      "sha": "9b8c8ad4196bdc2bbcee48fc8abf8f8650e25dde",
+      "filename": "src/components/study-page/StudyTitleInfo.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 6,
+      "changes": 6,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2Fstudy-page%2FStudyTitleInfo.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fcomponents%2Fstudy-page%2FStudyTitleInfo.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fstudy-page%2FStudyTitleInfo.astro?ref=f97d381d5fced22ffbd926d3876376b3f8c98330",
+      "patch": "@@ -163,12 +163,6 @@ const isEMPIAR = studyInfo?.accession_id?.includes(\"EMPIAR\");\n     display: inline;\n }\n \n-.orcid-link img {\n-    height: 1.2em;\n-    vertical-align: middle;\n-    margin-left: 0;\n-}\n-\n .author-card {\n     position: absolute;\n     top: 1.5rem;"
+    },
+    {
+      "sha": "3d2ca5f363d0ced78c184b347ad2bec72e763de6",
+      "filename": "src/pages/projects/spora.astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 32,
+      "changes": 34,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fpages%2Fprojects%2Fspora.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/f97d381d5fced22ffbd926d3876376b3f8c98330/src%2Fpages%2Fprojects%2Fspora.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fprojects%2Fspora.astro?ref=f97d381d5fced22ffbd926d3876376b3f8c98330",
+      "patch": "@@ -304,10 +304,6 @@ const projectNavItems = [\n     padding-block: 0.5rem 0.5rem;\n   }\n \n-  .spora-content {\n-    max-width: var(--vf-content-max-width, 1200px);\n-  }\n-\n   .spora-hero {\n     align-items: center;\n     gap: 0.5rem;\n@@ -372,8 +368,7 @@ const projectNavItems = [\n \n \n \n-  .spora-getting-started,\n-  .spora-citation-section {\n+  .spora-getting-started {\n     padding-block: 2.5rem;\n   }\n \n@@ -408,10 +403,6 @@ const projectNavItems = [\n     text-align: left;\n   }\n \n-  .spora-citation-section {\n-    background: #f8fafc;\n-  }\n-\n   .spora-citation-box {\n     position: relative;\n     max-width: 44rem;\n@@ -443,22 +434,6 @@ const projectNavItems = [\n     font: 600 0.85rem/1 var(--spora-mono);\n   }\n \n-  .spora-brand {\n-    display: inline-flex;\n-    align-items: center;\n-    gap: 0.2rem;\n-    color: var(--spora-ink);\n-    font: 800 1.35rem/1 var(--spora-mono);\n-    letter-spacing: 0.02em;\n-    text-decoration: none;\n-    text-transform: lowercase;\n-    white-space: nowrap;\n-  }\n-\n-  .spora-brand span {\n-    color: var(--spora-accent);\n-  }\n-\n   .spora-stats {\n     display: grid;\n     grid-template-columns: repeat(4, minmax(0, 1fr));\n@@ -612,15 +587,10 @@ const projectNavItems = [\n       gap: 1rem;\n     }\n \n-    .spora-getting-started,\n-    .spora-citation-section {\n+    .spora-getting-started {\n       padding-block: 1.75rem;\n     }\n \n-    .spora-step-grid {\n-      grid-template-columns: minmax(0, 1fr);\n-    }\n-\n     .spora-step-card {\n       min-height: auto;\n       padding: 1.25rem;"
+    }
+  ]
+}
