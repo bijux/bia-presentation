@@ -1,0 +1,347 @@
+{
+  "metadata": {
+    "baseRefOid": "89b5b71fa4e821bcdeef55e8469d7aecef3dec44",
+    "body": "Add mandatory OWL 2 DL profile, consistency and named-class satisfiability checks to pytest using JDK 17 and checksum-pinned OWLAPI/HermiT tooling.\n\n- Reject malformed or dropped RDF, unsupported imports, tool failures and timeouts; retain input hashes and diagnostics.\n- Correct vocabulary references, subclass predicates and literal identifier ranges.\n- Replace inverse-functional datatype declarations with ORCID/ROR OWL keys. These infer identity between named individuals, not submission uniqueness, and need ontology-owner review.\n- Include PR #17\u2019s compressed Schema.org response fix.\n\nVerified locally: 83 tests pass on Python 3.13 and 3.14 with JDK 17. Package builds, workflow validation, lint and lock checks pass. Runtime Python code and dependency declarations are unchanged.\n\nScope is BIA\u2019s local axioms plus explicit external declarations. Full external-ontology semantics and scientific correctness are not certified; unsupported engine values fail explicitly. Remote CI and Linux/Windows execution remain unverified.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "commits": [
+      {
+        "authoredDate": "2026-10-14T22:31:07Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-14T22:31:07Z",
+        "messageBody": "",
+        "messageHeadline": "fix(ontology): correct vocabulary and literal identifier axioms",
+        "oid": "18860d885b665a743a2bb0216aa111ca59df525d"
+      },
+      {
+        "authoredDate": "2026-10-14T22:31:19Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-14T22:31:19Z",
+        "messageBody": "",
+        "messageHeadline": "test(ontology): enforce parsing and HermiT checks",
+        "oid": "31541b3559ec8aecb051432d175c230c23b88514"
+      },
+      {
+        "authoredDate": "2026-10-15T11:04:04Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-15T11:04:04Z",
+        "messageBody": "",
+        "messageHeadline": "test(ontology): handle compressed schema.org responses",
+        "oid": "5a1bab766a5164d6619bff558de6e29d148205c6"
+      },
+      {
+        "authoredDate": "2026-10-15T11:16:26Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-15T11:16:26Z",
+        "messageBody": "",
+        "messageHeadline": "test(ontology): verify source preservation with LF and CRLF",
+        "oid": "6faa0862a1d0afb1654a17f58558f6115f246ff6"
+      },
+      {
+        "authoredDate": "2026-10-22T23:29:34Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-22T23:29:34Z",
+        "messageBody": "Merge ac6f50b from origin/main. Keep the existing ontology test fixes and use main\u2019s artifacts ignore entry.",
+        "messageHeadline": "merge(main): resolve ontology test conflicts",
+        "oid": "2ee189f1c1dc6de6753fedc85a5d8a505638f9aa"
+      },
+      {
+        "authoredDate": "2026-10-22T23:29:51Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-23T00:00:34Z",
+        "messageBody": "Run Java once against captured inputs, remove redundant reporting and identity keys, and separate checker regressions from ontology tests. Verify external declarations against their source vocabularies.\n\nVerified: 66 tests pass on Python 3.13 and 3.14 with JDK 17; lint, formatting, workflow, lock and package checks pass.",
+        "messageHeadline": "test(ontology): simplify checks and address review",
+        "oid": "0c82a85ddac3d8aab4e001ca78d5bb1688c4157a"
+      },
+      {
+        "authoredDate": "2026-10-23T16:05:43Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-23T16:05:43Z",
+        "messageBody": "",
+        "messageHeadline": "merge(main): reconcile ontology checks with term removals",
+        "oid": "df3e50e198174fe10131601b1f61c9a5eb00539a"
+      },
+      {
+        "authoredDate": "2026-11-04T11:09:39Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-11-04T11:09:39Z",
+        "messageBody": "",
+        "messageHeadline": "fix(ontology): clarify inputs and require both Java reports",
+        "oid": "c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f"
+      }
+    ],
+    "files": [
+      {
+        "path": ".github/workflows/pytest.yaml",
+        "additions": 26,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "README.md",
+        "additions": 22,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "scripts/ontology/CheckOntology.java",
+        "additions": 109,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "scripts/ontology/check_ontology.py",
+        "additions": 371,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "src/bia_ro_crate/models/linked_data/bia_ontology.ttl",
+        "additions": 4,
+        "deletions": 4,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/ontology/external-declarations.ttl",
+        "additions": 22,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "test/test_check_ontology.py",
+        "additions": 389,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "test/test_ontology.py",
+        "additions": 66,
+        "deletions": 21,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+    "mergeCommit": {
+      "oid": "cda44ee8e9340137b409614294e0bba227bce008"
+    },
+    "mergedAt": "2026-11-05T11:47:49Z",
+    "number": 21,
+    "state": "MERGED",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-05T11:29:13Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42019123299/job/127217124272",
+        "name": "test (ubuntu-22.04, 3.13)",
+        "startedAt": "2026-11-05T11:27:38Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-05T11:29:19Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42019123299/job/127217124838",
+        "name": "test (ubuntu-22.04, 3.14)",
+        "startedAt": "2026-11-05T11:27:38Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-05T11:29:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42019123299/job/127217124496",
+        "name": "test (macos-latest, 3.13)",
+        "startedAt": "2026-11-05T11:27:38Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-05T11:29:14Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42019123299/job/127217124674",
+        "name": "test (macos-latest, 3.14)",
+        "startedAt": "2026-11-05T11:27:43Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-05T11:29:41Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42019123299/job/127217124586",
+        "name": "test (windows-latest, 3.13)",
+        "startedAt": "2026-11-05T11:27:37Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-11-05T11:30:04Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/42019123299/job/127217124610",
+        "name": "test (windows-latest, 3.14)",
+        "startedAt": "2026-11-05T11:27:38Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ],
+    "title": "test(ontology): enforce OWL profile and consistency checks",
+    "url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/21"
+  },
+  "files": [
+    {
+      "sha": "a111fe6224cd9a029a44c96fabdab22f9f8626c3",
+      "filename": ".github/workflows/pytest.yaml",
+      "status": "modified",
+      "additions": 26,
+      "deletions": 1,
+      "changes": 27,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/.github%2Fworkflows%2Fpytest.yaml",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/.github%2Fworkflows%2Fpytest.yaml",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/.github%2Fworkflows%2Fpytest.yaml?ref=c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "patch": "@@ -8,6 +8,7 @@ on:\n \n jobs:\n   test:\n+    timeout-minutes: 15\n     strategy:\n       fail-fast: false\n       matrix:\n@@ -35,8 +36,32 @@ jobs:\n         - name: Install dependencies\n           run: poetry install\n \n+        - uses: actions/setup-java@v4\n+          with:\n+            distribution: temurin\n+            java-version: \"17\"\n+\n+        - uses: actions/cache@v4\n+          with:\n+            path: artifacts/ontology-consistency/tools/robot.jar\n+            key: robot-${{ hashFiles('scripts/ontology/check_ontology.py', 'scripts/ontology/CheckOntology.java') }}\n+\n+        - name: Install pinned ontology reasoner\n+          run: poetry run python scripts/ontology/check_ontology.py --install\n+\n         - name: Run tests\n+          env:\n+            PYTEST_DEBUG_TEMPROOT: ${{ github.workspace }}/artifacts\n           run: poetry run pytest\n \n         - name: Build package\n-          run: poetry build\n\\ No newline at end of file\n+          run: poetry build\n+\n+        - name: Retain ontology diagnostics on failure\n+          if: failure()\n+          uses: actions/upload-artifact@v4\n+          with:\n+            name: ontology-${{ matrix.os }}-python-${{ matrix.python-version }}\n+            path: artifacts/ontology-consistency/ontology-*/\n+            if-no-files-found: ignore\n+            retention-days: 7"
+    },
+    {
+      "sha": "de07b2386c1281ff7b73a3b0fb513a2ec8337208",
+      "filename": "README.md",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 0,
+      "changes": 22,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/README.md",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/README.md",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/README.md?ref=c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "patch": "@@ -41,6 +41,28 @@ Then run the CLI from the Poetry environment:\n poetry run bia-ro-crate validate <path to the directory root of the RO-Crate>\n ```\n \n+## Development tests\n+\n+Install JDK 17 or newer separately (`PATH` or `JAVA_HOME`), then download the\n+pinned ROBOT JAR containing OWLAPI and HermiT:\n+\n+```sh\n+poetry run python scripts/ontology/check_ontology.py --install\n+poetry run pytest\n+```\n+\n+Run `poetry run python scripts/ontology/check_ontology.py` for the ontology alone.\n+Python prepares inputs; Java checks literals, the OWL 2 DL profile, consistency\n+and named-class satisfiability. Only BIA's local axioms are reasoned over; external\n+terms receive declarations checked against their source vocabularies by pytest.\n+Imports are rejected. Per-run input copies, `inputs.sha256` and diagnostics are\n+saved under `artifacts/ontology-consistency/`: `ontology-bundled-*` for the BIA\n+ontology and `ontology-custom-*` for custom inputs, including checker regression\n+tests. Each successful run produces `profile.txt` for OWL 2 DL profile checks and\n+`reason.txt` for consistency and named-class satisfiability. Failed runs may stop\n+before writing both reports; inspect `java.log` for Java failures.\n+This does not validate submission data or establish general OWL support.\n+\n ## RO-Crate\n \n RO-Crate is a community supported standard to packaging research objects (RO) with their metadata."
+    },
+    {
+      "sha": "c042a446822c6a299641802ae464ad5f38d8f08d",
+      "filename": "scripts/ontology/CheckOntology.java",
+      "status": "added",
+      "additions": 109,
+      "deletions": 0,
+      "changes": 109,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/scripts%2Fontology%2FCheckOntology.java",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/scripts%2Fontology%2FCheckOntology.java",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/scripts%2Fontology%2FCheckOntology.java?ref=c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "patch": "@@ -0,0 +1,109 @@\n+import java.io.InputStream;\n+import java.nio.file.Files;\n+import java.nio.file.Path;\n+import java.util.Set;\n+\n+import org.eclipse.rdf4j.rio.RDFFormat;\n+import org.eclipse.rdf4j.rio.RDFParser;\n+import org.eclipse.rdf4j.rio.Rio;\n+import org.eclipse.rdf4j.rio.helpers.BasicParserSettings;\n+import org.semanticweb.HermiT.ReasonerFactory;\n+import org.semanticweb.owlapi.apibinding.OWLManager;\n+import org.semanticweb.owlapi.formats.RioRDFDocumentFormat;\n+import org.semanticweb.owlapi.formats.RioTurtleDocumentFormat;\n+import org.semanticweb.owlapi.formats.RioTurtleDocumentFormatFactory;\n+import org.semanticweb.owlapi.formats.TurtleDocumentFormat;\n+import org.semanticweb.owlapi.io.FileDocumentSource;\n+import org.semanticweb.owlapi.io.OWLParser;\n+import org.semanticweb.owlapi.io.RDFParserMetaData;\n+import org.semanticweb.owlapi.io.RDFResourceParseError;\n+import org.semanticweb.owlapi.model.OWLOntology;\n+import org.semanticweb.owlapi.model.OWLOntologyLoaderConfiguration;\n+import org.semanticweb.owlapi.model.OWLOntologyManager;\n+import org.semanticweb.owlapi.profiles.OWL2DLProfile;\n+import org.semanticweb.owlapi.profiles.OWLProfileReport;\n+import org.semanticweb.owlapi.reasoner.OWLReasoner;\n+import org.semanticweb.owlapi.rio.RioParserImpl;\n+import org.semanticweb.owlapi.rio.RioTurtleParserFactory;\n+\n+/**\n+ * Validate the combined input.ttl prepared by check_ontology.py after its RDF checks.\n+ * Write profile.txt with OWL 2 DL profile violations (or profile success), then\n+ * reason.txt on successful consistency and named-class satisfiability checks.\n+ * Earlier failures can leave one or both reports absent; details go to java.log.\n+ */\n+final class CheckOntology {\n+    public static void main(String[] args) throws Exception {\n+        Path input = Path.of(args[0]);\n+        Path output = Path.of(args[1]);\n+        RDFParser parser = Rio.createParser(RDFFormat.TURTLE);\n+        parser.getParserConfig().set(BasicParserSettings.VERIFY_DATATYPE_VALUES, true);\n+        parser.getParserConfig().set(BasicParserSettings.VERIFY_LANGUAGE_TAGS, true);\n+        parser.getParserConfig().set(BasicParserSettings.NORMALIZE_DATATYPE_VALUES, false);\n+        try (InputStream stream = Files.newInputStream(input)) {\n+            parser.parse(stream, input.toUri().toString());\n+        }\n+        System.out.println(\"Raw Turtle literal validation passed.\");\n+        OWLOntologyManager manager = OWLManager.createOWLOntologyManager();\n+        // A parse error must stop loading, not become a fresh error class.\n+        manager.setOntologyParsers(Set.of(new RioTurtleParserFactory() {\n+            @Override\n+            public OWLParser createParser() {\n+                return new RioParserImpl(new RioTurtleDocumentFormatFactory() {\n+                    @Override\n+                    public RioRDFDocumentFormat createFormat() {\n+                        return new CheckedTurtleFormat();\n+                    }\n+                });\n+            }\n+        }));\n+        // check_ontology.py rejects owl:imports before invoking this worker.\n+        // Replace ontology IRI lookup mappings with one that throws, so OWLAPI\n+        // cannot resolve imports to local files or remote documents.\n+        manager.clearIRIMappers();\n+        manager.addIRIMapper(iri -> {\n+            throw new IllegalArgumentException(\"Unpinned import: \" + iri);\n+        });\n+        // OWLAPI's strict RDF mode rejects valid anonymous restrictions. Inspect\n+        // dropped triples explicitly instead, and never repair property punning.\n+        OWLOntologyLoaderConfiguration config = new OWLOntologyLoaderConfiguration()\n+            .setStrict(false).setRepairIllegalPunnings(false);\n+        OWLOntology ontology = manager.loadOntologyFromOntologyDocument(\n+            new FileDocumentSource(input.toFile(), new TurtleDocumentFormat()), config);\n+        Object metadata = manager.getOntologyFormat(ontology).getOntologyLoaderMetaData();\n+        if (!(metadata instanceof RDFParserMetaData rdf)) {\n+            throw new IllegalStateException(\"Missing RDF parser evidence\");\n+        }\n+        if (!rdf.getUnparsedTriples().isEmpty()) {\n+            throw new IllegalArgumentException(\n+                \"Triples could not be parsed: \" + rdf.getUnparsedTriples());\n+        }\n+        OWLProfileReport profile = new OWL2DLProfile().checkOntology(ontology);\n+        Files.writeString(output.resolve(\"profile.txt\"), profile.toString());\n+        if (!profile.isInProfile()) {\n+            throw new IllegalArgumentException(\"OWL 2 DL profile violations: \" + profile);\n+        }\n+        OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);\n+        try {\n+            if (!reasoner.isConsistent()) {\n+                throw new IllegalArgumentException(\"Ontology is inconsistent\");\n+            }\n+            var unsatisfiable = reasoner.getUnsatisfiableClasses().getEntitiesMinusBottom();\n+            if (!unsatisfiable.isEmpty()) {\n+                throw new IllegalArgumentException(\"Unsatisfiable named classes: \" + unsatisfiable);\n+            }\n+            Files.writeString(output.resolve(\"reason.txt\"),\n+                \"HermiT: consistent; no unsatisfiable named classes.\\n\");\n+        } finally {\n+            reasoner.dispose();\n+        }\n+    }\n+\n+    private static final class CheckedTurtleFormat extends RioTurtleDocumentFormat {\n+        @Override\n+        public void addError(RDFResourceParseError error) {\n+            throw new IllegalArgumentException(\n+                \"OWL parsing error: \" + error.getMainNodeTriples());\n+        }\n+    }\n+}"
+    },
+    {
+      "sha": "f7f0dfcbf55bdbdc9723308abff30b461ed0ae54",
+      "filename": "scripts/ontology/check_ontology.py",
+      "status": "added",
+      "additions": 371,
+      "deletions": 0,
+      "changes": 371,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/scripts%2Fontology%2Fcheck_ontology.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/scripts%2Fontology%2Fcheck_ontology.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/scripts%2Fontology%2Fcheck_ontology.py?ref=c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "patch": "@@ -0,0 +1,371 @@\n+\"\"\"Check BIA's local OWL axioms with pinned ROBOT/OWLAPI and HermiT.\"\"\"\n+\n+import argparse\n+import hashlib\n+import os\n+import shutil\n+import subprocess\n+import tempfile\n+import time\n+import urllib.request\n+from dataclasses import dataclass\n+from pathlib import Path\n+\n+from rdflib import Graph, Literal, URIRef\n+from rdflib.namespace import OWL, RDF, XSD\n+\n+ROOT = Path(__file__).resolve().parents[2]\n+ARTIFACTS = ROOT / \"artifacts\" / \"ontology-consistency\"\n+ONTOLOGY = ROOT / \"src/bia_ro_crate/models/linked_data/bia_ontology.ttl\"\n+DECLARATIONS = ROOT / \"test/ontology/external-declarations.ttl\"\n+ROBOT_VERSION = \"1.9.11\"\n+ROBOT_SHA256 = \"53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26\"\n+ROBOT_JAR = ARTIFACTS / \"tools\" / \"robot.jar\"\n+JAVA_CHECK = Path(__file__).resolve().with_name(\"CheckOntology.java\")\n+MAX_INPUT_BYTES = 16 * 1024 * 1024\n+MAX_DOWNLOAD_BYTES = 128 * 1024 * 1024\n+JAVA_BUDGET_SECONDS = 60\n+\n+\n+LIST_PROPERTIES = {\n+    OWL[name]\n+    for name in (\n+        \"intersectionOf\",\n+        \"unionOf\",\n+        \"oneOf\",\n+        \"members\",\n+        \"distinctMembers\",\n+        \"propertyChainAxiom\",\n+        \"hasKey\",\n+        \"withRestrictions\",\n+        \"onProperties\",\n+    )\n+}\n+\n+RESTRICTION_OPERATORS = {\n+    OWL[name]\n+    for name in (\n+        \"someValuesFrom\",\n+        \"allValuesFrom\",\n+        \"hasValue\",\n+        \"hasSelf\",\n+        \"cardinality\",\n+        \"minCardinality\",\n+        \"maxCardinality\",\n+        \"qualifiedCardinality\",\n+        \"minQualifiedCardinality\",\n+        \"maxQualifiedCardinality\",\n+    )\n+}\n+\n+\n+def read_regular_file(path: Path, limit: int = MAX_INPUT_BYTES) -> bytes:\n+    \"\"\"Bound local inputs and refuse non-files before opening pipes/devices.\"\"\"\n+    if not path.is_file():\n+        raise ValueError(f\"Expected a regular file: {path}\")\n+    with path.open(\"rb\") as stream:\n+        data = stream.read(limit + 1)\n+    if len(data) > limit:\n+        raise ValueError(f\"Input exceeds {limit} bytes: {path}\")\n+    return data\n+\n+\n+def check_rdf_structure(graph: Graph) -> None:\n+    \"\"\"Check RDF expressions that OWLAPI could otherwise drop or misinterpret.\n+\n+    These prechecks protect the conversion to OWL; Java performs literal,\n+    profile and reasoning checks. See the OWL 2 RDF parsing rules:\n+    https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_Expressions\n+    \"\"\"\n+    _check_single_valued_expressions(graph)\n+    _check_restrictions(graph)\n+    _check_rdf_lists(graph)\n+\n+\n+def _check_single_valued_expressions(graph: Graph) -> None:\n+    \"\"\"Reject multiple fillers where the OWL mapping expects one.\"\"\"\n+    single_values = (\n+        RESTRICTION_OPERATORS\n+        | {\n+            OWL[name]\n+            for name in (\n+                \"onProperty\",\n+                \"onClass\",\n+                \"onDataRange\",\n+                \"onDatatype\",\n+                \"complementOf\",\n+                \"datatypeComplementOf\",\n+                \"annotatedSource\",\n+                \"annotatedProperty\",\n+                \"annotatedTarget\",\n+            )\n+        }\n+        | (LIST_PROPERTIES - {OWL.hasKey, OWL.propertyChainAxiom})\n+    )\n+    for predicate in single_values:\n+        for subject in graph.subjects(predicate, unique=True):\n+            if len(list(graph.objects(subject, predicate))) != 1:\n+                raise ValueError(\n+                    f\"OWL expression requires one value: {subject} {predicate}\"\n+                )\n+\n+\n+def _check_restrictions(graph: Graph) -> None:\n+    \"\"\"Check restriction operators and values supported by the pinned engine.\"\"\"\n+    restrictions = set(graph.subjects(RDF.type, OWL.Restriction))\n+    restrictions.update(s for p in RESTRICTION_OPERATORS for s in graph.subjects(p))\n+    for node in restrictions:\n+        operators = [p for p in RESTRICTION_OPERATORS if (node, p, None) in graph]\n+        if len(operators) != 1:\n+            raise ValueError(f\"Expected one restriction operator: {node}\")\n+        operator = operators[0]\n+        value = graph.value(node, operator)\n+        if operator == OWL.hasSelf and (\n+            not isinstance(value, Literal)\n+            or value.datatype != XSD.boolean\n+            or value.value is not True\n+        ):\n+            raise ValueError(f\"owl:hasSelf requires boolean true: {node}\")\n+        if str(operator).endswith((\"Cardinality\", \"#cardinality\")):\n+            if (\n+                not isinstance(value, Literal)\n+                or value.datatype != XSD.nonNegativeInteger\n+                or type(value.value) is not int\n+                or value.value < 0\n+            ):\n+                raise ValueError(\n+                    f\"OWL cardinality requires a non-negative integer: {node}\"\n+                )\n+            # OWLAPI stores cardinalities in Java int; overflow can become zero.\n+            if value.value > 2**31 - 1:\n+                raise ValueError(\n+                    f\"Cardinality exceeds OWLAPI's supported integer range: {node}\"\n+                )\n+\n+\n+def _check_rdf_lists(graph: Graph) -> None:\n+    \"\"\"Require complete, terminating lists while allowing shared tails.\"\"\"\n+    nodes = set(graph.subjects(RDF.first)) | set(graph.subjects(RDF.rest))\n+    links = {}\n+    for node in nodes:\n+        first, rest = list(graph.objects(node, RDF.first)), list(\n+            graph.objects(node, RDF.rest)\n+        )\n+        if node == RDF.nil or len(first) != 1 or len(rest) != 1:\n+            raise ValueError(f\"Malformed RDF list cell: {node}\")\n+        links[node] = rest[0]\n+    for predicate in LIST_PROPERTIES:\n+        for head in graph.objects(None, predicate):\n+            if head != RDF.nil and head not in links:\n+                raise ValueError(f\"Malformed RDF list head: {head}\")\n+    complete = set()\n+    for head in links:\n+        path, node = set(), head\n+        while node != RDF.nil and node not in complete:\n+            if node in path or node not in links:\n+                raise ValueError(f\"Malformed RDF list tail or cycle: {node}\")\n+            path.add(node)\n+            node = links[node]\n+        complete.update(path)\n+\n+\n+@dataclass(frozen=True)\n+class CapturedTurtle:\n+    \"\"\"Captured Turtle bytes and the original path used to resolve relative IRIs.\"\"\"\n+\n+    path: Path\n+    data: bytes\n+\n+\n+def combine_ontology_and_declarations(\n+    ontology: CapturedTurtle, external_declarations: CapturedTurtle\n+) -> str:\n+    \"\"\"Validate and combine captured ontology/declarations for input.ttl.\n+\n+    Only these two RDF inputs are combined; the Java worker is captured separately.\n+    Preserve original literal spellings and resolve IRIs against the source paths.\n+    \"\"\"\n+    path = ontology.path.absolute()\n+    source = ontology.data.decode(\"utf-8-sig\")\n+    declarations = external_declarations.data.decode(\"utf-8-sig\")\n+    graph = Graph().parse(data=source, publicID=path.as_uri(), format=\"turtle\")\n+    external = Graph().parse(\n+        data=declarations,\n+        publicID=external_declarations.path.absolute().as_uri(),\n+        format=\"turtle\",\n+    )\n+\n+    ontologies = set(graph.subjects(RDF.type, OWL.Ontology))\n+    if len(ontologies) != 1 or not all(isinstance(o, URIRef) for o in ontologies):\n+        raise ValueError(\"Input must declare exactly one named OWL ontology\")\n+    entities = {\n+        OWL.Class,\n+        OWL.ObjectProperty,\n+        OWL.DatatypeProperty,\n+        OWL.AnnotationProperty,\n+    }\n+    if not any(kind in entities for kind in graph.objects(None, RDF.type)):\n+        raise ValueError(\"Input must contain ontology entity declarations\")\n+    if any(graph.triples((None, OWL.imports, None))):\n+        raise ValueError(\"OWL imports require a pinned local import policy\")\n+    for subject, predicate, kind in external:\n+        if (\n+            not isinstance(subject, URIRef)\n+            or str(subject).startswith(\"http://bia/\")\n+            or predicate != RDF.type\n+            or kind not in entities\n+        ):\n+            raise ValueError(\n+                \"External vocabulary may contain only external declarations\"\n+            )\n+\n+    check_rdf_structure(graph)\n+    # Do not reserialise the source: RDFLib can normalise typed literals before\n+    # Java checks their original spelling. Full-IRI support triples also keep\n+    # source @base/@prefix directives from changing external declarations.\n+    declarations = \"\\n\".join(sorted(external.serialize(format=\"nt\").splitlines()))\n+    return f\"@base <{path.as_uri()}> .\\n{source}\\n{declarations}\\n\"\n+\n+\n+def verify_robot(path: Path) -> None:\n+    \"\"\"Verify downloaded/cached executable bytes match the pinned ROBOT release.\"\"\"\n+    if not path.is_file() or path.stat().st_size > MAX_DOWNLOAD_BYTES:\n+        raise ValueError(f\"Expected a bounded regular JAR file: {path}\")\n+    with path.open(\"rb\") as stream:\n+        digest = hashlib.file_digest(stream, \"sha256\").hexdigest()\n+    if digest != ROBOT_SHA256:\n+        raise ValueError(f\"ROBOT {ROBOT_VERSION} checksum mismatch: {path}\")\n+\n+\n+def install_robot() -> None:\n+    \"\"\"Download the release once; publish it only after checksum verification.\"\"\"\n+    if ROBOT_JAR.exists():\n+        verify_robot(ROBOT_JAR)\n+        return\n+    ROBOT_JAR.parent.mkdir(parents=True, exist_ok=True)\n+    url = (\n+        \"https://github.com/ontodev/robot/releases/download/\"\n+        f\"v{ROBOT_VERSION}/robot.jar\"\n+    )\n+    with tempfile.TemporaryDirectory(dir=ROBOT_JAR.parent) as directory:\n+        download = Path(directory) / \"robot.jar\"\n+        deadline = time.monotonic() + 120\n+        with urllib.request.urlopen(url, timeout=30) as response:\n+            with download.open(\"wb\") as stream:\n+                total = 0\n+                # A single buffered read returns available bytes; read(n) could\n+                # wait indefinitely for n bytes from a slowly trickling peer.\n+                while chunk := response.read1(1024 * 1024):\n+                    total += len(chunk)\n+                    if total > MAX_DOWNLOAD_BYTES or time.monotonic() > deadline:\n+                        raise ValueError(\"ROBOT download exceeded its size/time budget\")\n+                    stream.write(chunk)\n+        verify_robot(download)\n+        download.replace(ROBOT_JAR)\n+\n+\n+def check_ontology(path: Path) -> None:\n+    \"\"\"Reject imports, parse loss and profile violations before DL reasoning.\n+\n+    External vocabulary receives declarations only. Its full semantics are not\n+    included; new imports require an explicit, pinned local import policy.\n+    \"\"\"\n+    ARTIFACTS.mkdir(parents=True, exist_ok=True)\n+    prefix = \"ontology-bundled-\" if path.resolve() == ONTOLOGY else \"ontology-custom-\"\n+    output = Path(tempfile.mkdtemp(prefix=prefix, dir=ARTIFACTS))\n+    print(f\"Ontology reports: {output}\", flush=True)\n+    verify_robot(ROBOT_JAR)\n+    executable = \"java.exe\" if os.name == \"nt\" else \"java\"\n+    java_home = os.environ.get(\"JAVA_HOME\")\n+    java = (\n+        str(Path(java_home) / \"bin\" / executable)\n+        if java_home\n+        else shutil.which(executable)\n+    )\n+    if not java or not Path(java).is_file():\n+        raise RuntimeError(\"JDK 17 or newer is required for the ontology check\")\n+    java = str(Path(java).resolve())\n+    inputs = {}\n+    # Identify captured inputs, including when RDF validation fails.\n+    with (output / \"inputs.sha256\").open(\"w\", encoding=\"utf-8\", newline=\"\\n\") as hashes:\n+        for input_path, name in (\n+            (path.absolute(), \"source.ttl\"),\n+            (DECLARATIONS, \"external-declarations.ttl\"),\n+            (JAVA_CHECK, \"CheckOntology.java\"),\n+        ):\n+            data = read_regular_file(input_path)\n+            inputs[input_path] = data\n+            (output / name).write_bytes(data)\n+            hashes.write(f\"{hashlib.sha256(data).hexdigest()}  {name}\\n\")\n+        snapshot = output / \"input.ttl\"\n+        snapshot.write_text(\n+            combine_ontology_and_declarations(\n+                CapturedTurtle(path.absolute(), inputs[path.absolute()]),\n+                CapturedTurtle(DECLARATIONS, inputs[DECLARATIONS]),\n+            ),\n+            encoding=\"utf-8\",\n+            newline=\"\",\n+        )\n+        hashes.write(\n+            f\"{hashlib.sha256(snapshot.read_bytes()).hexdigest()}  input.ttl\\n\"\n+        )\n+    # Execute the captured worker and RDF, even if the working tree changes.\n+    command = [\n+        java,\n+        \"-Xmx1G\",\n+        \"-Dfile.encoding=UTF-8\",\n+        \"--class-path\",\n+        str(ROBOT_JAR),\n+        \"--source\",\n+        \"17\",\n+        str(output / \"CheckOntology.java\"),\n+        str(snapshot),\n+        str(output),\n+    ]\n+    environment = os.environ.copy()\n+    for key in (\n+        \"JAVA_TOOL_OPTIONS\",\n+        \"JDK_JAVA_OPTIONS\",\n+        \"_JAVA_OPTIONS\",\n+    ):\n+        environment.pop(key, None)\n+    log_path = output / \"java.log\"\n+    with log_path.open(\"w\", encoding=\"utf-8\") as log:\n+        result = subprocess.run(\n+            command,\n+            stdout=log,\n+            stderr=subprocess.STDOUT,\n+            timeout=JAVA_BUDGET_SECONDS,\n+            check=False,\n+            cwd=output,\n+            stdin=subprocess.DEVNULL,\n+            env=environment,\n+        )\n+    if result.returncode != 0:\n+        raise RuntimeError(\n+            f\"Ontology check failed (exit {result.returncode}):\\n\"\n+            + log_path.read_text(encoding=\"utf-8\")\n+        )\n+    check_java_wrote_reports(output)\n+    print(\"OWL 2 DL profile, consistency and named-class satisfiability passed.\")\n+\n+\n+def check_java_wrote_reports(output: Path) -> None:\n+    \"\"\"Require both non-empty reports before accepting a successful Java exit.\"\"\"\n+    for name in (\"profile.txt\", \"reason.txt\"):\n+        report = output / name\n+        if not report.is_file() or not report.stat().st_size:\n+            raise RuntimeError(f\"Java returned zero without a non-empty {name}\")\n+\n+\n+if __name__ == \"__main__\":\n+    parser = argparse.ArgumentParser(description=__doc__)\n+    parser.add_argument(\n+        \"--install\", action=\"store_true\", help=\"install pinned ROBOT only\"\n+    )\n+    parser.add_argument(\"--input\", type=Path, default=ONTOLOGY)\n+    args = parser.parse_args()\n+    if args.install:\n+        install_robot()\n+    else:\n+        check_ontology(args.input)"
+    },
+    {
+      "sha": "ca3cca264b191a09b67a8a5754f0e428ad1b67be",
+      "filename": "src/bia_ro_crate/models/linked_data/bia_ontology.ttl",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 4,
+      "changes": 8,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fbia_ontology.ttl",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fbia_ontology.ttl",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fbia_ontology.ttl?ref=c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "patch": "@@ -40,8 +40,8 @@ bia:accessionId a owl:DatatypeProperty;\n     rdfs:label \"accession id\"@en ;\n     rdfs:comment \n         \"\"\"A string uniquely identifying an addition of a (new) item to the database in which it is stored. \n-        This property should be expected to be of type owl:InverseFunctionalProperty in the context of the database of the item (only).\n-        E.g. S-BIAD1234 uniquiely identifies a study in the BioImage Archive, but might be appear as the accessionId of an unrelated item in a different database.\"\"\"@en ;\n+        An identity key using this property must be scoped to the database of the item.\n+        E.g. S-BIAD1234 uniquely identifies a study in the BioImage Archive, but might be the accessionId of an unrelated item in a different database.\"\"\"@en ;\n     rdfs:subPropertyOf dc:identifier ;\n     rdfs:range xsd:string .\n \n@@ -121,7 +121,7 @@ bia:Contributor a owl:Class ;\n bia:website a owl:DatatypeProperty ;\n     rdfs:label \"website\"@en ;\n     rdfs:comment \"A link to a website which holds information about the subject.\"@en ;\n-    rdfs:range schema:URL .\n+    rdfs:range xsd:string .\n \n bia:role a owl:DatatypeProperty ;\n     rdfs:label \"role\"@en ;\n@@ -662,4 +662,4 @@ bia:tIndex a owl:DatatypeProperty ;\n bia:cIndex a owl:DatatypeProperty ;\n     rdfs:label \"c index\"@en ;\n     rdfs:comment \"The channel position index of a file within an image array.\"@en ;\n-    rdfs:range xsd:integer .\n\\ No newline at end of file\n+    rdfs:range xsd:integer ."
+    },
+    {
+      "sha": "e2db15015753d32db841eaf5a5b1a175d7771a8d",
+      "filename": "test/ontology/external-declarations.ttl",
+      "status": "added",
+      "additions": 22,
+      "deletions": 0,
+      "changes": 22,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/test%2Fontology%2Fexternal-declarations.ttl",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/test%2Fontology%2Fexternal-declarations.ttl",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Fontology%2Fexternal-declarations.ttl?ref=c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "patch": "@@ -0,0 +1,22 @@\n+@prefix owl: <http://www.w3.org/2002/07/owl#> .\n+@prefix schema: <http://schema.org/> .\n+\n+# Declarations for the external vocabulary used by BIA's axioms, not imports\n+# of those vocabularies' semantics. test_ontology.py checks that these IRIs\n+# exist as classes/properties in their source vocabularies.\n+schema:Action a owl:Class .\n+schema:CreativeWork a owl:Class .\n+schema:FundingScheme a owl:Class .\n+schema:Grant a owl:Class .\n+schema:MediaObject a owl:Class .\n+schema:Organization a owl:Class .\n+schema:Person a owl:Class .\n+<http://purl.obolibrary.org/obo/IAO_0000030> a owl:Class .\n+<http://www.w3.org/ns/csvw#Table> a owl:Class .\n+\n+schema:name a owl:AnnotationProperty .\n+schema:citation a owl:ObjectProperty .\n+schema:result a owl:ObjectProperty .\n+schema:contentSize a owl:DatatypeProperty .\n+schema:description a owl:DatatypeProperty .\n+<http://purl.org/dc/terms/identifier> a owl:DatatypeProperty ."
+    },
+    {
+      "sha": "e6423af96a2c7b078c075afc42d51a9a1a0937d9",
+      "filename": "test/test_check_ontology.py",
+      "status": "added",
+      "additions": 389,
+      "deletions": 0,
+      "changes": 389,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/test%2Ftest_check_ontology.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/test%2Ftest_check_ontology.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Ftest_check_ontology.py?ref=c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "patch": "@@ -0,0 +1,389 @@\n+\"\"\"Regression tests for the Python checker and its Java/OWLAPI/HermiT worker.\n+\n+The bundled ontology itself is checked in test_ontology.py.\n+\"\"\"\n+\n+import hashlib\n+import importlib.util\n+import io\n+import subprocess\n+import sys\n+from pathlib import Path\n+\n+import pytest\n+from rdflib import Graph, URIRef\n+from rdflib.namespace import OWL, RDF\n+\n+ROOT = Path(__file__).resolve().parents[1]\n+CHECK = ROOT / \"scripts/ontology/check_ontology.py\"\n+PREFIXES = \"\"\"\n+@prefix : <urn:reasoning-test:> .\n+@prefix owl: <http://www.w3.org/2002/07/owl#> .\n+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n+:ontology a owl:Ontology .\n+:A a owl:Class .\n+:B a owl:Class .\n+\"\"\"\n+\n+\n+def run_check(*arguments):\n+    return subprocess.run(\n+        [sys.executable, str(CHECK), *map(str, arguments)],\n+        cwd=ROOT,\n+        capture_output=True,\n+        text=True,\n+        timeout=150,\n+    )\n+\n+\n+def prepare_input(checker, path):\n+    return checker.combine_ontology_and_declarations(\n+        checker.CapturedTurtle(path, checker.read_regular_file(path)),\n+        checker.CapturedTurtle(\n+            checker.DECLARATIONS, checker.read_regular_file(checker.DECLARATIONS)\n+        ),\n+    )\n+\n+\n+@pytest.mark.parametrize(\n+    (\"axioms\", \"error\"),\n+    [\n+        pytest.param(\n+            \":p a owl:ObjectProperty . :A rdfs:subClassOf [a owl:Restriction; \"\n+            \"owl:onProperty :p; owl:someValuesFrom :B] . \"\n+            \":individual a owl:NamedIndividual, :A .\",\n+            None,\n+            id=\"consistent\",\n+        ),\n+        pytest.param(\n+            \":A owl:disjointWith :B . :individual a owl:NamedIndividual, :A, :B .\",\n+            \"inconsistent\",\n+            id=\"inconsistent\",\n+        ),\n+        pytest.param(\n+            \":A rdfs:subClassOf :B ; owl:disjointWith :B .\",\n+            \"unsatisfiable\",\n+            id=\"unsatisfiable-class\",\n+        ),\n+        pytest.param(\n+            \":A owl:subClassOf :B .\", \"could not be parsed\", id=\"unparsed-triple\"\n+        ),\n+        pytest.param(\n+            \"<http://org.semanticweb.owlapi/error#Error1> a owl:Class . \"\n+            \":A rdfs:subClassOf [a owl:Restriction; owl:someValuesFrom :B] .\",\n+            \"owl parsing error\",\n+            id=\"parser-error-class-cannot-hide-malformed-input\",\n+        ),\n+        pytest.param(\n+            \":A rdfs:subClassOf <urn:external:Missing> .\",\n+            \"profile violations\",\n+            id=\"undeclared-external-term\",\n+        ),\n+        pytest.param(\n+            \":property a owl:DatatypeProperty, owl:InverseFunctionalProperty .\",\n+            \"profile violations\",\n+            id=\"inverse-functional-data-property\",\n+        ),\n+        pytest.param(\n+            \":property a owl:DatatypeProperty ; rdfs:range xsd:integer . \"\n+            ':individual a owl:NamedIndividual ; :property \"not an integer\" .',\n+            \"inconsistent\",\n+            id=\"datatype-clash\",\n+        ),\n+        pytest.param(\n+            \":property a owl:DatatypeProperty ; rdfs:range xsd:boolean . \"\n+            ':individual a owl:NamedIndividual ; :property \"not-a-boolean\"^^xsd:boolean .',\n+            \"not a valid value\",\n+            id=\"invalid-boolean-lexical-form\",\n+        ),\n+    ],\n+)\n+def test_checker_detects_reasoning_and_conversion_failures(tmp_path, axioms, error):\n+    ontology = tmp_path / \"ontology.ttl\"\n+    ontology.write_text(PREFIXES + axioms, encoding=\"utf-8\")\n+    result = run_check(\"--input\", ontology)\n+    if error is None:\n+        assert result.returncode == 0, result.stdout + result.stderr\n+    else:\n+        assert result.returncode != 0\n+        assert error in (result.stdout + result.stderr).lower()\n+\n+\n+@pytest.mark.parametrize(\n+    (\"axioms\", \"error\"),\n+    [\n+        pytest.param(\n+            \":p a owl:ObjectProperty . :A rdfs:subClassOf [a owl:Restriction; \"\n+            \"owl:onProperty :p; owl:someValuesFrom :A,:B] .\",\n+            \"requires one value\",\n+            id=\"ambiguous-restriction-filler\",\n+        ),\n+        pytest.param(\n+            \":p a owl:ObjectProperty . :A rdfs:subClassOf [a owl:Restriction; \"\n+            \"owl:onProperty :p; owl:someValuesFrom :A; owl:allValuesFrom :B] .\",\n+            \"one restriction operator\",\n+            id=\"ambiguous-restriction-operator\",\n+        ),\n+        pytest.param(\n+            \":A owl:equivalentClass [a owl:Class; \"\n+            \"owl:unionOf [rdf:first :A; rdf:rest [rdf:first :B]]] .\",\n+            \"malformed rdf list\",\n+            id=\"unterminated-list\",\n+        ),\n+        pytest.param(\n+            \":A owl:equivalentClass [a owl:Class; owl:unionOf _:cycle] . \"\n+            \"_:cycle rdf:first :A; rdf:rest _:cycle .\",\n+            \"malformed rdf list\",\n+            id=\"cyclic-list\",\n+        ),\n+        pytest.param(\n+            \":p a owl:ObjectProperty . :A rdfs:subClassOf [\"\n+            'owl:onProperty :p; owl:hasSelf \"false\"^^xsd:boolean] .',\n+            \"hasself requires boolean true\",\n+            id=\"false-self-restriction\",\n+        ),\n+        pytest.param(\n+            \":p a owl:ObjectProperty, owl:FunctionalProperty . \"\n+            \":individual a owl:NamedIndividual, :A . \"\n+            \":A rdfs:subClassOf [a owl:Restriction; owl:onProperty :p; \"\n+            'owl:minCardinality \"2147483648\"^^xsd:nonNegativeInteger] .',\n+            \"cardinality exceeds owlapi\",\n+            id=\"cardinality-engine-overflow\",\n+        ),\n+        pytest.param(\n+            \":ontology owl:imports <https://example.invalid/not-pinned> .\",\n+            \"imports require a pinned local import policy\",\n+            id=\"uncontrolled-import\",\n+        ),\n+    ],\n+)\n+def test_malformed_rdf_is_rejected_before_java(checker, tmp_path, axioms, error):\n+    ontology = tmp_path / \"ontology.ttl\"\n+    ontology.write_text(PREFIXES + axioms, encoding=\"utf-8\")\n+    with pytest.raises(ValueError, match=f\"(?i){error}\"):\n+        prepare_input(checker, ontology)\n+\n+\n+@pytest.fixture\n+def checker():\n+    spec = importlib.util.spec_from_file_location(\"ontology_check\", CHECK)\n+    module = importlib.util.module_from_spec(spec)\n+    spec.loader.exec_module(module)\n+    return module\n+\n+\n+@pytest.mark.parametrize(\n+    \"source\",\n+    [\n+        pytest.param(\"\", id=\"empty\"),\n+        pytest.param(PREFIXES.split(\":A a owl:Class .\")[0], id=\"header-only\"),\n+        pytest.param(PREFIXES + \":other a owl:Ontology .\", id=\"multiple-ontologies\"),\n+    ],\n+)\n+def test_empty_or_ambiguous_ontology_is_rejected(checker, tmp_path, source):\n+    path = tmp_path / \"ontology.ttl\"\n+    path.write_text(source, encoding=\"utf-8\")\n+    with pytest.raises(\n+        ValueError, match=\"must declare exactly one|entity declarations\"\n+    ):\n+        prepare_input(checker, path)\n+\n+\n+def test_rdf_checks_accept_shared_list_tails_and_supported_restrictions(checker):\n+    \"\"\"Check syntax without making the solver materialise billions of witnesses.\"\"\"\n+    graph = Graph().parse(\n+        data=PREFIXES + \"\"\"\n+:A owl:unionOf _:first . :B owl:unionOf _:second .\n+_:first rdf:first :A; rdf:rest _:tail .\n+_:second rdf:first :B; rdf:rest _:tail .\n+_:tail rdf:first :A; rdf:rest rdf:nil .\n+:role a owl:ObjectProperty .\n+:A rdfs:subClassOf [a owl:Restriction; owl:onProperty :role;\n+    owl:maxCardinality \"2147483647\"^^xsd:nonNegativeInteger] .\n+\"\"\",\n+        format=\"turtle\",\n+    )\n+    checker.check_rdf_structure(graph)\n+\n+\n+@pytest.mark.parametrize(\"newline\", [\"\\n\", \"\\r\\n\"], ids=[\"lf\", \"crlf\"])\n+def test_java_input_preserves_lexical_forms_and_relative_iris(\n+    checker, tmp_path, newline\n+):\n+    path = tmp_path / \"ontology.ttl\"\n+    source = (\n+        PREFIXES + ':p a owl:DatatypeProperty . <individual> :p \"01\"^^xsd:integer .'\n+    )\n+    source_bytes = source.replace(\"\\n\", newline).encode(\"utf-8\")\n+    path.write_bytes(source_bytes)\n+    prepared = prepare_input(checker, path)\n+    assert source_bytes in prepared.encode(\"utf-8\")\n+    merged = Graph().parse(data=prepared, format=\"turtle\")\n+    assert set(merged.subjects(URIRef(\"urn:reasoning-test:p\"), None)) == {\n+        URIRef((tmp_path / \"individual\").as_uri())\n+    }\n+\n+\n+def test_external_declarations_keep_their_own_iri_base(checker, monkeypatch, tmp_path):\n+    source = tmp_path / \"ontology.ttl\"\n+    source.write_text(\n+        \"@base <http://bia/> .\\n\"\n+        \"@prefix owl: <http://www.w3.org/2002/07/owl#> .\\n\"\n+        \"<> a owl:Ontology . <Source> a owl:Class .\\n\"\n+    )\n+    support = tmp_path / \"external.ttl\"\n+    support.write_text(\n+        \"@prefix owl: <http://www.w3.org/2002/07/owl#> .\\n\" \"<External> a owl:Class .\\n\"\n+    )\n+    monkeypatch.setattr(checker, \"DECLARATIONS\", support)\n+    prepared = prepare_input(checker, source)\n+    merged = Graph().parse(data=prepared, format=\"turtle\")\n+    assert set(merged.subjects(RDF.type, OWL.Class)) == {\n+        URIRef(\"http://bia/Source\"),\n+        URIRef((tmp_path / \"External\").as_uri()),\n+    }\n+\n+\n+@pytest.mark.parametrize(\n+    \"declarations\",\n+    [\n+        pytest.param(\n+            \"<http://bia/Invented> a <http://www.w3.org/2002/07/owl#Class> .\",\n+            id=\"fabricated-bia-declaration\",\n+        ),\n+        pytest.param(\n+            \"<urn:external:A> <http://www.w3.org/2002/07/owl#disjointWith> <urn:external:B> .\",\n+            id=\"external-logical-axiom\",\n+        ),\n+    ],\n+)\n+def test_external_support_cannot_add_bia_terms_or_axioms(\n+    checker, monkeypatch, tmp_path, declarations\n+):\n+    path = tmp_path / \"ontology.ttl\"\n+    path.write_text(PREFIXES, encoding=\"utf-8\")\n+    support = tmp_path / \"external.ttl\"\n+    support.write_text(declarations, encoding=\"utf-8\")\n+    monkeypatch.setattr(checker, \"DECLARATIONS\", support)\n+    with pytest.raises(ValueError, match=\"only external declarations\"):\n+        prepare_input(checker, path)\n+\n+\n+@pytest.mark.parametrize(\"cached\", [False, True], ids=[\"download\", \"cached-tool\"])\n+def test_unverified_tool_is_never_installed_or_reused(\n+    checker, monkeypatch, tmp_path, cached\n+):\n+    jar = tmp_path / \"tools\" / \"robot.jar\"\n+    monkeypatch.setattr(checker, \"ROBOT_JAR\", jar)\n+    if cached:\n+        jar.parent.mkdir()\n+        jar.write_bytes(b\"changed tool\")\n+\n+    def download(*args, **kwargs):\n+        assert not cached, \"A changed cached executable must fail without downloading\"\n+        return io.BytesIO(b\"changed tool\")\n+\n+    monkeypatch.setattr(checker.urllib.request, \"urlopen\", download)\n+    with pytest.raises(ValueError, match=\"checksum mismatch\"):\n+        checker.install_robot()\n+    assert jar.exists() == cached\n+    if cached:\n+        assert jar.read_bytes() == b\"changed tool\"\n+    else:\n+        assert list(jar.parent.iterdir()) == []\n+\n+\n+@pytest.mark.parametrize(\"times_out\", [False, True], ids=[\"missing-output\", \"timeout\"])\n+def test_incomplete_java_run_cannot_pass(\n+    checker, monkeypatch, tmp_path, capsys, times_out\n+):\n+    ontology = tmp_path / \"ontology.ttl\"\n+    ontology.write_text(PREFIXES, encoding=\"utf-8\")\n+    reports = tmp_path / \"reports\"\n+    monkeypatch.setattr(checker, \"ARTIFACTS\", reports)\n+\n+    def incomplete(command, **kwargs):\n+        if times_out:\n+            raise subprocess.TimeoutExpired(command, kwargs[\"timeout\"])\n+        return subprocess.CompletedProcess(command, 0)\n+\n+    monkeypatch.setattr(checker.subprocess, \"run\", incomplete)\n+    error = subprocess.TimeoutExpired if times_out else RuntimeError\n+    with pytest.raises(\n+        error, match=None if times_out else \"without a non-empty profile.txt\"\n+    ):\n+        checker.check_ontology(ontology)\n+    assert \"named-class satisfiability passed\" not in capsys.readouterr().out\n+\n+\n+@pytest.mark.parametrize(\"missing_report\", [\"profile.txt\", \"reason.txt\"])\n+@pytest.mark.parametrize(\"empty\", [False, True], ids=[\"missing\", \"empty\"])\n+def test_successful_java_exit_requires_both_reports(\n+    checker, monkeypatch, tmp_path, capsys, missing_report, empty\n+):\n+    ontology = tmp_path / \"ontology.ttl\"\n+    ontology.write_text(PREFIXES, encoding=\"utf-8\")\n+    monkeypatch.setattr(checker, \"ARTIFACTS\", tmp_path / \"reports\")\n+\n+    def incomplete(command, **kwargs):\n+        output = Path(command[-1])\n+        for name in (\"profile.txt\", \"reason.txt\"):\n+            if name != missing_report:\n+                (output / name).write_text(\"Passed\", encoding=\"utf-8\")\n+            elif empty:\n+                (output / name).touch()\n+        return subprocess.CompletedProcess(command, 0)\n+\n+    monkeypatch.setattr(checker.subprocess, \"run\", incomplete)\n+    with pytest.raises(RuntimeError, match=missing_report):\n+        checker.check_ontology(ontology)\n+    assert \"named-class satisfiability passed\" not in capsys.readouterr().out\n+\n+\n+def test_java_uses_captured_inputs(checker, monkeypatch, tmp_path):\n+    ontology = tmp_path / \"ontology.ttl\"\n+    ontology.write_text(PREFIXES, encoding=\"utf-8\")\n+    worker = tmp_path / \"CheckOntology.java\"\n+    worker.write_bytes(checker.JAVA_CHECK.read_bytes())\n+    monkeypatch.setattr(checker, \"JAVA_CHECK\", worker)\n+    reports = tmp_path / \"reports\"\n+    monkeypatch.setattr(checker, \"ARTIFACTS\", reports)\n+    run = checker.subprocess.run\n+\n+    def change_originals(command, **kwargs):\n+        ontology.write_text(\"invalid Turtle\", encoding=\"utf-8\")\n+        worker.write_text(\"invalid Java\", encoding=\"utf-8\")\n+        return run(command, **kwargs)\n+\n+    monkeypatch.setattr(checker.subprocess, \"run\", change_originals)\n+    checker.check_ontology(ontology)\n+    output = next(reports.iterdir())\n+    assert (output / \"reason.txt\").is_file()\n+    assert (output / \"source.ttl\").read_text() == PREFIXES\n+    manifest = (output / \"inputs.sha256\").read_bytes()\n+    # Windows-produced manifests must also be checkable by Unix tools.\n+    assert b\"\\r\" not in manifest\n+    hashes = {}\n+    for line in manifest.decode(\"utf-8\").splitlines():\n+        digest, name = line.split(\"  \", 1)\n+        hashes[name] = digest\n+    assert hashes == {\n+        name: hashlib.sha256((output / name).read_bytes()).hexdigest()\n+        for name in (\n+            \"source.ttl\",\n+            \"external-declarations.ttl\",\n+            \"CheckOntology.java\",\n+            \"input.ttl\",\n+        )\n+    }\n+\n+\n+def test_non_file_and_oversized_inputs_are_rejected(checker, tmp_path):\n+    with pytest.raises(ValueError, match=\"regular file\"):\n+        checker.read_regular_file(tmp_path)\n+    ontology = tmp_path / \"oversized.ttl\"\n+    ontology.write_bytes(b\"12345\")\n+    with pytest.raises(ValueError, match=\"exceeds\"):\n+        checker.read_regular_file(ontology, limit=4)"
+    },
+    {
+      "sha": "afbda3ab512468d50999352359576ac8a6b7d76c",
+      "filename": "test/test_ontology.py",
+      "status": "modified",
+      "additions": 66,
+      "deletions": 21,
+      "changes": 87,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/test%2Ftest_ontology.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/test%2Ftest_ontology.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Ftest_ontology.py?ref=c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "patch": "@@ -1,6 +1,10 @@\n import gzip\n+import subprocess\n+import sys\n from inspect import get_annotations\n from io import BytesIO\n+from pathlib import Path\n+from urllib.request import urlopen\n \n import pytest\n import pytest_check as check\n@@ -17,24 +21,28 @@\n     SCHEMA,\n )\n \n-# TODO: Add a full owl consistency check using an owl reasoner,\n-# Note our metaclasses have issues with the python version of owlready2, (to do with python class inheritance, rather than ontology)\n-# So may need to use a java reasoner (e.g. Pellet or Hermit)\n \n+def local_bia_terms(ontology: Graph):\n+    return {\n+        term\n+        for term in ontology.subjects(unique=True)\n+        if isinstance(term, URIRef) and str(term).startswith(\"http://bia/\")\n+    }\n \n-def test_bia_terms_have_sensible_type(bia_ontology: Graph):\n-\n-    # Check terms in our ontology are an instance of Class, Property, or Ontology, but not any two disjoint classes in this list\n-    for subject in bia_ontology.subjects(None, None):\n-        subject_types = list(bia_ontology.objects(subject, RDF.type))\n \n-        assert (\n-            (OWL.Ontology in subject_types)\n-            ^ (OWL.ObjectProperty in subject_types)\n-            ^ (OWL.DatatypeProperty in subject_types)\n-            ^ (OWL.AnnotationProperty in subject_types or RDFS.Class in subject_types)\n-            ^ (OWL.Class in subject_types or RDFS.Class in subject_types)\n-        )\n+def test_bia_terms_have_sensible_type(bia_ontology: Graph):\n+    property_types = {OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty}\n+    for subject in local_bia_terms(bia_ontology):\n+        types = set(bia_ontology.objects(subject, RDF.type))\n+        kinds = {\n+            OWL.Class if kind == RDFS.Class else kind\n+            for kind in types\n+            & (property_types | {OWL.Ontology, OWL.Class, RDFS.Class, RDF.Property})\n+        }\n+        # A generic property declaration can accompany a specific OWL property.\n+        if kinds & property_types:\n+            kinds.discard(RDF.Property)\n+        assert len(kinds) == 1, subject\n \n \n def test_bia_properties_use_defined_terms(\n@@ -110,7 +118,7 @@ def test_bia_properties_use_defined_terms(\n \n \n def test_bia_terms_have_label_and_comment(bia_ontology: Graph):\n-    for subject in bia_ontology.subjects(None, None):\n+    for subject in local_bia_terms(bia_ontology):\n         # Skip the ontology itself\n         if subject == URIRef(\"http://bia/\"):\n             continue\n@@ -165,11 +173,10 @@ def test_other_namespace_terms(\n         term for term in ontology.subjects(unique=True) if isinstance(term, URIRef)\n     )\n \n-    for attribute in dir(python_terms):\n-        if not attribute.startswith(\"_\") and isinstance(attribute, URIRef):\n-            check.is_true(\n-                attribute in defined_terms, msg=f\"{attribute} not in {ontology_url}\"\n-            )\n+    for name, annotation in get_annotations(python_terms).items():\n+        if annotation is URIRef and not name.startswith(\"_\"):\n+            term = python_terms[name]\n+            check.is_true(term in defined_terms, msg=f\"{term} not in {ontology_url}\")\n \n \n @pytest.mark.parametrize(\"compressed\", [False, True])\n@@ -184,3 +191,41 @@ def test_schema_loader_accepts_plain_and_gzip_turtle(\n     assert set(graph) == {\n         (URIRef(\"https://example.org/vocab/Thing\"), RDF.type, OWL.Class)\n     }\n+\n+\n+def test_bia_ontology_is_in_dl_consistent_and_coherent():\n+    \"\"\"Check bia_ontology.ttl combined with test/ontology/external-declarations.ttl.\n+\n+    External terms need declarations there to pass the OWL 2 DL profile check.\n+    Checker regressions live in test_check_ontology.py.\n+    \"\"\"\n+    root = Path(__file__).resolve().parents[1]\n+    result = subprocess.run(\n+        [sys.executable, str(root / \"scripts/ontology/check_ontology.py\")],\n+        cwd=root,\n+        capture_output=True,\n+        text=True,\n+        timeout=150,\n+    )\n+    assert result.returncode == 0, result.stdout + result.stderr\n+\n+\n+def test_external_declarations_match_source_vocabularies(related_ontologies):\n+    \"\"\"Check local OWL roles reference real classes/properties, without importing axioms.\"\"\"\n+    root = Path(__file__).resolve().parents[1]\n+    declarations = Graph().parse(root / \"test/ontology/external-declarations.ttl\")\n+    iao_url = \"https://purl.obolibrary.org/obo/iao.owl\"\n+    with urlopen(iao_url, timeout=30) as response:\n+        iao = Graph().parse(data=response.read(), format=\"xml\", publicID=iao_url)\n+    vocabulary = related_ontologies + iao\n+    classes = {OWL.Class, RDFS.Class}\n+    properties = {\n+        RDF.Property,\n+        OWL.ObjectProperty,\n+        OWL.DatatypeProperty,\n+        OWL.AnnotationProperty,\n+    }\n+    for term, predicate, kind in declarations:\n+        expected = classes if kind == OWL.Class else properties\n+        assert predicate == RDF.type and kind in classes | properties\n+        assert set(vocabulary.objects(term, RDF.type)) & expected, term"
+    }
+  ]
+}

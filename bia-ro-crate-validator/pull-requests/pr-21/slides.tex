@@ -1,0 +1,44 @@
+\merged{21}{Checking the vocabulary}{5 NOV 2026}
+\begin{frame}{Check the rules as well as the data}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}\begin{panel}[height=35mm]\eyebrow{An existing responsibility}\par\vspace{2mm}\textbf{Check a submission}\par\small Does this submitted crate satisfy the supported metadata requirements?\end{panel}\end{column}
+\begin{column}{.485\textwidth}\begin{panel}[colback=Mint,height=35mm]\eyebrow{What this PR adds}\par\vspace{2mm}\textbf{Check the vocabulary in development}\par\small Are its declarations well formed, and do its own logical rules fit together?\end{panel}\end{column}
+\end{columns}
+\vspace{2mm}
+\point{A separate boundary}{These checks run in the development tests and CI. They do not add a new stage to normal submission validation.}
+\end{frame}
+
+\begin{frame}{Can an item satisfy both rules?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}
+\begin{panel}[colback=Sand]\eyebrow{Illustrative test rules}\par\vspace{2mm}\textbf{Every red-labelled item must also be blue-labelled.}\par\vspace{2mm}\textbf{No item may have both labels.}\end{panel}
+\end{column}
+\begin{column}{.485\textwidth}
+\point{What follows?}{No item can belong to the red group under both rules.}
+\point{Why check before data arrives?}{An empty red group may leave the overall rule set consistent. A separate class check still finds the impossible group.}
+\end{column}
+\end{columns}
+\captiontext{A plain-language version of the checker regression's subclass/disjointness example. This was not a defect found in a submitted BIA dataset.}
+\end{frame}
+
+\begin{frame}{A stopped check cannot count as a pass}
+\begin{panel}
+\begin{tabular}{@{}L{.43\linewidth}L{.47\linewidth}@{}}
+\textbf{What goes wrong} & \textbf{Required result}\\[2mm]
+The tool file differs from the approved copy. & Stop; do not run it.\\[2mm]
+The tool fails or runs out of time. & Fail the check; retain diagnostics.\\[2mm]
+A required report is missing. & Do not report a successful check.
+\end{tabular}
+\end{panel}
+\vspace{2mm}
+\point{Keep enough evidence to investigate}{Record the checked input and the available reports and logs. A failed run does not necessarily produce every success report.}
+
+\end{frame}
+
+\begin{frame}{Declare website addresses as text}
+\changeboxes{A website address is stored as text, but its vocabulary declaration pointed to a class of objects.}{Declare the value as text using \texttt{xsd:string}.}
+\vspace{2mm}
+\begin{panel}[colback=Mint]\eyebrow{Example value}\par\vspace{1mm}\texttt{https://example.org/lab}\par\small The address is written as text. Its declared value kind should agree.\end{panel}
+\vspace{2mm}
+\captiontext{URL syntax remains governed by existing models; this adds no new runtime URL check.}
+\end{frame}

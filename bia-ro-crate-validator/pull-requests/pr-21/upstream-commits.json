@@ -1,0 +1,674 @@
+{
+  "deck": "bia-ro-crate-validator",
+  "repository": "BioImage-Archive/bia-ro-crate-validator",
+  "pr": 21,
+  "head": "c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+  "commits": [
+    {
+      "sha": "18860d885b665a743a2bb0216aa111ca59df525d",
+      "node_id": "C_kwDOSj_wONoAKDE4ODYwZDg4NWI2NjVhNzQzYTJiYjAyMTZhYTExMWNhNTlkZjUyNWQ",
+      "commit": {
+        "author": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-14T22:31:07Z"
+        },
+        "committer": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-14T22:31:07Z"
+        },
+        "message": "fix(ontology): correct vocabulary and literal identifier axioms",
+        "tree": {
+          "sha": "5a6fd986f4b178ebd9587e95d772102a5bf2033f",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/trees/5a6fd986f4b178ebd9587e95d772102a5bf2033f"
+        },
+        "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/commits/18860d885b665a743a2bb0216aa111ca59df525d",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/18860d885b665a743a2bb0216aa111ca59df525d",
+      "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/18860d885b665a743a2bb0216aa111ca59df525d",
+      "comments_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/18860d885b665a743a2bb0216aa111ca59df525d/comments",
+      "author": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "17e0a80ac02ef1f4878aff54cd415c040129d0d5",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/17e0a80ac02ef1f4878aff54cd415c040129d0d5",
+          "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/17e0a80ac02ef1f4878aff54cd415c040129d0d5"
+        }
+      ]
+    },
+    {
+      "sha": "31541b3559ec8aecb051432d175c230c23b88514",
+      "node_id": "C_kwDOSj_wONoAKDMxNTQxYjM1NTllYzhhZWNiMDUxNDMyZDE3NWMyMzBjMjNiODg1MTQ",
+      "commit": {
+        "author": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-14T22:31:19Z"
+        },
+        "committer": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-14T22:31:19Z"
+        },
+        "message": "test(ontology): enforce parsing and HermiT checks",
+        "tree": {
+          "sha": "e9f51060c27745889c8a16a1076ce18060eff607",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/trees/e9f51060c27745889c8a16a1076ce18060eff607"
+        },
+        "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/commits/31541b3559ec8aecb051432d175c230c23b88514",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/31541b3559ec8aecb051432d175c230c23b88514",
+      "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/31541b3559ec8aecb051432d175c230c23b88514",
+      "comments_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/31541b3559ec8aecb051432d175c230c23b88514/comments",
+      "author": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "18860d885b665a743a2bb0216aa111ca59df525d",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/18860d885b665a743a2bb0216aa111ca59df525d",
+          "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/18860d885b665a743a2bb0216aa111ca59df525d"
+        }
+      ]
+    },
+    {
+      "sha": "5a1bab766a5164d6619bff558de6e29d148205c6",
+      "node_id": "C_kwDOSj_wONoAKDVhMWJhYjc2NmE1MTY0ZDY2MTliZmY1NThkZTZlMjlkMTQ4MjA1YzY",
+      "commit": {
+        "author": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-15T11:04:04Z"
+        },
+        "committer": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-15T11:04:04Z"
+        },
+        "message": "test(ontology): handle compressed schema.org responses",
+        "tree": {
+          "sha": "2eb59fc999ef557f499388d5e630fcc6dd9725c0",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/trees/2eb59fc999ef557f499388d5e630fcc6dd9725c0"
+        },
+        "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/commits/5a1bab766a5164d6619bff558de6e29d148205c6",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/5a1bab766a5164d6619bff558de6e29d148205c6",
+      "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/5a1bab766a5164d6619bff558de6e29d148205c6",
+      "comments_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/5a1bab766a5164d6619bff558de6e29d148205c6/comments",
+      "author": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "31541b3559ec8aecb051432d175c230c23b88514",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/31541b3559ec8aecb051432d175c230c23b88514",
+          "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/31541b3559ec8aecb051432d175c230c23b88514"
+        }
+      ]
+    },
+    {
+      "sha": "6faa0862a1d0afb1654a17f58558f6115f246ff6",
+      "node_id": "C_kwDOSj_wONoAKDZmYWEwODYyYTFkMGFmYjE2NTRhMTdmNTg1NThmNjExNWYyNDZmZjY",
+      "commit": {
+        "author": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-15T11:16:26Z"
+        },
+        "committer": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-15T11:16:26Z"
+        },
+        "message": "test(ontology): verify source preservation with LF and CRLF",
+        "tree": {
+          "sha": "c5f1ddae035baab216ed6b1e5197a9d794ce3bc2",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/trees/c5f1ddae035baab216ed6b1e5197a9d794ce3bc2"
+        },
+        "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/commits/6faa0862a1d0afb1654a17f58558f6115f246ff6",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/6faa0862a1d0afb1654a17f58558f6115f246ff6",
+      "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/6faa0862a1d0afb1654a17f58558f6115f246ff6",
+      "comments_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/6faa0862a1d0afb1654a17f58558f6115f246ff6/comments",
+      "author": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "5a1bab766a5164d6619bff558de6e29d148205c6",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/5a1bab766a5164d6619bff558de6e29d148205c6",
+          "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/5a1bab766a5164d6619bff558de6e29d148205c6"
+        }
+      ]
+    },
+    {
+      "sha": "2ee189f1c1dc6de6753fedc85a5d8a505638f9aa",
+      "node_id": "C_kwDOSj_wONoAKDJlZTE4OWYxYzFkYzZkZTY3NTNmZWRjODVhNWQ4YTUwNTYzOGY5YWE",
+      "commit": {
+        "author": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-22T23:29:34Z"
+        },
+        "committer": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-22T23:29:34Z"
+        },
+        "message": "merge(main): resolve ontology test conflicts\n\nMerge ac6f50b from origin/main. Keep the existing ontology test fixes and use main\u2019s artifacts ignore entry.",
+        "tree": {
+          "sha": "73ba3450eb075c85e4b1ebe7c10ac8b1d3edc97a",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/trees/73ba3450eb075c85e4b1ebe7c10ac8b1d3edc97a"
+        },
+        "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/commits/2ee189f1c1dc6de6753fedc85a5d8a505638f9aa",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/2ee189f1c1dc6de6753fedc85a5d8a505638f9aa",
+      "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/2ee189f1c1dc6de6753fedc85a5d8a505638f9aa",
+      "comments_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/2ee189f1c1dc6de6753fedc85a5d8a505638f9aa/comments",
+      "author": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "6faa0862a1d0afb1654a17f58558f6115f246ff6",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/6faa0862a1d0afb1654a17f58558f6115f246ff6",
+          "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/6faa0862a1d0afb1654a17f58558f6115f246ff6"
+        },
+        {
+          "sha": "ac6f50b0f4b60fb4e40efb05cbe5de5202ddcf3d",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/ac6f50b0f4b60fb4e40efb05cbe5de5202ddcf3d",
+          "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/ac6f50b0f4b60fb4e40efb05cbe5de5202ddcf3d"
+        }
+      ]
+    },
+    {
+      "sha": "0c82a85ddac3d8aab4e001ca78d5bb1688c4157a",
+      "node_id": "C_kwDOSj_wONoAKDBjODJhODVkZGFjM2Q4YWFiNGUwMDFjYTc4ZDViYjE2ODhjNDE1N2E",
+      "commit": {
+        "author": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-22T23:29:51Z"
+        },
+        "committer": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-23T00:00:34Z"
+        },
+        "message": "test(ontology): simplify checks and address review\n\nRun Java once against captured inputs, remove redundant reporting and identity keys, and separate checker regressions from ontology tests. Verify external declarations against their source vocabularies.\n\nVerified: 66 tests pass on Python 3.13 and 3.14 with JDK 17; lint, formatting, workflow, lock and package checks pass.",
+        "tree": {
+          "sha": "6acd1324e675a9ed676cf8830fca0052e7a35c84",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/trees/6acd1324e675a9ed676cf8830fca0052e7a35c84"
+        },
+        "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/commits/0c82a85ddac3d8aab4e001ca78d5bb1688c4157a",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/0c82a85ddac3d8aab4e001ca78d5bb1688c4157a",
+      "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/0c82a85ddac3d8aab4e001ca78d5bb1688c4157a",
+      "comments_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/0c82a85ddac3d8aab4e001ca78d5bb1688c4157a/comments",
+      "author": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "2ee189f1c1dc6de6753fedc85a5d8a505638f9aa",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/2ee189f1c1dc6de6753fedc85a5d8a505638f9aa",
+          "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/2ee189f1c1dc6de6753fedc85a5d8a505638f9aa"
+        }
+      ]
+    },
+    {
+      "sha": "df3e50e198174fe10131601b1f61c9a5eb00539a",
+      "node_id": "C_kwDOSj_wONoAKGRmM2U1MGUxOTgxNzRmZTEwMTMxNjAxYjFmNjFjOWE1ZWIwMDUzOWE",
+      "commit": {
+        "author": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-23T16:05:43Z"
+        },
+        "committer": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-10-23T16:05:43Z"
+        },
+        "message": "merge(main): reconcile ontology checks with term removals",
+        "tree": {
+          "sha": "03abcfd565b5af14b046ee157a9416c2d2b9a11b",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/trees/03abcfd565b5af14b046ee157a9416c2d2b9a11b"
+        },
+        "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/commits/df3e50e198174fe10131601b1f61c9a5eb00539a",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/df3e50e198174fe10131601b1f61c9a5eb00539a",
+      "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/df3e50e198174fe10131601b1f61c9a5eb00539a",
+      "comments_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/df3e50e198174fe10131601b1f61c9a5eb00539a/comments",
+      "author": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "0c82a85ddac3d8aab4e001ca78d5bb1688c4157a",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/0c82a85ddac3d8aab4e001ca78d5bb1688c4157a",
+          "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/0c82a85ddac3d8aab4e001ca78d5bb1688c4157a"
+        },
+        {
+          "sha": "89b5b71fa4e821bcdeef55e8469d7aecef3dec44",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/89b5b71fa4e821bcdeef55e8469d7aecef3dec44",
+          "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/89b5b71fa4e821bcdeef55e8469d7aecef3dec44"
+        }
+      ]
+    },
+    {
+      "sha": "c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "node_id": "C_kwDOSj_wONoAKGM3ODk0ODk1M2MxZjQ2YmYwZWRkYmY3ZjA5NzhlYjBkNmVhMGJlNGY",
+      "commit": {
+        "author": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-11-04T11:09:39Z"
+        },
+        "committer": {
+          "name": "Bijan Mousavi",
+          "email": "mousavi.bijan@gmail.com",
+          "date": "2026-11-04T11:09:39Z"
+        },
+        "message": "fix(ontology): clarify inputs and require both Java reports",
+        "tree": {
+          "sha": "228042ff1d593ca9d75300cf0032f2c5807a4581",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/trees/228042ff1d593ca9d75300cf0032f2c5807a4581"
+        },
+        "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/git/commits/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f",
+      "comments_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/c78948953c1f46bf0eddbf7f0978eb0d6ea0be4f/comments",
+      "author": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "bijux",
+        "id": 222414480,
+        "node_id": "U_kgDODUHGkA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/222414480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/bijux",
+        "html_url": "https://github.com/bijux",
+        "followers_url": "https://api.github.com/users/bijux/followers",
+        "following_url": "https://api.github.com/users/bijux/following{/other_user}",
+        "gists_url": "https://api.github.com/users/bijux/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/bijux/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/bijux/subscriptions",
+        "organizations_url": "https://api.github.com/users/bijux/orgs",
+        "repos_url": "https://api.github.com/users/bijux/repos",
+        "events_url": "https://api.github.com/users/bijux/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/bijux/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "df3e50e198174fe10131601b1f61c9a5eb00539a",
+          "url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/commits/df3e50e198174fe10131601b1f61c9a5eb00539a",
+          "html_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/commit/df3e50e198174fe10131601b1f61c9a5eb00539a"
+        }
+      ]
+    }
+  ]
+}
