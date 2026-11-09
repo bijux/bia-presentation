@@ -1,0 +1,197 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "12d1144c7e6898fe3bac9f1fc0b64ab1fa2cb5f3",
+    "body": "addressing: https://embl.atlassian.net/browse/BIOIM-477\r\n\r\nKeep mastheads and footer scripts inside the shared document bodies, and move their stylesheet/import links into the head. Give the EMBL footer loader an explicit body target so its content remains after the BIA footer.\r\n\r\nFocused follow-up to #193: four layouts and four generated-HTML checks, preserving page content and resource URLs.\r\n\r\nVerified: 163 tests passed on Node 22.23.3; source checking reported zero errors/warnings; 16 controlled Chromium comparisons preserved mastheads, footer injection, content and links at desktop/mobile widths.\r\n\r\nAcknowledgement:\r\n\r\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\r\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABduDFgA",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 09bf74f48a994643f961f25530c81e54aa2de848 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6aec777065a3af3660935758 |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-210--bia-beta-website.netlify.app](https://deploy-preview-210--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTIxMC0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.ZaiKuvXBmCkRzFLwT6HFHvEh8-Wb35uCQMEOFycCbDw)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-210--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+        "createdAt": "2026-10-20T11:03:21Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/210#issuecomment-6289409408",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-20T11:01:10Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T11:01:10Z",
+        "messageBody": "",
+        "messageHeadline": "fix(layouts): correct shared document boundaries",
+        "oid": "b14a4f628c7eb270d9c3527e5af8a8f8d78b0e7d"
+      },
+      {
+        "authoredDate": "2026-11-05T12:27:28Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-11-05T12:27:28Z",
+        "messageBody": "",
+        "messageHeadline": "chore(git): ignore generated artifacts",
+        "oid": "c395160e058795c3a29b19cae580e1cdd5b006c9"
+      },
+      {
+        "authoredDate": "2026-11-05T12:27:56Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-11-05T12:27:56Z",
+        "messageBody": "Replace the build harness with AST checks of the four layout templates. Verify footer-script placement and target ordering without generating an application, HTML files or build logs.",
+        "messageHeadline": "test(layouts): verify document structure from source",
+        "oid": "09bf74f48a994643f961f25530c81e54aa2de848"
+      }
+    ],
+    "files": [
+      {
+        "path": ".gitignore",
+        "additions": 4,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/layouts/BaseLayout.astro",
+        "additions": 9,
+        "deletions": 9,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/layouts/EMPIARLayout.astro",
+        "additions": 6,
+        "deletions": 6,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/layouts/MinimalLayout.astro",
+        "additions": 8,
+        "deletions": 8,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/layouts/ProjectsLayout.astro",
+        "additions": 6,
+        "deletions": 6,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "tests/functional/layouts/document-boundaries.test.mjs",
+        "additions": 43,
+        "deletions": 0,
+        "changeType": "ADDED"
+      }
+    ],
+    "headRefOid": "09bf74f48a994643f961f25530c81e54aa2de848",
+    "mergeCommit": {
+      "oid": "0c187d4a759f232f67c9766741cffd8cadb6cc6d"
+    },
+    "mergedAt": "2026-11-05T12:43:25Z",
+    "number": 210,
+    "state": "MERGED",
+    "title": "fix(layouts): correct shared document boundaries",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/210"
+  },
+  "files": [
+    {
+      "sha": "a323b0b53ce1ca2d892b271946a0e0fca0b8daa4",
+      "filename": ".gitignore",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 1,
+      "changes": 5,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/09bf74f48a994643f961f25530c81e54aa2de848/.gitignore",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/09bf74f48a994643f961f25530c81e54aa2de848/.gitignore",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/.gitignore?ref=09bf74f48a994643f961f25530c81e54aa2de848",
+      "patch": "@@ -1,6 +1,9 @@\n # build output\n dist/\n \n+# Temp files\n+/artifacts/\n+\n # generated types\n .astro/\n \n@@ -21,4 +24,4 @@ pnpm-debug.log*\n .DS_Store\n .aider*\n \n-.netlify\n\\ No newline at end of file\n+.netlify"
+    },
+    {
+      "sha": "23eca46c0c6e5d0fefcbaac5a95caed45fa9cfff",
+      "filename": "src/layouts/BaseLayout.astro",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 9,
+      "changes": 18,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/09bf74f48a994643f961f25530c81e54aa2de848/src%2Flayouts%2FBaseLayout.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/09bf74f48a994643f961f25530c81e54aa2de848/src%2Flayouts%2FBaseLayout.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Flayouts%2FBaseLayout.astro?ref=09bf74f48a994643f961f25530c81e54aa2de848",
+      "patch": "@@ -40,23 +40,23 @@ const baseUrl = import.meta.env.BASE_URL;\n     <meta name=\"robots\" content=\"noindex, nofollow\">\n \n     <title>{pageTitle}</title>\n+    <link rel=\"stylesheet\" href=\"https://assets.emblstatic.net/vf/v2.5.8/assets/ebi-header-footer/ebi-header-footer.css\" type=\"text/css\" media=\"all\">\n+    <link rel=\"stylesheet\" href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Icon-fonts/v1.3/fonts.css\" type=\"text/css\" media=\"all\">\n+    <link rel=\"import\" href=\"https://www.embl.org/api/v1/pattern.html?filter-content-type=article&filter-id=106902&pattern=node-body&source=contenthub\" data-target=\"embl-contenthub-footer\" data-embl-js-content-hub-loader/>\n   </head>\n \n-  <header id=\"masthead-black-bar\" class=\"clearfix masthead-black-bar | ebi-header-footer vf-content vf-u-fullbleed\"></header>\n-  <script defer=\"defer\" src=\"//ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.4/js/script.js\"></script>\n-  <link rel=\"stylesheet\" href=\"https://assets.emblstatic.net/vf/v2.5.8/assets/ebi-header-footer/ebi-header-footer.css\" type=\"text/css\" media=\"all\">\n-  <link rel=\"stylesheet\" href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Icon-fonts/v1.3/fonts.css\" type=\"text/css\" media=\"all\">\n-\n   <body class=\"vf-body\">\n+    <header id=\"masthead-black-bar\" class=\"clearfix masthead-black-bar | ebi-header-footer vf-content vf-u-fullbleed\"></header>\n+    <script defer=\"defer\" src=\"//ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.4/js/script.js\"></script>\n+\n     <PreviewBanner />\n     <Header />\n     <Navigation />\n     <Announcement />\n     <slot />\n     <Footer />\n+    <div class=\"embl-contenthub-footer vf-content-hub-html\"></div>\n+    <!-- Script required for bottom bar -->\n+    <script src=\"https://assets.emblstatic.net/vf/v2.5.12/scripts/scripts.js\"/>\n   </body>\n-  \n-  <!-- Script required for bottom bar -->\n-  <script src=\"https://assets.emblstatic.net/vf/v2.5.12/scripts/scripts.js\"/>\n-  <link rel=\"import\" href=\"https://www.embl.org/api/v1/pattern.html?filter-content-type=article&filter-id=106902&pattern=node-body&source=contenthub\" data-target=\"self\" data-embl-js-content-hub-loader/>\n </html>"
+    },
+    {
+      "sha": "40385da62c135c1f6343df1cfa625494a25dd3d9",
+      "filename": "src/layouts/EMPIARLayout.astro",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/09bf74f48a994643f961f25530c81e54aa2de848/src%2Flayouts%2FEMPIARLayout.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/09bf74f48a994643f961f25530c81e54aa2de848/src%2Flayouts%2FEMPIARLayout.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Flayouts%2FEMPIARLayout.astro?ref=09bf74f48a994643f961f25530c81e54aa2de848",
+      "patch": "@@ -40,22 +40,22 @@ const baseUrl = import.meta.env.BASE_URL;\n     <meta name=\"robots\" content=\"noindex, nofollow\">\n     \n     <title>EMPIAR - {pageTitle}</title>\n+    <link rel=\"stylesheet\" href=\"https://assets.emblstatic.net/vf/v2.5.8/assets/ebi-header-footer/ebi-header-footer.css\" type=\"text/css\" media=\"all\">\n+    <link rel=\"stylesheet\" href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Icon-fonts/v1.3/fonts.css\" type=\"text/css\" media=\"all\">\n+    <link rel=\"import\" href=\"https://www.embl.org/api/v1/pattern.html?filter-content-type=article&filter-id=106902&pattern=node-body&source=contenthub\" data-target=\"embl-contenthub-footer\" data-embl-js-content-hub-loader>\n   </head>\n   <body class=\"vf-body\">\n     <PreviewBanner />\n     <header id=\"masthead-black-bar\" class=\"clearfix masthead-black-bar | ebi-header-footer vf-content vf-u-fullbleed\"></header>\n     <script defer=\"defer\" src=\"//ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.4/js/script.js\"></script>\n-    <link rel=\"stylesheet\" href=\"https://assets.emblstatic.net/vf/v2.5.8/assets/ebi-header-footer/ebi-header-footer.css\" type=\"text/css\" media=\"all\">\n-    <link rel=\"stylesheet\" href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Icon-fonts/v1.3/fonts.css\" type=\"text/css\" media=\"all\">\n     <EMPIARHeader />\n     <Navigation />\n     <Announcement />\n     <Breadcrumbs pageTitle={pageTitle} pagePath={pagePath}/>\n     <slot />\n     <Footer />\n+    <div class=\"embl-contenthub-footer vf-content-hub-html\"></div>\n+    <!-- Script required for bottom bar -->\n+    <script src=\"https://assets.emblstatic.net/vf/v2.5.12/scripts/scripts.js\"></script>\n   </body>\n-  \n-  <!-- Script required for bottom bar -->\n-  <script src=\"https://assets.emblstatic.net/vf/v2.5.12/scripts/scripts.js\"></script>\n-  <link rel=\"import\" href=\"https://www.embl.org/api/v1/pattern.html?filter-content-type=article&filter-id=106902&pattern=node-body&source=contenthub\" data-target=\"self\" data-embl-js-content-hub-loader>\n </html>"
+    },
+    {
+      "sha": "2ae6024e6111ddb59a3797a5beabd462e84c7896",
+      "filename": "src/layouts/MinimalLayout.astro",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 8,
+      "changes": 16,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/09bf74f48a994643f961f25530c81e54aa2de848/src%2Flayouts%2FMinimalLayout.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/09bf74f48a994643f961f25530c81e54aa2de848/src%2Flayouts%2FMinimalLayout.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Flayouts%2FMinimalLayout.astro?ref=09bf74f48a994643f961f25530c81e54aa2de848",
+      "patch": "@@ -39,19 +39,19 @@ const baseUrl = import.meta.env.BASE_URL;\n \t\t<meta name=\"robots\" content=\"noindex, nofollow\">\n \n \t\t<title>{pageTitle}</title>\n+\t\t<link rel=\"stylesheet\" href=\"https://assets.emblstatic.net/vf/v2.5.8/assets/ebi-header-footer/ebi-header-footer.css\" type=\"text/css\" media=\"all\">\n+\t\t<link rel=\"stylesheet\" href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Icon-fonts/v1.3/fonts.css\" type=\"text/css\" media=\"all\">\n+\t\t<link rel=\"import\" href=\"https://www.embl.org/api/v1/pattern.html?filter-content-type=article&filter-id=106902&pattern=node-body&source=contenthub\" data-target=\"embl-contenthub-footer\" data-embl-js-content-hub-loader/>\n \t</head>\n \n-\t<header id=\"masthead-black-bar\" class=\"clearfix masthead-black-bar | ebi-header-footer vf-content vf-u-fullbleed\"></header>\n-\t<script defer=\"defer\" src=\"//ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.4/js/script.js\"></script>\n-\t<link rel=\"stylesheet\" href=\"https://assets.emblstatic.net/vf/v2.5.8/assets/ebi-header-footer/ebi-header-footer.css\" type=\"text/css\" media=\"all\">\n-\t<link rel=\"stylesheet\" href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Icon-fonts/v1.3/fonts.css\" type=\"text/css\" media=\"all\">\n \t<body class=\"vf-body\">\n+\t\t<header id=\"masthead-black-bar\" class=\"clearfix masthead-black-bar | ebi-header-footer vf-content vf-u-fullbleed\"></header>\n+\t\t<script defer=\"defer\" src=\"//ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.4/js/script.js\"></script>\n \t\t<PreviewBanner />\n \t\t<slot />\n \t\t<Footer />\n+\t\t<div class=\"embl-contenthub-footer vf-content-hub-html\"></div>\n+\t\t<!-- Script required for bottom bar -->\n+\t\t<script src=\"https://assets.emblstatic.net/vf/v2.5.12/scripts/scripts.js\"/>\n \t</body>\n-\n-\t<!-- Script required for bottom bar -->\n-\t<script src=\"https://assets.emblstatic.net/vf/v2.5.12/scripts/scripts.js\"/>\n-\t<link rel=\"import\" href=\"https://www.embl.org/api/v1/pattern.html?filter-content-type=article&filter-id=106902&pattern=node-body&source=contenthub\" data-target=\"self\" data-embl-js-content-hub-loader/>\n </html>"
+    },
+    {
+      "sha": "3eea8636e2604180e2d688f5e5949ca1f69720c0",
+      "filename": "src/layouts/ProjectsLayout.astro",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/09bf74f48a994643f961f25530c81e54aa2de848/src%2Flayouts%2FProjectsLayout.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/09bf74f48a994643f961f25530c81e54aa2de848/src%2Flayouts%2FProjectsLayout.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Flayouts%2FProjectsLayout.astro?ref=09bf74f48a994643f961f25530c81e54aa2de848",
+      "patch": "@@ -41,13 +41,14 @@ const projectBannerImageSrc = typeof projectBannerImage === \"string\" ? projectBa\n     <meta name=\"robots\" content=\"noindex, nofollow\">\n     \n     <title>{pageTitle}</title>\n+    <link rel=\"stylesheet\" href=\"https://assets.emblstatic.net/vf/v2.5.8/assets/ebi-header-footer/ebi-header-footer.css\" type=\"text/css\" media=\"all\">\n+    <link rel=\"stylesheet\" href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Icon-fonts/v1.3/fonts.css\" type=\"text/css\" media=\"all\">\n+    <link rel=\"import\" href=\"https://www.embl.org/api/v1/pattern.html?filter-content-type=article&filter-id=106902&pattern=node-body&source=contenthub\" data-target=\"embl-contenthub-footer\" data-embl-js-content-hub-loader>\n   </head>\n   <body class=\"vf-body\">\n     <PreviewBanner />\n     <header id=\"masthead-black-bar\" class=\"clearfix masthead-black-bar | ebi-header-footer vf-content vf-u-fullbleed\"></header>\n     <script defer=\"defer\" src=\"//ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.4/js/script.js\"></script>\n-    <link rel=\"stylesheet\" href=\"https://assets.emblstatic.net/vf/v2.5.8/assets/ebi-header-footer/ebi-header-footer.css\" type=\"text/css\" media=\"all\">\n-    <link rel=\"stylesheet\" href=\"https://ebi.emblstatic.net/web_guidelines/EBI-Icon-fonts/v1.3/fonts.css\" type=\"text/css\" media=\"all\">\n     <header>\n     <section class=\"vf-hero vf-hero--800 vf-hero--search | vf-u-fullbleed\"\n         style={{\n@@ -76,9 +77,8 @@ const projectBannerImageSrc = typeof projectBannerImage === \"string\" ? projectBa\n     <Breadcrumbs pageTitle={pageTitle} pagePath={pagePath}/>\n     <slot />\n     <Footer />\n+    <div class=\"embl-contenthub-footer vf-content-hub-html\"></div>\n+    <!-- Script required for bottom bar -->\n+    <script src=\"https://assets.emblstatic.net/vf/v2.5.12/scripts/scripts.js\"></script>\n   </body>\n-  \n-  <!-- Script required for bottom bar -->\n-  <script src=\"https://assets.emblstatic.net/vf/v2.5.12/scripts/scripts.js\"></script>\n-  <link rel=\"import\" href=\"https://www.embl.org/api/v1/pattern.html?filter-content-type=article&filter-id=106902&pattern=node-body&source=contenthub\" data-target=\"self\" data-embl-js-content-hub-loader>\n </html>"
+    },
+    {
+      "sha": "b4246e3a1db4b3576d95cf74f883d96e65929416",
+      "filename": "tests/functional/layouts/document-boundaries.test.mjs",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0,
+      "changes": 43,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/09bf74f48a994643f961f25530c81e54aa2de848/tests%2Ffunctional%2Flayouts%2Fdocument-boundaries.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/09bf74f48a994643f961f25530c81e54aa2de848/tests%2Ffunctional%2Flayouts%2Fdocument-boundaries.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Ffunctional%2Flayouts%2Fdocument-boundaries.test.mjs?ref=09bf74f48a994643f961f25530c81e54aa2de848",
+      "patch": "@@ -0,0 +1,43 @@\n+import assert from 'node:assert/strict';\n+import { readFile } from 'node:fs/promises';\n+import { test } from 'node:test';\n+import { parse } from '@astrojs/compiler';\n+\n+const layouts = ['BaseLayout', 'EMPIARLayout', 'ProjectsLayout', 'MinimalLayout'];\n+const attributes = node => new Map((node.attributes || []).map(attribute => [attribute.name, attribute.value]));\n+const templateChildren = node => (node.children || []).filter(child => !['text', 'comment', 'frontmatter', 'doctype'].includes(child.type));\n+const descendants = node => [node, ...(node.children || []).flatMap(descendants)];\n+\n+for (const layout of layouts) {\n+    test(layout + ' places its masthead, content slot and footer loader inside the body', async () => {\n+        const source = await readFile(new URL('../../../src/layouts/' + layout + '.astro', import.meta.url), 'utf8');\n+        const { ast, diagnostics } = await parse(source);\n+        assert.deepEqual(diagnostics.filter(item => item.severity === 1), []);\n+        assert.deepEqual(templateChildren(ast).map(node => node.name), ['html']);\n+        const [document] = templateChildren(ast);\n+        assert.deepEqual(templateChildren(document).map(node => node.name), ['head', 'body']);\n+        const [head, body] = templateChildren(document);\n+        assert.equal(attributes(body).get('class'), 'vf-body');\n+        const imports = descendants(document).filter(node => attributes(node).has('data-embl-js-content-hub-loader'));\n+        assert.equal(imports.length, 1);\n+        assert(templateChildren(head).includes(imports[0]));\n+        const target = attributes(imports[0]).get('data-target');\n+        assert(target && target !== 'self');\n+        const targets = descendants(body).filter(node => String(attributes(node).get('class') || '').split(/\\s+/).includes(target));\n+        assert.equal(targets.length, 1);\n+        const children = templateChildren(body);\n+        assert.equal(children.filter(node => attributes(node).get('id') === 'masthead-black-bar').length, 1);\n+        assert.equal(children.filter(node => node.type === 'component' && node.name === 'PreviewBanner').length, 1);\n+        const footers = children.filter(node => node.type === 'component' && node.name === 'Footer');\n+        assert.equal(footers.length, 1);\n+        assert.equal(children.filter(node => node.name === 'slot').length, 1);\n+        assert(children.indexOf(targets[0]) > children.indexOf(footers[0]));\n+        const scripts = children.filter(node => node.name === 'script'\n+            && attributes(node).get('src') === 'https://assets.emblstatic.net/vf/v2.5.12/scripts/scripts.js');\n+        assert.equal(scripts.length, 1);\n+        assert(children.indexOf(scripts[0]) > children.indexOf(targets[0]));\n+        for (const suffix of ['ebi-header-footer.css', 'fonts.css']) {\n+            assert(templateChildren(head).some(node => node.name === 'link' && String(attributes(node).get('href')).endsWith(suffix)));\n+        }\n+    });\n+}"
+    }
+  ]
+}
