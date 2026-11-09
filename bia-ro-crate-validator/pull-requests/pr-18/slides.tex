@@ -1,0 +1,31 @@
+\merged{18}{Vocabulary declarations}{23 OCT 2026}
+\begin{frame}{Align Python with the vocabulary}
+\changeboxes{A voxel-size term existed in the ontology, but was missing from Python's declared list. Looking it up could produce a warning.}{Declare the existing terms in Python, then check that the two lists agree.}
+\vspace{2mm}
+\begin{panel}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.42\textwidth}\eyebrow{Example}\par\texttt{BIA.voxelSizeX}\end{column}
+\begin{column}{.51\textwidth}\small The term was already defined. The fix adds its Python declaration; it does not invent a new metadata field.\end{column}
+\end{columns}
+\end{panel}
+\captiontext{Final scope: 17 declarations, including two classes and 15 properties. The earlier proposal was narrowed after the ontology review.}
+\end{frame}
+
+\begin{frame}{Follow a voxel-size value through parsing}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}
+\begin{panel}\eyebrow{File list: selected columns}\par\vspace{2mm}
+\begin{tabular}{@{}ll@{}}\textbf{Column} & \textbf{Value}\\[1mm]
+\texttt{voxelSizeX} & \texttt{1.25e-7}\\
+\texttt{voxelSizeY} & \texttt{2.50e-7}\\
+\texttt{voxelSizeZ} & \texttt{3.75e-7}
+\end{tabular}\end{panel}
+\end{column}
+\begin{column}{.485\textwidth}
+\point{Read through the real parser}{The regression associates the columns with their declared properties and checks the resulting numbers.}
+\point{Keep the input intact}{The parser must leave the original file-list bytes unchanged.}
+\end{column}
+\end{columns}
+\takeaway{This tests the term lookup and the actual data-reading path together.}
+\captiontext{Synthetic regression values. A complete read–write loop was suggested in review and remains a separate piece of work.}
+\end{frame}

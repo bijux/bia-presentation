@@ -1,0 +1,182 @@
+{
+  "metadata": {
+    "baseRefOid": "4fae69bfca9c782153da3d0e88de1ea21d7c0849",
+    "body": "Declare the 26 existing ontology terms missing from the Python BIA namespace, including `voxelSizeX`, `voxelSizeY` and `voxelSizeZ`.\n\nAddresses [BIOIM-396](https://embl.atlassian.net/browse/BIOIM-396).\n\n- Verify exact coverage of all 105 local ontology terms.\n- Test warning-free voxel lookups and fractional values through the real crate/file-list parser.\n- Include PR #17's fix and regressions for compressed Schema.org responses.\n\nVerification: 32 tests pass on Python 3.13 and 3.14. Lint, lock validation, package builds and wheel-resource checks pass. Model schemas, generated context, ontology definitions, captured crate data and dependencies are unchanged.\n\nAll six [GitHub CI jobs](https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/38721544493) passed tests and package builds across Linux, macOS and Windows on Python 3.13/3.14.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "commits": [
+      {
+        "authoredDate": "2026-10-14T19:38:11Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-22T16:38:20Z",
+        "messageBody": "",
+        "messageHeadline": "fix(ontology): complete BIA namespace declarations",
+        "oid": "eab384bf6a96fea5c6788c660a6b5395e021b533"
+      },
+      {
+        "authoredDate": "2026-10-15T14:36:16Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-22T16:38:47Z",
+        "messageBody": "",
+        "messageHeadline": "test(ontology): remove redundant voxel declaration cases",
+        "oid": "867f9421b2e699006d3193576f00083f5a52ef27"
+      },
+      {
+        "authoredDate": "2026-10-23T15:21:02Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-23T15:21:02Z",
+        "messageBody": "",
+        "messageHeadline": "fix(ontology): align namespace with retained ontology terms",
+        "oid": "84d60b2fa7be1d3499f9af3dd60896269b32277c"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/bia_ro_crate/models/linked_data/ontology_terms.py",
+        "additions": 17,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/test_ontology.py",
+        "additions": 20,
+        "deletions": 9,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "test/test_voxel_namespace.py",
+        "additions": 55,
+        "deletions": 0,
+        "changeType": "ADDED"
+      }
+    ],
+    "headRefOid": "84d60b2fa7be1d3499f9af3dd60896269b32277c",
+    "mergeCommit": {
+      "oid": "89b5b71fa4e821bcdeef55e8469d7aecef3dec44"
+    },
+    "mergedAt": "2026-10-23T15:52:33Z",
+    "number": 18,
+    "state": "MERGED",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-23T15:44:38Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/39980748729/job/120507072381",
+        "name": "test (ubuntu-22.04, 3.13)",
+        "startedAt": "2026-10-23T15:43:44Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-23T15:44:56Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/39980748729/job/120507072328",
+        "name": "test (ubuntu-22.04, 3.14)",
+        "startedAt": "2026-10-23T15:43:44Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-23T15:44:52Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/39980748729/job/120507072385",
+        "name": "test (macos-latest, 3.13)",
+        "startedAt": "2026-10-23T15:43:45Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-23T15:44:33Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/39980748729/job/120507072586",
+        "name": "test (macos-latest, 3.14)",
+        "startedAt": "2026-10-23T15:43:44Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-23T15:45:29Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/39980748729/job/120507072323",
+        "name": "test (windows-latest, 3.13)",
+        "startedAt": "2026-10-23T15:43:46Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-23T15:45:43Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/BioImage-Archive/bia-ro-crate-validator/actions/runs/39980748729/job/120507072206",
+        "name": "test (windows-latest, 3.14)",
+        "startedAt": "2026-10-23T15:43:45Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ],
+    "title": "fix(ontology): complete BIA namespace declarations",
+    "url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/18"
+  },
+  "files": [
+    {
+      "sha": "b3b8af4504b723cf1af46b13f40a689d79d24bc1",
+      "filename": "src/bia_ro_crate/models/linked_data/ontology_terms.py",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 0,
+      "changes": 17,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/84d60b2fa7be1d3499f9af3dd60896269b32277c/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fontology_terms.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/84d60b2fa7be1d3499f9af3dd60896269b32277c/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fontology_terms.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/src%2Fbia_ro_crate%2Fmodels%2Flinked_data%2Fontology_terms.py?ref=84d60b2fa7be1d3499f9af3dd60896269b32277c",
+      "patch": "@@ -86,12 +86,14 @@ class BIA(DefinedNamespace):\n     Dataset: URIRef\n     ExternalReference: URIRef\n     FileList: URIRef\n+    FileReference: URIRef\n     FundingBody: URIRef\n     Grant: URIRef\n     Image: URIRef\n     ImageAcquisitionProtocol: URIRef\n     ImageAnalysisMethod: URIRef\n     ImageCorrelationMethod: URIRef\n+    ImageRepresentation: URIRef\n     Protocol: URIRef\n     Publication: URIRef\n     SignalChannel: URIRef\n@@ -122,6 +124,11 @@ class BIA(DefinedNamespace):\n     biologicalEntityDescription: URIRef\n     channelBiologicalEntity: URIRef\n     channelContentDescription: URIRef\n+    digitalSizeC: URIRef\n+    digitalSizeT: URIRef\n+    digitalSizeX: URIRef\n+    digitalSizeY: URIRef\n+    digitalSizeZ: URIRef\n     doi: URIRef\n     experimentalVariableDescription: URIRef\n     extrinsicVariableDescription: URIRef\n@@ -132,14 +139,20 @@ class BIA(DefinedNamespace):\n     fundingStatement: URIRef\n     growthProtocol: URIRef\n     imageAcquisitionProtocol: URIRef\n+    imageFormat: URIRef\n     imagingInstrumentDescription: URIRef\n     imagingMethodName: URIRef\n     imagingPreparationProtocol: URIRef\n     inputImage: URIRef\n     intrinsicVariableDescription: URIRef\n+    physicalSizeT: URIRef\n+    physicalSizeX: URIRef\n+    physicalSizeY: URIRef\n+    physicalSizeZ: URIRef\n     protocol: URIRef\n     pubmedId: URIRef\n     relatedPublication: URIRef\n+    representation: URIRef\n     resultOf: URIRef\n     role: URIRef\n     sampleOf: URIRef\n@@ -148,8 +161,12 @@ class BIA(DefinedNamespace):\n     sizeInBytes: URIRef\n     spatialInformation: URIRef\n     subject: URIRef\n+    timestepDuration: URIRef\n     transformationDescription: URIRef\n     transformationMatrix: URIRef\n+    voxelSizeX: URIRef\n+    voxelSizeY: URIRef\n+    voxelSizeZ: URIRef\n     website: URIRef\n     xIndex: URIRef\n     yIndex: URIRef"
+    },
+    {
+      "sha": "e927a3424ce8ea40b4f4780ca2ec2936a8ec180e",
+      "filename": "test/test_ontology.py",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 9,
+      "changes": 29,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/84d60b2fa7be1d3499f9af3dd60896269b32277c/test%2Ftest_ontology.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/84d60b2fa7be1d3499f9af3dd60896269b32277c/test%2Ftest_ontology.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Ftest_ontology.py?ref=84d60b2fa7be1d3499f9af3dd60896269b32277c",
+      "patch": "@@ -1,8 +1,13 @@\n import gzip\n+from inspect import get_annotations\n from io import BytesIO\n \n import pytest\n import pytest_check as check\n+from rdflib import Namespace, URIRef\n+from rdflib.graph import Graph\n+from rdflib.namespace import OWL, RDF, RDFS, XSD\n+\n from bia_ro_crate.models.linked_data.ontology_terms import (\n     BIA,\n     CSVW,\n@@ -11,9 +16,6 @@\n     DUBLINCORE,\n     SCHEMA,\n )\n-from rdflib import Namespace, URIRef\n-from rdflib.graph import Graph\n-from rdflib.namespace import OWL, RDF, RDFS, XSD\n \n # TODO: Add a full owl consistency check using an owl reasoner,\n # Note our metaclasses have issues with the python version of owlready2, (to do with python class inheritance, rather than ontology)\n@@ -121,13 +123,22 @@ def test_bia_terms_have_label_and_comment(bia_ontology: Graph):\n \n \n def test_bia_namespace_terms(bia_ontology: Graph):\n-    bia_terms = list(\n-        term for term in bia_ontology.subjects(unique=True) if isinstance(term, URIRef)\n-    )\n+    prefix = \"http://bia/\"\n+    ontology_terms = {\n+        term\n+        for term in bia_ontology.subjects(unique=True)\n+        if isinstance(term, URIRef)\n+        and str(term).startswith(prefix)\n+        and str(term) != prefix\n+    }\n+    declared_terms = {\n+        BIA[name]\n+        for name, annotation in get_annotations(BIA).items()\n+        if annotation is URIRef and not name.startswith(\"_\")\n+    }\n \n-    for attribute in dir(BIA):\n-        if not attribute.startswith(\"_\") and isinstance(attribute, URIRef):\n-            check.is_in(attribute, bia_terms, msg=f\"{attribute} not in BIA ontology\")\n+    assert ontology_terms, \"The bundled ontology contains no local BIA terms\"\n+    assert declared_terms == ontology_terms\n \n \n @pytest.mark.parametrize("
+    },
+    {
+      "sha": "ba5236dd88b3044a0a51c0a3d16f60a89b91e5fa",
+      "filename": "test/test_voxel_namespace.py",
+      "status": "added",
+      "additions": 55,
+      "deletions": 0,
+      "changes": 55,
+      "blob_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/blob/84d60b2fa7be1d3499f9af3dd60896269b32277c/test%2Ftest_voxel_namespace.py",
+      "raw_url": "https://github.com/BioImage-Archive/bia-ro-crate-validator/raw/84d60b2fa7be1d3499f9af3dd60896269b32277c/test%2Ftest_voxel_namespace.py",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/bia-ro-crate-validator/contents/test%2Ftest_voxel_namespace.py?ref=84d60b2fa7be1d3499f9af3dd60896269b32277c",
+      "patch": "@@ -0,0 +1,55 @@\n+import json\n+import warnings\n+from pathlib import Path\n+\n+import pandas as pd\n+\n+from bia_ro_crate.core.parser.ro_crate_parser import ROCrateParser\n+from bia_ro_crate.models.linked_data.ontology_terms import BIA\n+\n+VOXEL_TERMS = (\"voxelSizeX\", \"voxelSizeY\", \"voxelSizeZ\")\n+\n+\n+def test_voxel_columns_preserve_values_through_crate_parsing(tmp_path):\n+    source = Path(__file__).parent / \"validator/input_ro_crate/test_typical_ro_crate\"\n+    metadata_path = tmp_path / \"ro-crate-metadata.json\"\n+    metadata = json.loads((source / metadata_path.name).read_text())\n+    schema = next(entity for entity in metadata[\"@graph\"] if \"column\" in entity)\n+    file_list_path = tmp_path / \"file_list.tsv\"\n+    frame = pd.read_csv(source / file_list_path.name, sep=\"\\t\")\n+    assert not frame.empty\n+\n+    for index, name in enumerate(VOXEL_TERMS, start=1):\n+        column_id = f\"#column-{name}\"\n+        schema[\"column\"].append({\"@id\": column_id})\n+        with warnings.catch_warnings():\n+            warnings.simplefilter(\"error\", UserWarning)\n+            property_url = str(BIA[name])\n+        metadata[\"@graph\"].append(\n+            {\n+                \"@id\": column_id,\n+                \"@type\": \"csvw:Column\",\n+                \"columnName\": name,\n+                \"propertyUrl\": property_url,\n+            }\n+        )\n+        frame[name] = [index * (row + 1) * 1.25e-7 for row in range(len(frame))]\n+\n+    metadata_path.write_text(json.dumps(metadata))\n+    frame.to_csv(file_list_path, sep=\"\\t\", index=False)\n+    before = file_list_path.read_bytes()\n+\n+    parser = ROCrateParser(tmp_path)\n+    parser.parse()\n+    file_list = parser.result.file_list\n+    for name in VOXEL_TERMS:\n+        column_id = file_list.get_column_id_by_property(f\"http://bia/{name}\")\n+        assert column_id == f\"#column-{name}\"\n+        pd.testing.assert_series_equal(\n+            file_list.data[column_id],\n+            frame[name],\n+            check_names=False,\n+            rtol=1e-12,\n+            atol=0,\n+        )\n+    assert file_list_path.read_bytes() == before"
+    }
+  ]
+}

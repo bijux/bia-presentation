@@ -1,0 +1,15 @@
+\sectionmeta{Related work prompted by review}{Merged · 23 Oct 2026}{Muted}{\prlink{18}\enspace review → \prlink{22}\enspace by François Sherwood}
+\begin{frame}{Vocabulary corrections found during review}
+\small Reviewing \prlink{18} prompted the separate ontology review in \prlink{22}.
+\vspace{2mm}
+\begin{panel}
+\begin{tabular}{@{}L{.42\linewidth}L{.48\linewidth}@{}}
+\textbf{Before} & \textbf{Corrected in \prlink{22}}\\[2mm]
+\texttt{schema:Organisation} & \texttt{schema:Organization}\\[2mm]
+\texttt{owl:subClassOf} & \texttt{rdfs:subClassOf}
+\end{tabular}
+\end{panel}
+\vspace{2mm}
+\point{These spellings name different things}{The intended standard class and relationship require the correct identifiers. The review also removed unused local properties in favour of established terms.}
+\captiontext{Related work by François Sherwood. PR \#18 then aligned its final Python declarations with the accepted vocabulary. These are vocabulary corrections, not demonstrated submission failures.}
+\end{frame}
