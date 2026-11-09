@@ -1,0 +1,629 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "fdf6d1a5a9198f8e42137bb31564a50d42b28f80",
+    "body": "Make long study metadata easier to scan with dataset headings, grouped fields and independent record disclosures. Dataset descriptions, counts, formats and voxel information stay visible when records close.\n\n- Add a scoped layout with a thin leading rule, indentation and native keyboard controls.\n- Preserve metadata order and supplied values, including the restored \u201c(as above)\u201d repetition markers. Escape text and validate counts while retaining real zero and existing fallbacks.\n- Keep shared image/gallery presentation separate; give repeated viewer panes unique IDs and preserve annotation hooks and destinations.\n\nCI runs all suites through `npm test` with a bounded preview wait.\n\nRecorded at `eb9ce0cc`: 99 tests passed, zero scoped Astro errors/warnings, and nine component browser comparisons passed. These do not establish a full catalogue build or deployment; Netlify still reports a failed deploy.\n\nIssue: [BIOIM-261](https://embl.atlassian.net/browse/BIOIM-261)\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABbUJBow",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | eb9ce0cc026db174bf2ab141c613a0dbd733f007 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ace569c2351a6c734ecf5b0 |",
+        "createdAt": "2026-10-12T16:09:07Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/196#issuecomment-6128026019",
+        "viewerDidAuthor": false
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABbj3toQ",
+        "author": {
+          "login": "bijux"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "# Reviewing dataset metadata \u2014 PR #196\n\nReview head: `eb9ce0cc026db174bf2ab141c613a0dbd733f007`, including the restored \u201c(as above)\u201d markers.\n\nPlease compare the PR and main using the same study and data. Headings, a thin leading rule and indentation should make dataset/group/record relationships clearer without losing metadata. Paths below follow `/bioimage-archive`.\n\n| Page | Please check | Expected result |\n| --- | --- | --- |\n| `/study/S-BIAD2808` | Find the repeated FIB-SEM records; open and close them. | Repeated records show \u201c(as above)\u201d beside their titles, even after opening. The first occurrence is unmarked. |\n| `/study/S-BIAD3335` | Compare dataset headings, Biosamples, organism names and descriptions with main. | The hierarchy is clear; supplied values, order and taxonomy links remain. Field labels do not overpower record titles. |\n| `/study/EMPIAR-12104` | Close records in different datasets. | Each disclosure works independently. Dataset descriptions, counts, formats and supplied voxel information stay visible. |\n| `/study/S-BIAD3397` | Compare summary counts, formats and acquisition fields. | Supplied values remain; no FBBI row appears without an identifier. |\n\nTab to a summary, close with Space and reopen with Enter. Focus should stay visible and neighbouring records keep their state. Repeat with JavaScript disabled, at 375px and at 200% text size; check long values wrap without clipping.\n\nAlso check `/image/001b8ef2-7a5e-4b94-b91c-d93f5095ee39` and an image linked from `/galleries/ai/analysed-studies`. Dataset indentation should not spread to shared image metadata; values, annotation controls and viewer destinations should remain usable.\n\nCounts depend on live data. Real zero remains `0`; missing or invalid counts use a valid fallback or `Not reported`. Initial disclosure state comes from the metadata, with no added saved-state mechanism.\n\n**Run locally**\n\nUse Node 22 and a separate checkout outside your existing source tree:\n\n```sh\ngit clone https://github.com/BioImage-Archive/BIA-astro.git BIA-astro-metadata-review\ncd BIA-astro-metadata-review\ngit fetch origin pull/196/head\ngit switch --detach FETCH_HEAD\ngit rev-parse HEAD\nnpm ci\nnpm test\nnpm run astro -- check\nnpm run dev -- --host 127.0.0.1 --port 4399\n```\n\nConfirm the SHA above and inspect each result. Open `http://localhost:4399/bioimage-archive/study/S-BIAD2808`; stop with Ctrl-C.\n\nRecorded checks: **99 tests passed**, zero scoped Astro errors/warnings and nine JavaScript-disabled component comparisons across Chromium, Firefox and WebKit. A full catalogue build, full-page browser review and screen-reader checks were not repeated for this correction. Netlify reports a failed deployment; passing readiness/link checks alone do not establish this revision is deployed.\n\nReport concerns with the study URL, field/record, observed difference and reproduction steps.\n",
+        "createdAt": "2026-10-13T11:28:07Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/196#issuecomment-6144519585",
+        "viewerDidAuthor": true
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABbnp_rQ",
+        "author": {
+          "login": "tzulueta"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "[![issue(blocking)](https://img.shields.io/badge/issue-blocking-374151?labelColor=EF4444)](https://pullpo.io/cc?l=issue&d=blocking) \r\nWe have somehow lost the **(as above)** text that appears to the right of metadata blocks that are repeated, can you please add that back?\r\n\r\nFor example in S-BIAD2808, we have this on beta:\r\n\r\n<img width=\"327\" height=\"79\" alt=\"Screenshot 2026-10-13 at 15 58 36\" src=\"https://github.com/user-attachments/assets/bac494c9-cae3-457a-8d5f-a3d70c533516\" />\r\n\r\nAnd this on your PR:\r\n\r\n<img width=\"331\" height=\"101\" alt=\"Screenshot 2026-10-13 at 15 59 10\" src=\"https://github.com/user-attachments/assets/18123db6-7197-439c-a718-9607f983875b\" />\r\n\r\n",
+        "createdAt": "2026-10-13T14:59:18Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/196#issuecomment-6148489133",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-12T14:56:25Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-12T14:56:25Z",
+        "messageBody": "",
+        "messageHeadline": "feat(study): BIOIM-261 group dataset metadata with native disclosures",
+        "oid": "a97bd5c384fc0a67a956002964c998c06a7cf868"
+      },
+      {
+        "authoredDate": "2026-10-12T14:57:16Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-12T14:57:16Z",
+        "messageBody": "",
+        "messageHeadline": "test(metadata): BIOIM-261 cover summaries and ontology links",
+        "oid": "24c2fbefa6e4af8b138714f23164ced4d4b1539f"
+      },
+      {
+        "authoredDate": "2026-10-12T14:58:03Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-12T14:58:03Z",
+        "messageBody": "",
+        "messageHeadline": "ci(metadata): BIOIM-261 check dataset rendering on pull requests",
+        "oid": "9556a2702f648c7a23495ea20207a0a6cbc48d82"
+      },
+      {
+        "authoredDate": "2026-10-12T16:26:37Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-12T16:26:37Z",
+        "messageBody": "",
+        "messageHeadline": "fix(ci): BIOIM-261 allow bounded netlify preview readiness",
+        "oid": "4b9a1c931a9055bd36a8deab32823e436e228fd6"
+      },
+      {
+        "authoredDate": "2026-10-12T16:27:44Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-12T16:27:44Z",
+        "messageBody": "",
+        "messageHeadline": "ci(tests): BIOIM-261 run all application suites in one job",
+        "oid": "bcf91e510f80e3111ca184af508904a8b4d46277"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:20Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:20Z",
+        "messageBody": "",
+        "messageHeadline": "fix(metadata): separate dataset presentation from escaped shared values",
+        "oid": "e7075b46e1d4f726257fcac5a41f6725669b11ac"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:20Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:20Z",
+        "messageBody": "",
+        "messageHeadline": "fix(gallery): keep repeated viewer metadata identifiers unique",
+        "oid": "0ab4f931a522b68a8073b389e0a3dbee8e583e24"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:21Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:21Z",
+        "messageBody": "\u2026 changes",
+        "messageHeadline": "test(files): retain iframe and pressed-state contracts across styling\u2026",
+        "oid": "c8dee353f2d0f137721db4e7af6f14ac049a3aa6"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:21Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:21Z",
+        "messageBody": "",
+        "messageHeadline": "ci(tests): use recursive discovery and retain focused metadata checks",
+        "oid": "791ab18be1baca7194c7a91d36a32b1971384780"
+      },
+      {
+        "authoredDate": "2026-10-13T01:38:19Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:40:18Z",
+        "messageBody": "",
+        "messageHeadline": "fix(metadata): reject invalid file-count cardinalities",
+        "oid": "5f24c28b2cb4548657660fd8033d589df588b342"
+      },
+      {
+        "authoredDate": "2026-10-13T06:45:45Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T06:45:45Z",
+        "messageBody": "",
+        "messageHeadline": "fix(metadata): validate exact file count strings before conversion",
+        "oid": "5e1496bc7dbb5135753e323c4571f4343f6d6331"
+      },
+      {
+        "authoredDate": "2026-10-13T10:39:59Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T10:39:59Z",
+        "messageBody": "",
+        "messageHeadline": "chore(git): merge accepted main into dataset metadata layout",
+        "oid": "a5eb066de347f55969b4f69e94e762df3d467426"
+      },
+      {
+        "authoredDate": "2026-10-13T16:03:34Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T16:03:34Z",
+        "messageBody": "\u2026alues",
+        "messageHeadline": "fix(metadata): restore repeated-record markers and verify displayed v\u2026",
+        "oid": "eb9ce0cc026db174bf2ab141c613a0dbd733f007"
+      }
+    ],
+    "files": [
+      {
+        "path": ".github/workflows/basic_checks.yaml",
+        "additions": 5,
+        "deletions": 14,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "package.json",
+        "additions": 1,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/DatasetDetail.astro",
+        "additions": 19,
+        "deletions": 62,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/DatasetInfo.astro",
+        "additions": 46,
+        "deletions": 175,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/DatasetMetadataRecord.astro",
+        "additions": 21,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "src/components/ai-gallery/ImageInfo.astro",
+        "additions": 9,
+        "deletions": 11,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/ai-gallery/ImageMetadata.astro",
+        "additions": 6,
+        "deletions": 6,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/formatting/file-counts.mjs",
+        "additions": 35,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "src/components/formatting/metadata-values.js",
+        "additions": 24,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "src/components/formatting/plain-text.js",
+        "additions": 9,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "src/pages/study/[accessionID].astro",
+        "additions": 2,
+        "deletions": 5,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/styles/dataset-metadata.css",
+        "additions": 122,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/browser/file-view-controls.test.mjs",
+        "additions": 40,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/formatting/file-counts.test.mjs",
+        "additions": 29,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/metadata/dataset-rendering.test.mjs",
+        "additions": 333,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/metadata/fixtures/dataset-metadata.astro",
+        "additions": 47,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/metadata/fixtures/dataset-metadata.mjs",
+        "additions": 88,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/metadata/fixtures/invalid-dataset.astro",
+        "additions": 4,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/metadata/metadata-values.test.mjs",
+        "additions": 39,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/ontology/metadata-rendering.test.mjs",
+        "additions": 31,
+        "deletions": 20,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+    "mergeCommit": {
+      "oid": "dd5d7a2a2c0b1f535e95a58e50a9b465313d8031"
+    },
+    "mergedAt": "2026-10-16T08:22:53Z",
+    "number": 196,
+    "state": "MERGED",
+    "title": "feat(study): group dataset metadata for clearer navigation",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/196"
+  },
+  "files": [
+    {
+      "sha": "541dbf6cc40005a6fcf9887624d9efef1092ec57",
+      "filename": ".github/workflows/basic_checks.yaml",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 14,
+      "changes": 19,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/.github%2Fworkflows%2Fbasic_checks.yaml?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -8,7 +8,7 @@ env:\n   site_name: bia-beta-website # remainder added by netlify\n \n jobs:\n-  news-tests:\n+  tests:\n     runs-on: ubuntu-latest\n     permissions:\n       contents: read\n@@ -21,16 +21,18 @@ jobs:\n           node-version: 22\n           cache: npm\n       - run: npm ci\n-      - run: npm run test:news\n+      - run: npm test\n \n   wait-for-deploy:\n     runs-on: ubuntu-latest\n+    timeout-minutes: 22\n     steps:\n       - name: Waiting for 200 from the Netlify Preview\n         uses: jakepartusch/wait-for-netlify-action@v1.4\n         with:\n           site_name: ${{ env.site_name }}\n-          max_timeout: 180\n+          max_timeout: 1200\n+          base_path: /bioimage-archive/\n \n   link-check:\n     needs: wait-for-deploy\n@@ -46,14 +48,3 @@ jobs:\n             --ignore-url '.*\\/dataset\\/?.*' \\\n             --ignore-url '.*\\/sodataset\\/?.*' \\\n             --ignore-url '.*\\/aidataset\\/?.*'\n-\n-  fbbi-tests:\n-    runs-on: ubuntu-latest\n-    steps:\n-      - uses: actions/checkout@v6\n-      - uses: actions/setup-node@v4\n-        with:\n-          node-version: 22\n-          cache: npm\n-      - run: npm ci\n-      - run: npm run test:fbbi"
+    },
+    {
+      "sha": "98f9db296a9d0616b352bd52aca05ffffb2e1299",
+      "filename": "package.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/package.json",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/package.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/package.json?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -11,6 +11,7 @@\n     \"prod\": \"NODE_ENV=production PORT=8080 HOST=0.0.0.0 node dist/bioimage-archive/server/entry.mjs\",\n     \"local\": \"astro check && astro build && astro preview\",\n     \"test\": \"node --test \\\"tests/**/*.test.mjs\\\"\",\n+    \"test:metadata\": \"node --test tests/metadata/*.test.mjs\",\n     \"test:fbbi\": \"node --test tests/ontology/*.test.mjs\",\n     \"test:news\": \"node --test tests/news/*.test.mjs\"\n   },"
+    },
+    {
+      "sha": "ebc1d85139b34327161aa646378b9e41361d72fb",
+      "filename": "src/components/DatasetDetail.astro",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 62,
+      "changes": 81,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2FDatasetDetail.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2FDatasetDetail.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FDatasetDetail.astro?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -1,67 +1,24 @@\n ---\n-import external_link from  \"../assets/bioimage-archive/external-link-svgrepo-com.png\";\n-import { multilineTextRender} from \"./SharedJSFunctions.js\"\n-import { renderFbbiTermsHtml } from \"./formatting/fbbi-terms.mjs\";\n+import external_link from \"../assets/bioimage-archive/external-link-svgrepo-com.png\";\n+import { renderMetadataValue } from \"./formatting/metadata-values.js\";\n \n-\n-var { data, fieldMap } = Astro.props;\n-\n-function taxonRenderWithLink(taxon) {\n-   \n-    const stringText = \n-        taxon[\"common_name\"] && taxon[\"scientific_name\"] ? `<i>${taxon[\"scientific_name\"]}</i> (${taxon[\"common_name\"]})` :\n-        taxon[\"common_name\"] ? taxon[\"common_name\"] :\n-        taxon[\"scientific_name\"] ? `<i>${taxon[\"scientific_name\"]}</i>` : null\n-\n-    if (taxon[\"ncbi_id\"]) {\n-        return `<li class=\"vf-content\"> ${stringText} <sup><a href=\\\"https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=${taxon[\"ncbi_id\"]}\\\">${taxon[\"ncbi_id\"]} <img src=\\\"${external_link.src}\\\" width=\"15\" style=\"vertical-align:middle;margin:0px 0px 4px 0px\"/></a></sup></li>`;\n-    } else {\n-        return `<li class=\"vf-content\"> ${stringText}</li>`;\n-    }\n-}\n-\n-function growthProtocolRender(growthProtocol) {\n-    return growthProtocol[\"protocol_description\"]\n-}\n-\n-\n-function renderValue(key, value) {\n-    if (key === \"organism_classification\") {\n-        return `<ul>\n-            ${value.map((taxon) => taxonRenderWithLink(taxon)).join(\"\")} \n-            </ul>`;\n-    } else if (key === \"growth_protocol\") {\n-        return `${growthProtocolRender(value)}`;\n-    } else if (key === \"fbbi_id\") {\n-        return renderFbbiTermsHtml(value);\n-    } else {\n-        return multilineTextRender(value.toString().replace(/[\\r\\n|\\r|\\n]+/g, \", \"))\n-    }\n-}\n-\n-const renderField = Object.keys(fieldMap).map((key) => {\n-    if (key in fieldMap && !(data[key] == null)) {\n-        if (Array.isArray(data[key])) {\n-            if (data[key].length > 0) {\n-            return `<div style=\"overflow-wrap: anywhere;\"><b>${fieldMap[key]}:</b>&nbsp; ${renderValue(key, data[key])}</div>`;\n-            }\n-        } else {\n-            return `<div style=\"overflow-wrap: anywhere;\"><b>${fieldMap[key]}:</b>&nbsp; ${renderValue(key, data[key])}</div>`;\n-        }\n-    }\n-});\n-\n-if (!(\"default_open\" in data) ) {\n-    data.default_open = \"True\"\n-}\n+const { data, fieldMap } = Astro.props;\n+const fields = Object.keys(fieldMap).filter(key => data[key] != null && (!Array.isArray(data[key]) || data[key].length > 0));\n+const defaultOpen = \"default_open\" in data ? data.default_open : true;\n+const initiallyOpen = Boolean(defaultOpen) && defaultOpen !== \"False\" && defaultOpen !== \"false\";\n ---\n \n-<details open={\"default_open\" in data ? data.default_open: \"True\"} style=\"margin-bottom: 0.5rem;\">\n-    <summary>\n-        <b>{data.title}</b> {data.default_open? ' ':'(as above)'}\n-    </summary>\n-\n-    <ul>\n-        <Fragment set:html={renderField} ` />\n-    </ul>\n+<details open={initiallyOpen} style=\"margin-bottom: 0.5rem;\">\n+    <summary><b>{data.title}</b> {!initiallyOpen ? '(as above)' : ''}</summary>\n+    <div class=\"metadata-fields\">\n+        {fields.map(key => (\n+            <div style=\"overflow-wrap: anywhere;\">\n+                <b>{fieldMap[key]}:</b>&nbsp; <Fragment set:html={renderMetadataValue(key, data[key], external_link.src)} />\n+            </div>\n+        ))}\n+    </div>\n </details>\n+\n+<style>\n+    .metadata-fields { padding-left: 20px; }\n+</style>"
+    },
+    {
+      "sha": "73958b0801739cf736a4a2728dd9020030976e95",
+      "filename": "src/components/DatasetInfo.astro",
+      "status": "modified",
+      "additions": 46,
+      "deletions": 175,
+      "changes": 221,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2FDatasetInfo.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2FDatasetInfo.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FDatasetInfo.astro?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -1,17 +1,11 @@\n ---\n import fieldMap from \"../data/metadata-field-name-mapping.json\";\n-import DatasetDetail from \"./DatasetDetail.astro\";\n+import DatasetMetadataRecord from \"./DatasetMetadataRecord.astro\";\n+import { validFileCount } from \"./formatting/file-counts.mjs\";\n+import \"../styles/dataset-metadata.css\";\n \n const { dataset, datasetFileSummaryString = null } = Astro.props;\n-const biosampleMap = fieldMap[\"biosample\"];\n-const sippMap = fieldMap[\"specimen_imaging_preparation_protocol\"];\n-const sgpMap = fieldMap[\"specimen_growth_protocol\"];\n-const imageAcquisitionMap = fieldMap[\"image_acquisition\"];\n-const analysisMethodMap = fieldMap[\"analysis_method\"];\n-const annotationMethodMap = fieldMap[\"annotation_method\"];\n-const correlationMethodMap = fieldMap[\"correlation_method\"];\n-\n-const detail_section_style= \"margin-bottom: 1rem;\"\n+const hasDescription = dataset.description != null && dataset.description !== \"\";\n \n function getAdditionalMetadataValue(name) {\n     const metadata = dataset?.additional_metadata?.find((item) => item?.name === name);\n@@ -28,17 +22,15 @@ function getFileTypeCountEntries(fileTypeCounts) {\n         : Object.entries(fileTypeCounts);\n \n     return entries\n-        .filter(([extension, count]) =>\n+        .filter(([extension]) =>\n             typeof extension === \"string\" &&\n             extension.length > 0 &&\n             extension !== \"file\" &&\n-            extension !== \"directory\" &&\n-            count != null &&\n-            Number.isFinite(Number(count))\n+            extension !== \"directory\"\n         )\n         .map(([extension, count]) => ({\n             extension: extension.replace(/^\\./, \"\"),\n-            count: Number(count),\n+            count: validFileCount(count),\n         }));\n }\n \n@@ -60,23 +52,26 @@ function formatVoxelSizes(voxelSizes) {\n \n const metadataFileTypeCounts = getAdditionalMetadataValue(\"file_type_counts\");\n const metadataFileTypeCountEntries = getFileTypeCountEntries(metadataFileTypeCounts);\n-const fileTypeCountEntries = metadataFileTypeCountEntries.length > 0\n+const hasMetadataFileTypeCounts = metadataFileTypeCountEntries.some(({ count }) => count != null);\n+const selectedFileTypeCountEntries = hasMetadataFileTypeCounts\n     ? metadataFileTypeCountEntries\n     : getFileTypeCountEntries(dataset?.file_type_counts);\n+const fileTypeCountEntries = selectedFileTypeCountEntries.filter(({ count }) => count != null);\n const formattedFileTypeCounts = fileTypeCountEntries\n     .map(({ extension, count }) => `${extension} (${count})`)\n     .join(\", \");\n-const hasMetadataFileTypeCounts = metadataFileTypeCountEntries.length > 0;\n const metadataVoxelSize = formatVoxelSizes(getAdditionalMetadataValue(\"voxel_sizes\"));\n const voxelSize = metadataVoxelSize ?? (dataset?.physical_voxel_size\n     ? { label: \"Physical Voxel Size\", value: dataset.physical_voxel_size }\n     : null);\n-const totalFileTypeCount = fileTypeCountEntries.length > 0\n+// A partial set of valid format counts cannot establish a complete file total.\n+const summedFileTypeCount = fileTypeCountEntries.length > 0 && selectedFileTypeCountEntries.every(({ count }) => count != null)\n     ? fileTypeCountEntries.reduce((total, { count }) => total + count, 0)\n     : null;\n+const totalFileTypeCount = validFileCount(summedFileTypeCount);\n const dsFromFileList = datasetFileSummaryString?.datasets?.find((ds) => ds.dataset == dataset.title) ?? null;\n const fileCountsFromFileList = dsFromFileList?.file_count ?? null;\n-const fileCount = totalFileTypeCount ?? fileCountsFromFileList ?? dataset?.image_count ?? null;\n+const fileCount = totalFileTypeCount ?? validFileCount(fileCountsFromFileList) ?? validFileCount(dataset?.image_count);\n const formatsFromFileList = dsFromFileList\n     ? [\n         dsFromFileList.data_format ? `${dsFromFileList.data_format}` : \"\",\n@@ -90,163 +85,39 @@ const fileFormatsLabel = hasMetadataFileTypeCounts\n const fileFormats = hasMetadataFileTypeCounts\n     ? formattedFileTypeCounts\n     : formatsFromFileList || formattedFileTypeCounts;\n----\n-<style>\n-    .details > div{\n-        padding-left: 20px\n+const groups = [\n+    [\"biological_entity\", \"biosample\", \"Biosamples\"],\n+    [\"specimen_imaging_preparation_protocol\", \"specimen_imaging_preparation_protocol\", \"Specimen Preparation Protocols\"],\n+    [\"acquisition_process\", \"image_acquisition\", \"Image Acquisition Processes\"],\n+    [\"other_creation_process\", \"specimen_growth_protocol\", \"Creation Protocols\"],\n+    [\"analysis_method\", \"analysis_method\", \"Image Analysis Methods\"],\n+    [\"correlation_method\", \"correlation_method\", \"Correlation Methods\"],\n+    [\"annotation_process\", \"annotation_method\", \"Annotation Methods\"],\n+].map(([property, mapKey, label]) => {\n+    const records = dataset[property] ?? [];\n+    if (!Array.isArray(records)) {\n+        throw new TypeError(`Dataset ${dataset.title ?? dataset.uuid ?? \"(untitled)\"}: ${property} must be an array`);\n     }\n-</style>\n+    return { property, fields: fieldMap[mapKey], label, records };\n+});\n \n-<div style=\"margin-bottom: 1rem;\">\n-    \n-    <div>\n-        <b style=\"font-size: 14pt;\">{dataset.title}</b>\n-    </div>\n-    <div class=\"details\">\n-\n-        <div style={detail_section_style}>\n-            <b>Description:</b>&nbsp;{dataset.description}\n-        </div>\n-        {\n-            voxelSize && (\n-                <div style={detail_section_style}>\n-                    <b>{voxelSize.label}:</b>&nbsp;{voxelSize.value}\n-                </div>\n-            )\n-        }\n-        <div style={detail_section_style}>\n-            <b>Number of images/files:</b>&nbsp;{fileCount ?? \"Not reported\"}\n+---\n+<section class=\"dataset-metadata\">\n+    <h3 class=\"dataset-metadata__title\">{dataset.title || \"Untitled dataset\"}</h3>\n+    <div class=\"dataset-metadata__body\">\n+        <div class=\"dataset-metadata__overview\">\n+            {hasDescription && <p><b>Description:</b> {dataset.description}</p>}\n+            {voxelSize && <p><b>{voxelSize.label}:</b> {voxelSize.value}</p>}\n+            <p><b>Number of images/files:</b> {fileCount ?? \"Not reported\"}</p>\n+            {fileFormats && <p><b>{fileFormatsLabel}:</b> {fileFormats}</p>}\n         </div>\n-        {\n-            (formattedFileTypeCounts || formatsFromFileList) && (\n-                <div style={detail_section_style}>\n-                    <b>{fileFormatsLabel}:</b>&nbsp;{fileFormats}\n-                </div>\n-            )\n-        }\n-        {\n-            \"biological_entity\" in dataset &&\n-                dataset.biological_entity &&\n-                dataset.biological_entity.length > 0 && (\n-                    <div class=\"details\">\n-                        <b>Biosamples:</b>\n-                        <div style={detail_section_style}>\n-                            {dataset.biological_entity.map((biosample) => (\n-                                <DatasetDetail\n-                                    data={biosample}\n-                                    fieldMap={biosampleMap}\n-                                />\n-                            ))}\n-                        </div>\n-                    </div>\n-                )\n-        }\n-        {\n-            \"specimen_imaging_preparation_protocol\" in dataset &&\n-                dataset.specimen_imaging_preparation_protocol &&\n-                dataset.specimen_imaging_preparation_protocol.length > 0 && (\n-                    <div class=\"details\">\n-                        <b>Specimen Preparation Protocols:</b>\n-                        <div style={detail_section_style}>\n-                            {dataset.specimen_imaging_preparation_protocol.map(\n-                                (sipp) => (\n-                                    <DatasetDetail\n-                                        data={sipp}\n-                                        fieldMap={sippMap}\n-                                    />\n-                                ),\n-                            )}\n-                        </div>\n-                    </div>\n-                )\n-        }\n-        {\n-            \"acquisition_process\" in dataset &&\n-                dataset.acquisition_process &&\n-                dataset.acquisition_process.length > 0 && (\n-                    <div class=\"details\">\n-\n-                    <b>Image Acquisition Processes:</b>\n-                    <div style={detail_section_style}>\n-                        {dataset.acquisition_process.map(\n-                            (image_acquisition) => (\n-                                <DatasetDetail\n-                                    data={image_acquisition}\n-                                    fieldMap={imageAcquisitionMap}\n-                                />\n-                            ),\n-                        )}\n-                    </div>\n-                    </div>\n-                )\n-        }\n-        {\n-            \"other_creation_process\" in dataset &&\n-                dataset.other_creation_process &&\n-                dataset.other_creation_process.length > 0 && (\n-                                        <div class=\"details\">\n-\n-                    <b>Creation Protocols:</b>\n-                    <div style={detail_section_style}>\n-                        {dataset.other_creation_process.map(\n-                            (sgp) => (\n-                                <DatasetDetail\n-                                    data={sgp}\n-                                    fieldMap={sgpMap}\n-                                />\n-                            ),\n-                        )}\n-                    </div>\n-                                        </div>\n-                )\n-        }\n-        {\n-            \"analysis_method\" in dataset && dataset.analysis_method && dataset.analysis_method.length > 0 && (\n-                <div class=\"details\">\n-                    <b>Image Analysis Methods:</b>\n-                    <div style={detail_section_style}>\n-                        {dataset.analysis_method.map((analysis_method) => (\n-                            <DatasetDetail\n-                                data={analysis_method}\n-                                fieldMap={analysisMethodMap}\n-                            />\n-                        ))}\n-                    </div>\n-                    </div>\n-                \n-            )\n-        }\n-        {\n-            \"correlation_method\" in dataset && dataset.correlation_method && dataset.correlation_method.length > 0 && (\n-                                    <div class=\"details\">\n-\n-                <b>Correlation Methods:</b>\n-                <div style={detail_section_style}>\n-                    {dataset.correlation_method.map((correlation_method) => (\n-                        <DatasetDetail\n-                            data={correlation_method}\n-                            fieldMap={correlationMethodMap}\n-                        />\n-                    ))}\n-                </div>\n-                                    </div>\n-            )\n-        }\n-        {\n-            \"annotation_process\" in dataset && dataset.annotation_process && dataset.annotation_process.length > 0 && (\n-                                    <div class=\"details\">\n-\n-                <b>Annotation Methods:</b>\n-                <div style={detail_section_style}>\n-                    {dataset.annotation_process.map((annotation_method) => (\n-                        <DatasetDetail\n-                            data={annotation_method}\n-                            fieldMap={annotationMethodMap}\n-                        />\n-                    ))}\n-                </div>\n-                </div>\n-            )\n-        }\n+        {groups.filter(group => group.records.length > 0).map(group => (\n+            <section class=\"dataset-metadata__group\" data-metadata-group={group.property}>\n+                <h4 class=\"dataset-metadata__group-title\">{group.label}</h4>\n+                {group.records.map(record => (\n+                    <DatasetMetadataRecord data={record} fieldMap={group.fields} />\n+                ))}\n+            </section>\n+        ))}\n     </div>\n-</div>\n+</section>"
+    },
+    {
+      "sha": "9297124269717dc89f89b1100e8998d33f833fa8",
+      "filename": "src/components/DatasetMetadataRecord.astro",
+      "status": "added",
+      "additions": 21,
+      "deletions": 0,
+      "changes": 21,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2FDatasetMetadataRecord.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2FDatasetMetadataRecord.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FDatasetMetadataRecord.astro?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,21 @@\n+---\n+import external_link from \"../assets/bioimage-archive/external-link-svgrepo-com.png\";\n+import { renderMetadataValue } from \"./formatting/metadata-values.js\";\n+\n+const { data, fieldMap } = Astro.props;\n+const fields = Object.keys(fieldMap).filter(key => data[key] != null && (!Array.isArray(data[key]) || data[key].length > 0));\n+const defaultOpen = \"default_open\" in data ? data.default_open : true;\n+const initiallyOpen = Boolean(defaultOpen) && defaultOpen !== \"False\" && defaultOpen !== \"false\";\n+---\n+\n+<details class=\"dataset-metadata__record\" open={initiallyOpen}>\n+    <summary><b>{data.title || \"Untitled record\"}</b> {!initiallyOpen ? '(as above)' : ''}</summary>\n+    <dl class=\"dataset-metadata__fields\">\n+        {fields.map(key => (\n+            <div class=\"dataset-metadata__field\" data-metadata-field={key}>\n+                <dt><b>{fieldMap[key]}:</b></dt>{\" \"}\n+                <dd><Fragment set:html={renderMetadataValue(key, data[key], external_link.src, true)} /></dd>\n+            </div>\n+        ))}\n+    </dl>\n+</details>"
+    },
+    {
+      "sha": "4610604760e8663274d322f4d23bbbb93df6fd3b",
+      "filename": "src/components/ai-gallery/ImageInfo.astro",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 11,
+      "changes": 20,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2Fai-gallery%2FImageInfo.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2Fai-gallery%2FImageInfo.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fai-gallery%2FImageInfo.astro?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -7,20 +7,18 @@ const publicUrl = getPublicVisualisationURI(url);\n const vizarrHref = buildVizarrViewerURL(publicUrl);\n const itkHref = buildITKViewerURL(publicUrl);\n \n-const vizarrViewer = text == \"Annotation\"? \"OpenAnnotationInVizarr\": \"OpenSourceInVizarr\";\n-const itkViewer = text == \"Annotation\"? \"OpenAnnotationInITK\": \"OpenSourceInITK\";\n+// Preserve carousel hooks for the single annotation pane; repeated panes use their copy-button key.\n+const viewerPrefix = text === \"Annotation\" ? \"OpenAnnotation\" : text === \"Source Image\" ? \"OpenSource\" : btnID;\n+const vizarrViewer = `${viewerPrefix}InVizarr`;\n+const itkViewer = `${viewerPrefix}InITK`;\n+const metadataIdPrefix = text === \"Annotation\" ? \"annotated\" : btnID;\n \n ---\n <div style=\"min-width: 48%\">\n-    <a target=\"_blank\" href={vizarrHref ?? \"#\"} id={vizarrViewer}>\n-        <button class=\"vf-button vf-button--primary vf-button--sm\">Open {text} in Vizarr viewer</button>\n-    </a> \n-    <a target=\"_blank\" href={itkHref ?? \"#\"} id={itkViewer}>\n-        <button class=\"vf-button vf-button--primary vf-button--sm\">Open {text} in ITK viewer</button>\n-    </a>\n-    <button class=\"vf-button vf-button--primary vf-button--sm\" id={btnID} data-url={publicUrl ?? url}>Copy {text} OME-Zarr URI</button><br/>\n-    <ImageMetadata imageRep={imageRep} imageAtrributes={imageAtrributes} />\n-    </div>\n+    <a target=\"_blank\" href={vizarrHref ?? \"#\"} id={vizarrViewer} class=\"vf-button vf-button--primary vf-button--sm bia-button\">Open {text} in Vizarr viewer</a>\n+    <a target=\"_blank\" href={itkHref ?? \"#\"} id={itkViewer} class=\"vf-button vf-button--primary vf-button--sm bia-button\">Open {text} in ITK viewer</a>\n+    <button class=\"vf-button vf-button--primary vf-button--sm bia-button\" id={btnID} data-url={publicUrl ?? url}>Copy {text} OME-Zarr URI</button><br/>\n+    <ImageMetadata idPrefix={metadataIdPrefix} imageRep={imageRep} imageAtrributes={imageAtrributes} />\n </div>\n <script type=\"module\">\n   window.addEventListener(\"DOMContentLoaded\", () => {"
+    },
+    {
+      "sha": "2c1ab7a283faef72cd3ac83643250a4df3465f62",
+      "filename": "src/components/ai-gallery/ImageMetadata.astro",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 6,
+      "changes": 12,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2Fai-gallery%2FImageMetadata.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2Fai-gallery%2FImageMetadata.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fai-gallery%2FImageMetadata.astro?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -1,5 +1,5 @@\n ---\n-const { imageRep, imageAtrributes} = Astro.props;\n+const { imageRep, imageAtrributes, idPrefix = \"annotated\" } = Astro.props;\n \n function getMicronSize(rep) {\n   if (!rep?.voxel_physical_size_x || !rep?.voxel_physical_size_y) return [\"0\", \"0\"];\n@@ -12,13 +12,13 @@ function getMicronSize(rep) {\n const [tissue_x, tissue_y] = getMicronSize(imageRep);\n ---\n <h3>Image metadata</h3>\n-    <b>Image size: </b> <span id=\"annotated-size\">{tissue_x}\u03bcm x {tissue_y}\u03bcm</span><br>\n-    <span id=\"annotated-pixels\">{imageRep?.size_x} x {imageRep?.size_y} pixels</span><br />\n-    <span id=\"annotated-channels\">{imageRep?.size_c} channels</span><br />\n-    <span id=\"annotated-timesteps\">{imageRep?.size_t} timesteps</span>\n+    <b>Image size: </b> <span id={`${idPrefix}-size`}>{tissue_x}\u03bcm x {tissue_y}\u03bcm</span><br>\n+    <span id={`${idPrefix}-pixels`}>{imageRep?.size_x} x {imageRep?.size_y} pixels</span><br />\n+    <span id={`${idPrefix}-channels`}>{imageRep?.size_c} channels</span><br />\n+    <span id={`${idPrefix}-timesteps`}>{imageRep?.size_t} timesteps</span>\n     <br /> <br />\n     \n-    <div id=\"annotated-metadata\">\n+    <div id={`${idPrefix}-metadata`}>\n     {\n       imageAtrributes && Object.keys(imageAtrributes).length === 0 ?\n       <span></span> : ("
+    },
+    {
+      "sha": "c888941a909b25755b55518d07c88e5707b96638",
+      "filename": "src/components/formatting/file-counts.mjs",
+      "status": "added",
+      "additions": 35,
+      "deletions": 0,
+      "changes": 35,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2Fformatting%2Ffile-counts.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2Fformatting%2Ffile-counts.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fformatting%2Ffile-counts.mjs?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,35 @@\n+const maximumCount = BigInt(Number.MAX_SAFE_INTEGER);\n+const decimal = /^([+-]?)(?:(\\d+)(?:\\.(\\d*))?|\\.(\\d+))(?:[eE]([+-]?\\d+))?$/;\n+const radix = /^0(?:[xX][\\da-fA-F]+|[oO][0-7]+|[bB][01]+)$/;\n+\n+// Validate string cardinalities before numeric conversion can round a fraction or underflow.\n+export function validFileCount(value) {\n+    if (typeof value === \"number\") return Number.isSafeInteger(value) && value >= 0 ? value : null;\n+    if (typeof value !== \"string\") return null;\n+    const text = value.trim();\n+    if (radix.test(text)) {\n+        const count = BigInt(text);\n+        return count <= maximumCount ? Number(count) : null;\n+    }\n+    const match = decimal.exec(text);\n+    if (!match) return null;\n+    const fraction = match[3] ?? match[4] ?? \"\";\n+    let digits = ((match[2] ?? \"\") + fraction).replace(/^0+/, \"\");\n+    if (digits === \"\") return 0;\n+    if (match[1] === \"-\") return null;\n+    const exponent = Number(match[5] ?? 0);\n+    if (!Number.isSafeInteger(exponent)) return null;\n+    const shift = exponent - fraction.length;\n+    if (shift < 0) {\n+        const places = -shift;\n+        if (places >= digits.length || /[1-9]/.test(digits.slice(-places))) return null;\n+        digits = digits.slice(0, -places);\n+    } else {\n+        // Safe integers have at most 16 decimal digits; never expand an unbounded exponent.\n+        if (digits.length + shift > 16) return null;\n+        digits += \"0\".repeat(shift);\n+    }\n+    if (digits.length > 16) return null;\n+    const count = BigInt(digits);\n+    return count <= maximumCount ? Number(count) : null;\n+}"
+    },
+    {
+      "sha": "2eafdee46c89f7bd5a2374d1200e4823b83cc7e0",
+      "filename": "src/components/formatting/metadata-values.js",
+      "status": "added",
+      "additions": 24,
+      "deletions": 0,
+      "changes": 24,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2Fformatting%2Fmetadata-values.js",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2Fformatting%2Fmetadata-values.js",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fformatting%2Fmetadata-values.js?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,24 @@\n+import { escapeHtmlText, multilineTextRender } from \"./plain-text.js\";\n+import { renderFbbiTermsHtml } from \"./fbbi-terms.mjs\";\n+\n+const text = value => escapeHtmlText(value).replace(/\"/g, \"&quot;\").replace(/'/g, \"&#39;\");\n+\n+function taxonHtml(taxon, iconSrc) {\n+    const scientific = taxon.scientific_name ? `<i>${text(taxon.scientific_name)}</i>` : \"\";\n+    const common = taxon.common_name ? text(taxon.common_name) : \"\";\n+    const label = scientific && common ? `${scientific} (${common})` : scientific || common;\n+    const identifier = taxon.ncbi_id;\n+    const link = identifier ? ` <sup><a href=\"https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=${encodeURIComponent(identifier)}\">${text(identifier)} <img src=\"${iconSrc}\" width=\"15\" alt=\"\" style=\"vertical-align:middle;margin:0px 0px 4px 0px\"/></a></sup>` : \"\";\n+    return `<li class=\"vf-content\"> ${label}${link}</li>`;\n+}\n+\n+/** Render API field values as escaped text plus deliberate ontology/taxon markup. */\n+export function renderMetadataValue(key, value, iconSrc, preserveLineBreaks = false) {\n+    if (key === \"organism_classification\") {\n+        const taxa = Array.isArray(value) ? value.filter(taxon => taxon && typeof taxon === \"object\" && !Array.isArray(taxon)) : [];\n+        return `<ul>${taxa.map(taxon => taxonHtml(taxon, iconSrc)).join(\"\")}</ul>`;\n+    }\n+    if (key === \"fbbi_id\") return renderFbbiTermsHtml(value);\n+    if (key === \"growth_protocol\") return text(value.protocol_description ?? \"\");\n+    return preserveLineBreaks ? text(value) : multilineTextRender(String(value).replace(/[\\r\\n]+/g, \", \"));\n+}"
+    },
+    {
+      "sha": "9d6d70a761e92107fabf4fe26c97cf8b488692c9",
+      "filename": "src/components/formatting/plain-text.js",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0,
+      "changes": 9,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2Fformatting%2Fplain-text.js",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fcomponents%2Fformatting%2Fplain-text.js",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fformatting%2Fplain-text.js?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,9 @@\n+/** Escape plain metadata for HTML text nodes, before adding deliberate markup. */\n+export function escapeHtmlText(value) {\n+    return String(value).replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\");\n+}\n+\n+/** Preserve scientific notation as text and retain the existing paragraph breaks. */\n+export function multilineTextRender(value) {\n+    return escapeHtmlText(value.toString().trim()).replace(/[\\r\\n]+/g, \"<br/><br/>\");\n+}"
+    },
+    {
+      "sha": "a6efd1296af5b136ad086911bed52160389f03ef",
+      "filename": "src/pages/study/[accessionID].astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 5,
+      "changes": 7,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fpages%2Fstudy%2F%5BaccessionID%5D.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fpages%2Fstudy%2F%5BaccessionID%5D.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fstudy%2F%5BaccessionID%5D.astro?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -6,7 +6,7 @@ import DatasetInfo from \"../../components/DatasetInfo.astro\";\n import ViewableImageTable from \"../../components/ViewableImageTable.astro\";\n import FileListTable from \"../../components/FileListTable.astro\";\n import Citation from \"../../components/Citation.astro\";\n-import { buildDatasetFileSummary, buildPDBandEMDBLinks, getMetadataValue, multilineTextRender, formatBytesToHumanSize, getFromAPI, getStudyImage, getStudyFromApiByAccession, getAllStudiesFromAPI} from \"../../components/SharedJSFunctions.js\"\n+import { buildPDBandEMDBLinks, getMetadataValue, multilineTextRender, formatBytesToHumanSize, getFromAPI, getStudyImage, getStudyFromApiByAccession, getAllStudiesFromAPI} from \"../../components/SharedJSFunctions.js\"\n import { type Study } from \"../../components/SharedInterface.astro\"\n \n export async function getStaticPaths() {\n@@ -37,9 +37,6 @@ const fileListUrls = getMetadataValue(study?.additional_metadata, \"file_list_vis\n const hasFileList = Boolean(fileListUrls?.table_view && fileListUrls?.tree_view);\n const browseFilesLink = hasFileList ? \"#file_list\" : ftpHttpsLink;\n \n-// Read EMPIAR XML header to get dataset summary\n-const datasetFileSummaryString = isEMPIAR ? null: null; //await buildDatasetFileSummary(accessionID, study?.dataset) : null;\n-\n if (hasFileList) {\n   tableOfContents[\"Browse All Files\"] = \"file_list\";\n }\n@@ -320,7 +317,7 @@ const breadcrumbs = [\n       <div>\n         {\n           study.dataset.map((dataset) => (\n-            <DatasetInfo dataset={dataset} isEMPIAR={isEMPIAR} datasetFileSummaryString={datasetFileSummaryString}/>\n+            <DatasetInfo dataset={dataset}/>\n           ))\n         }\n       </div>"
+    },
+    {
+      "sha": "f5ca5760e8055113e3db5cf0eae647265adfb354",
+      "filename": "src/styles/dataset-metadata.css",
+      "status": "added",
+      "additions": 122,
+      "deletions": 0,
+      "changes": 122,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fstyles%2Fdataset-metadata.css",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/src%2Fstyles%2Fdataset-metadata.css",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fstyles%2Fdataset-metadata.css?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,122 @@\n+.dataset-metadata {\n+    margin-block: 0 2rem;\n+    min-inline-size: 0;\n+    font-size: 1rem;\n+    line-height: 1.5;\n+    overflow-wrap: anywhere;\n+}\n+\n+/* Match the metadata hierarchy even inside Visual Framework's vf-content. */\n+section.dataset-metadata > h3.dataset-metadata__title {\n+    margin-block: 0 .75rem;\n+    font-size: 1.125rem;\n+    font-weight: 600;\n+    line-height: 1.4;\n+}\n+\n+.dataset-metadata .dataset-metadata__body {\n+    border-inline-start: 1px solid #d1d5d8;\n+    padding-inline-start: 1rem;\n+    min-inline-size: 0;\n+}\n+\n+.dataset-metadata div.dataset-metadata__overview > p {\n+    margin-block: 0 .375rem;\n+    font-size: inherit;\n+    white-space: pre-wrap;\n+    line-height: inherit;\n+}\n+\n+.dataset-metadata .dataset-metadata__group {\n+    margin-block-start: 1rem;\n+}\n+\n+.dataset-metadata .dataset-metadata__group > h4.dataset-metadata__group-title {\n+    margin-block: 0 .125rem;\n+    font-size: inherit;\n+    font-weight: 600;\n+    line-height: inherit;\n+}\n+\n+.dataset-metadata .dataset-metadata__record {\n+    margin-block: .125rem .5rem;\n+    margin-inline-start: 1rem;\n+    font-size: inherit;\n+}\n+\n+.dataset-metadata .dataset-metadata__record > summary {\n+    cursor: pointer;\n+    padding-block: .25rem;\n+    font-size: inherit;\n+    line-height: inherit;\n+    display: list-item;\n+}\n+\n+.dataset-metadata .dataset-metadata__record > summary > b {\n+    font-weight: 600;\n+}\n+\n+.dataset-metadata .dataset-metadata__record > summary:focus-visible {\n+    outline: 2px solid currentColor;\n+    outline-offset: 3px;\n+}\n+\n+.dataset-metadata .dataset-metadata__fields {\n+    margin: 0;\n+    padding-inline-start: 1rem;\n+    min-inline-size: 0;\n+    font-size: inherit;\n+}\n+\n+.dataset-metadata .dataset-metadata__field {\n+    margin-block: .25rem;\n+    line-height: inherit;\n+}\n+\n+/* VF gives definition labels heading-sized text; keep these at body size. */\n+.dataset-metadata .dataset-metadata__record .dataset-metadata__fields .dataset-metadata__field > dt,\n+.dataset-metadata .dataset-metadata__record .dataset-metadata__fields .dataset-metadata__field > dd {\n+    display: inline;\n+    margin: 0;\n+    font-size: inherit;\n+    line-height: inherit;\n+}\n+\n+.dataset-metadata .dataset-metadata__field > dt > b {\n+    font-weight: 500;\n+}\n+\n+.dataset-metadata .dataset-metadata__field > dd {\n+    white-space: pre-wrap;\n+}\n+\n+.dataset-metadata .dataset-metadata__field ul {\n+    margin-block: .125rem .25rem;\n+    padding-inline-start: 1.25rem;\n+}\n+\n+.dataset-metadata .dataset-metadata__field ul > li {\n+    margin-block: 0 .125rem;\n+    font-size: inherit;\n+    line-height: inherit;\n+}\n+\n+@media (max-width: 40rem) {\n+    .dataset-metadata .dataset-metadata__body {\n+        padding-inline-start: .75rem;\n+    }\n+\n+    .dataset-metadata .dataset-metadata__record {\n+        margin-inline-start: .75rem;\n+    }\n+\n+    .dataset-metadata .dataset-metadata__fields {\n+        padding-inline-start: .5rem;\n+    }\n+}\n+\n+@media (forced-colors: active) {\n+    .dataset-metadata .dataset-metadata__body {\n+        border-inline-start-color: CanvasText;\n+    }\n+}"
+    },
+    {
+      "sha": "a4417386f3bdfc0651bcd7eaa685e8092cf0ebec",
+      "filename": "tests/browser/file-view-controls.test.mjs",
+      "status": "added",
+      "additions": 40,
+      "deletions": 0,
+      "changes": 40,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fbrowser%2Ffile-view-controls.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fbrowser%2Ffile-view-controls.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fbrowser%2Ffile-view-controls.test.mjs?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,40 @@\n+import assert from 'node:assert/strict';\n+import { readFile } from 'node:fs/promises';\n+import { test } from 'node:test';\n+import vm from 'node:vm';\n+import ts from 'typescript';\n+\n+const source = await readFile(new URL('../../src/components/FileListTable.astro',import.meta.url),'utf8');\n+const script = source.match(/<script>([\\s\\S]*?)<\\/script>/)[1];\n+const javascript = ts.transpileModule(script,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;\n+function controls() {\n+  class Element {}\n+  class HTMLElement extends Element {blur(){} }\n+  class HTMLIFrameElement extends HTMLElement {}\n+  const buttons=['table','tree'].map(view=>Object.assign(new HTMLElement(),{dataset:{view},pressed:view==='table'?'true':'false',setAttribute(name,value){assert.equal(name,'aria-pressed');this.pressed=value;}}));\n+  const frames=['table','tree'].map(view=>{\n+   const classes=new Set(view==='table'?['is-active']:[]);\n+   return Object.assign(new HTMLIFrameElement(),{src:'',dataset:{src:`https://example.org/${view}`},classes,classList:{toggle(name,active){active?classes.add(name):classes.delete(name);}}});\n+  });\n+  let click;\n+  vm.runInNewContext(javascript,{Element,HTMLElement,HTMLIFrameElement,window:{addEventListener(){}},document:{\n+   querySelector:()=>new HTMLElement(),\n+   querySelectorAll(selector){if(selector==='.file-list-viewer')return frames;assert.equal(selector,'.file-list-view-button');return buttons;},\n+   getElementById(id){return frames[['file-list-table-viewer','file-list-tree-viewer'].indexOf(id)];},\n+   addEventListener(event,handler){assert.equal(event,'click');click=handler;}\n+  }});\n+  function select(view) {\n+   const target=Object.assign(new HTMLElement(),{closest(selector){assert.equal(selector,'.file-list-view-button');return buttons.find(button=>button.dataset.view===view);}});\n+   let prevented=false;click({target,preventDefault(){prevented=true;}});return prevented;\n+  }\n+  return {buttons,frames,select};\n+}\n+test('file views switch the actual iframe and preserve matching pressed state',()=>{\n+  const {buttons,frames,select}=controls();\n+  assert(select('tree'));assert.deepEqual(buttons.map(button=>button.pressed),['false','true']);assert.deepEqual(frames.map(frame=>frame.classes.has('is-active')),[false,true]);\n+  assert.deepEqual(frames.map(frame=>frame.src),['https://example.org/table','https://example.org/tree']);\n+  assert(select('table'));assert.deepEqual(buttons.map(button=>button.pressed),['true','false']);assert.deepEqual(frames.map(frame=>frame.classes.has('is-active')),[true,false]);\n+});\n+test('unrelated clicks leave the existing file view state untouched',()=>{\n+  const {buttons,frames,select}=controls();assert.equal(select('unrelated'),false);assert.deepEqual(buttons.map(button=>button.pressed),['true','false']);assert(frames.every(frame=>frame.src===''));\n+});"
+    },
+    {
+      "sha": "825d3cf869d425f474126982ccd7bf953c993a8b",
+      "filename": "tests/formatting/file-counts.test.mjs",
+      "status": "added",
+      "additions": 29,
+      "deletions": 0,
+      "changes": 29,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fformatting%2Ffile-counts.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fformatting%2Ffile-counts.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fformatting%2Ffile-counts.test.mjs?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,29 @@\n+import assert from \"node:assert/strict\";\n+import { test } from \"node:test\";\n+import { validFileCount } from \"../../src/components/formatting/file-counts.mjs\";\n+\n+test(\"file counts preserve exact nonnegative safe integer representations\", () => {\n+    for (const [value, expected] of [[0, 0], [3, 3], [Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER],\n+        [\"0\", 0], [\"-0\", 0], [\"  +003  \", 3], [\"3.000\", 3], [\"3e0\", 3], [\"30e-1\", 3],\n+        [\".3e1\", 3], [\"300000000000000000000e-20\", 3], [\"0e999999999999999999\", 0],\n+        [\"0x3\", 3], [\"0b11\", 3], [\"0o3\", 3], [\"9007199254740991.0\", Number.MAX_SAFE_INTEGER],\n+        [\"90071992547409910e-1\", Number.MAX_SAFE_INTEGER]]) {\n+        assert.equal(validFileCount(value), expected, String(value));\n+    }\n+});\n+\n+test(\"file counts reject fractions before rounding or underflow can hide them\", () => {\n+    for (const value of [\"1.0000000000000001\", \"9007199254740991.1\", \"1e-400\", \"-1e-400\",\n+        \"0.00000000000000001\", \"2.9999999999999999\", \"1.01\", \"-3\", \"9007199254740992\",\n+        \"900719925474099100e-1\", \"0x20000000000000\", \"1e999999999999999999\",\n+        \"1e-999999999999999999\", 1.5, -1, Number.MAX_SAFE_INTEGER + 1, Infinity, NaN]) {\n+        assert.equal(validFileCount(value), null, String(value));\n+    }\n+});\n+\n+test(\"file counts reject missing values and nonnumeric coercions\", () => {\n+    for (const value of [null, undefined, false, true, [], [3], {}, \"\", \" \", \"3files\", \"3_000\",\n+        \"1e\", \"0x\", \"0b2\", \"--3\", \"+0x3\", \"Infinity\", \"NaN\"]) {\n+        assert.equal(validFileCount(value), null, String(value));\n+    }\n+});"
+    },
+    {
+      "sha": "248bb962b00fe20af7c7e2a882b407bcd316148b",
+      "filename": "tests/metadata/dataset-rendering.test.mjs",
+      "status": "added",
+      "additions": 333,
+      "deletions": 0,
+      "changes": 333,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fmetadata%2Fdataset-rendering.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fmetadata%2Fdataset-rendering.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fmetadata%2Fdataset-rendering.test.mjs?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,333 @@\n+import assert from \"node:assert/strict\";\n+import { execFile } from \"node:child_process\";\n+import { createHash } from \"node:crypto\";\n+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from \"node:fs/promises\";\n+import path from \"node:path\";\n+import { promisify } from \"node:util\";\n+import { fileURLToPath } from \"node:url\";\n+import { before, after, test } from \"node:test\";\n+\n+const repository = fileURLToPath(new URL(\"../../\", import.meta.url));\n+let application;\n+let sections;\n+let captures;\n+let fieldMap;\n+const records = html => [...html.matchAll(/<details\\b[^>]*>[\\s\\S]*?<\\/details>/g)].map(match => match[0]);\n+const escapedText = value => String(value).replace(/[&<>\"']/g, character => ({\n+    \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\",\n+})[character]);\n+\n+before(async () => {\n+    const fixtures = new URL(\"../fixtures/api/\", import.meta.url);\n+    const provenance = JSON.parse(await readFile(new URL(\"provenance.json\", fixtures), \"utf8\"));\n+    captures = await Promise.all(provenance.responses.map(async entry => {\n+        const bytes = await readFile(new URL(entry.file, fixtures));\n+        return { ...entry, actualHash: createHash(\"sha256\").update(bytes).digest(\"hex\"), response: JSON.parse(bytes) };\n+    }));\n+    fieldMap = JSON.parse(await readFile(path.join(repository, \"src/data/metadata-field-name-mapping.json\"), \"utf8\"));\n+    const output = path.join(repository, \"artifacts/dataset-metadata-tests\");\n+    await mkdir(output, { recursive: true });\n+    application = await mkdtemp(path.join(output, \"application-\"));\n+    await mkdir(path.join(application, \"src/pages\"), { recursive: true });\n+    await symlink(path.join(repository, \"node_modules\"), path.join(application, \"node_modules\"), \"dir\");\n+    await writeFile(path.join(application, \"package.json\"), '{\"type\":\"module\"}\\n');\n+    const entrypoint = path.join(repository, \"tests/metadata/fixtures/dataset-metadata.astro\");\n+    const invalidEntrypoint = path.join(repository, \"tests/metadata/fixtures/invalid-dataset.astro\");\n+    await writeFile(path.join(application, \"astro.config.mjs\"), `\n+import { defineConfig, envField } from 'astro/config';\n+export default defineConfig({\n+    cacheDir: './.astro', vite: { cacheDir: './.vite' },\n+    integrations: [{ name: 'metadata-rendering-fixture', hooks: {\n+        'astro:config:setup': ({ injectRoute }) => injectRoute({ pattern: '/',\n+            entrypoint: process.env.BIJUX_METADATA_INVALID === 'true' ? ${JSON.stringify(invalidEntrypoint)} : ${JSON.stringify(entrypoint)}, prerender: true })\n+    } }],\n+    env: { schema: { PUBLIC_SEARCH_API: envField.string({ access: 'public', context: 'client', default: 'https://alpha.bioimagearchive.org/search/v1' }) } }\n+});\n+`);\n+    const { stdout, stderr } = await promisify(execFile)(process.execPath,\n+        [path.join(repository, \"node_modules/astro/astro.js\"), \"build\", \"--root\", application],\n+        { cwd: repository, timeout: 120000, maxBuffer: 2 * 1024 * 1024,\n+            env: { ...process.env, BIJUX_METADATA_INVALID: \"false\" } });\n+    await writeFile(path.join(application, \"build.log\"), stdout + stderr);\n+    const html = await readFile(path.join(application, \"dist/index.html\"), \"utf8\");\n+    sections = Object.fromEntries([...html.matchAll(/<article id=\"([^\"]+)\">([\\s\\S]*?)<\\/article>/g)]\n+        .map(match => [match[1], match[2]]));\n+});\n+\n+after(async () => { if (application) await rm(application, { recursive: true, force: true }); });\n+\n+test(\"shared API captures retain complete response envelopes and recorded hashes\", () => {\n+    for (const file of [\"study-s-biad3335-response.json\", \"study-s-biad3397-response.json\",\n+        \"image-001b8ef2-7a5e-4b94-b91c-d93f5095ee39-response.json\"]) {\n+        assert(captures.some(capture => capture.file === file), file);\n+    }\n+    for (const capture of captures) {\n+        assert.equal(capture.actualHash, capture.sha256, capture.file);\n+        assert.equal(new URL(capture.url).protocol, \"https:\");\n+        assert(capture.capturedAt);\n+        assert(Array.isArray(capture.response.hits.hits));\n+        assert(\"facets\" in capture.response && \"pagination\" in capture.response);\n+    }\n+});\n+\n+test(\"complete shared study responses preserve each dataset, record and mapped field\", () => {\n+    const groups = [\n+        [\"biological_entity\", \"biosample\"], [\"specimen_imaging_preparation_protocol\", \"specimen_imaging_preparation_protocol\"],\n+        [\"acquisition_process\", \"image_acquisition\"], [\"other_creation_process\", \"specimen_growth_protocol\"],\n+        [\"analysis_method\", \"analysis_method\"], [\"correlation_method\", \"correlation_method\"], [\"annotation_process\", \"annotation_method\"],\n+    ];\n+    for (const accession of [\"S-BIAD3335\", \"S-BIAD3397\"]) {\n+        const study = captures.flatMap(capture => capture.response.hits.hits)\n+            .find(hit => hit._source.accession_id === accession && Array.isArray(hit._source.dataset))._source;\n+        const blocks = [...sections[`api-${accession}`].matchAll(/data-fixture-dataset-uuid=\"([^\"]+)\">([\\s\\S]*?)(?=<div data-fixture-dataset-uuid=|$)/g)];\n+        assert.deepEqual(blocks.map(block => block[1]), study.dataset.map(dataset => dataset.uuid));\n+        for (const [index, dataset] of study.dataset.entries()) {\n+            const html = blocks[index][2];\n+            assert(html.includes(dataset.title));\n+            const overview = html.match(/class=\"dataset-metadata__overview\">([\\s\\S]*?)<\\/div>/)[1];\n+            const formatEntries = Object.entries(dataset.file_type_counts ?? {})\n+                .filter(([extension, count]) => extension !== \"\" && extension !== \"file\" && extension !== \"directory\" && count != null && Number.isFinite(Number(count)));\n+            const expectedCount = formatEntries.length\n+                ? formatEntries.reduce((total, [, count]) => total + Number(count), 0)\n+                : dataset.image_count ?? \"Not reported\";\n+            const formats = formatEntries.map(([extension, count]) => `${extension.replace(/^\\./, \"\")} (${Number(count)})`);\n+            assert.match(overview, /<b>Description:<\\/b>/);\n+            assert(overview.includes(`<b>Number of images/files:</b> ${expectedCount}`));\n+            if (formats.length) assert(overview.includes(`<b>Top 5 file formats:</b> ${formats.join(\", \")}`));\n+            const expectedGroups = groups.filter(([property]) => (dataset[property] ?? []).length > 0);\n+            assert.deepEqual([...html.matchAll(/data-metadata-group=\"([^\"]+)\"/g)].map(match => match[1]), expectedGroups.map(([property]) => property));\n+            for (const [property, mapKey] of expectedGroups) {\n+                const group = html.match(new RegExp(`data-metadata-group=\"${property}\">([\\\\s\\\\S]*?)<\\\\/section>`))[1];\n+                const rendered = records(group);\n+                assert.equal(rendered.length, dataset[property].length);\n+                for (const [recordIndex, record] of dataset[property].entries()) {\n+                    assert(rendered[recordIndex].includes(`<b>${record.title}</b>`));\n+                    const keys = Object.keys(fieldMap[mapKey]).filter(key => record[key] != null && (!Array.isArray(record[key]) || record[key].length > 0));\n+                    assert.deepEqual([...rendered[recordIndex].matchAll(/data-metadata-field=\"([^\"]+)\"/g)].map(match => match[1]), keys);\n+                    for (const key of keys) assert(rendered[recordIndex].includes(`<dt><b>${fieldMap[mapKey][key]}:</b></dt>`));\n+                    for (const key of keys.filter(key => ![\"organism_classification\", \"fbbi_id\"].includes(key))) {\n+                        const value = key === \"growth_protocol\" ? record[key].protocol_description : record[key];\n+                        const field = rendered[recordIndex].match(new RegExp(`data-metadata-field=\"${key}\">([\\\\s\\\\S]*?)<\\\\/div>`))[1];\n+                        assert(field.includes(`<dd>${escapedText(value)}</dd>`), `${accession}: dataset ${index}, ${property}[${recordIndex}].${key}`);\n+                    }\n+                    if (keys.includes(\"organism_classification\")) {\n+                        const field = rendered[recordIndex].match(/data-metadata-field=\"organism_classification\">([\\s\\S]*?)<\\/div>/)[1];\n+                        const taxa = [...field.matchAll(/<li\\b[^>]*>([\\s\\S]*?)<\\/li>/g)].map(match => match[1]);\n+                        assert.equal(taxa.length, record.organism_classification.length);\n+                        for (const [taxonIndex, taxon] of record.organism_classification.entries()) {\n+                            for (const name of [taxon.scientific_name, taxon.common_name].filter(Boolean)) {\n+                                assert(taxa[taxonIndex].includes(escapedText(name)), `${accession}: taxon ${name}`);\n+                            }\n+                            if (taxon.ncbi_id) {\n+                                const href = taxa[taxonIndex].match(/href=\"([^\"]+)\"/)[1];\n+                                assert.equal(new URL(href).searchParams.get(\"id\"), String(taxon.ncbi_id));\n+                            }\n+                        }\n+                    }\n+                    const initiallyOpen = !(\"default_open\" in record) ||\n+                        Boolean(record.default_open) && ![\"False\", \"false\"].includes(record.default_open);\n+                    const summary = rendered[recordIndex].match(/<summary\\b[^>]*>([\\s\\S]*?)<\\/summary>/)[1];\n+                    assert.equal(summary.includes(\"(as above)\"), !initiallyOpen, `${accession}: ${property}[${recordIndex}] repetition marker`);\n+                }\n+            }\n+        }\n+    }\n+});\n+\n+test(\"the shared image response renders its real acquisition records through the default presentation\", () => {\n+    const image = captures.flatMap(capture => capture.response.hits.hits)\n+        .find(hit => hit._source.uuid === \"001b8ef2-7a5e-4b94-b91c-d93f5095ee39\")._source;\n+    assert.equal(records(sections[\"api-image\"]).length, image.creation_process.acquisition_process.length);\n+    assert.match(sections[\"api-image\"], /Cryo-electron tomography/);\n+    assert.match(sections[\"api-image\"], /Titan Krios/);\n+    assert.doesNotMatch(sections[\"api-image\"], /dataset-metadata__|<dl/);\n+});\n+\n+test(\"all seven groups retain their order, fields and record associations\", () => {\n+    const groups = [...sections.complete.matchAll(/data-metadata-group=\"([^\"]+)\"/g)].map(match => match[1]);\n+    assert.deepEqual(groups, [\"biological_entity\", \"specimen_imaging_preparation_protocol\", \"acquisition_process\",\n+        \"other_creation_process\", \"analysis_method\", \"correlation_method\", \"annotation_process\"]);\n+    for (const [group, expected] of [\n+        [\"biological_entity\", \"First biological entity\"], [\"specimen_imaging_preparation_protocol\", \"Preparation one\"],\n+        [\"acquisition_process\", \"Acquisition description\"], [\"other_creation_process\", \"Creation description\"],\n+        [\"analysis_method\", \"Analysis description\"], [\"correlation_method\", \"Correlation description\"],\n+        [\"annotation_process\", \"Annotation description\"],\n+    ]) {\n+        const match = sections.complete.match(new RegExp(`data-metadata-group=\"${group}\">([\\\\s\\\\S]*?)<\\\\/section>`));\n+        assert(match, group);\n+        assert.match(match[1], new RegExp(expected));\n+    }\n+    assert.equal(records(sections.complete).length, 8);\n+    assert.match(sections.complete, /<dt><b>Extrinsic variable:<\\/b><\\/dt>\\s*<dd>false<\\/dd>/);\n+    assert.match(sections.complete, /<dt><b>Intrinsic variable:<\\/b><\\/dt>\\s*<dd>0<\\/dd>/);\n+});\n+\n+test(\"repeated titles retain distinct dataset and protocol occurrences\", () => {\n+    assert.match(sections.complete, /First dataset description/);\n+    assert.doesNotMatch(sections.complete, /Second dataset description|Different dataset annotation/);\n+    assert.match(sections.repeated, /Second dataset description/);\n+    assert.match(sections.repeated, /Different dataset annotation/);\n+    assert.doesNotMatch(sections.repeated, /First biological entity/);\n+    assert.equal((sections.complete.match(/Repeated protocol/g) ?? []).length, 2);\n+    assert.equal((sections.many.match(/class=\"dataset-metadata\"/g) ?? []).length, 50);\n+    for (let index = 0; index < 50; index++) assert.match(sections.many, new RegExp(`Dataset occurrence ${index}<`));\n+});\n+\n+test(\"dataset and group headings use a semantic hierarchy and label/value markup\", () => {\n+    assert.match(sections.complete, /<h3 class=\"dataset-metadata__title\">Repeated dataset title<\\/h3>/);\n+    assert.equal((sections.complete.match(/<h4\\b/g) ?? []).length, 7);\n+    assert.equal((sections.complete.match(/<dl class=\"dataset-metadata__fields\">/g) ?? []).length, 8);\n+    assert.doesNotMatch(sections.complete, /<ul>\\s*<div/);\n+    assert.doesNotMatch(sections.complete, /name=\"/);\n+});\n+\n+test(\"repeated metadata summaries retain the as-above marker without marking initially open records\", () => {\n+    const stateSummaries = records(sections.states).map(record =>\n+        record.match(/<summary\\b[^>]*>([\\s\\S]*?)<\\/summary>/)[1]);\n+    assert.deepEqual(stateSummaries.map(summary => summary.includes(\"(as above)\")),\n+        [false, false, true, false, true, false, true, true, true, true]);\n+    assert.match(sections.repeated, /<summary><b>Annotation<\\/b>\\s+\\(as above\\)<\\/summary>/);\n+    assert.match(sections.complete, /<summary><b>Acquisition<\\/b>\\s+\\(as above\\)<\\/summary>/);\n+\n+    // Reusing a title does not by itself identify metadata as a repeated record.\n+    const protocolSummaries = records(sections.complete)\n+        .filter(record => record.includes(\"<b>Repeated protocol</b>\"))\n+        .map(record => record.match(/<summary\\b[^>]*>([\\s\\S]*?)<\\/summary>/)[1]);\n+    assert.equal(protocolSummaries.length, 2);\n+    assert(protocolSummaries.every(summary => !summary.includes(\"(as above)\")));\n+});\n+\n+test(\"missing and legacy disclosure states produce real boolean attributes\", () => {\n+    assert.deepEqual(records(sections.states).map(record => /<details\\b[^>]*\\bopen(?:[\\s=>])/.test(record)),\n+        [true, true, false, true, false, true, false, false, false, false]);\n+    assert.doesNotMatch(sections.states, /open=\"(?:false|False)\"/);\n+    assert(!/<details\\b[^>]*\\bopen(?:[\\s=>])/.test(records(sections.repeated)[0]));\n+});\n+\n+test(\"plain metadata is escaped and retains literal pipes, newlines and long text\", () => {\n+    assert.match(sections.literal, /&lt;script&gt;alert\\(&quot;test&quot;\\)&lt;\\/script&gt; \\| literal/);\n+    assert.doesNotMatch(sections.literal, /<script|<em>|<img src=x| onclick=\"/);\n+    assert.match(sections.literal, /Growth &lt;tag&gt; &amp; unchanged/);\n+    assert.match(sections.literal, /x{300}/);\n+    assert.match(sections.complete, /\u03bcm &lt; 5 \\| intact\\nSecond line/);\n+    assert.match(sections.complete, /Growth &lt; 2 days \\| intact\\nAnother line/);\n+});\n+\n+test(\"taxonomic labels and exact NCBI target retain their association\", () => {\n+    assert.match(sections.complete, /<i>Mus musculus<\\/i> \\(Mouse\\)/);\n+    assert.match(sections.complete, /href=\"https:\\/\\/www.ncbi.nlm.nih.gov\\/Taxonomy\\/Browser\\/wwwtax.cgi\\?id=NCBI%3Atxid10090\"/);\n+    assert.match(sections.literal, /id=9606%22%20onclick%3D%22alert\\(1\\)\"/);\n+});\n+\n+test(\"partial taxonomic labels retain the supplied identifier or name without inventing text\", () => {\n+    assert.doesNotMatch(sections[\"taxon-labels\"], /\\bnull\\b|\\bundefined\\b/);\n+    assert.match(sections[\"taxon-labels\"], /id=9606\">9606 /);\n+    assert.match(sections[\"taxon-labels\"], /<i>Mus musculus<\\/i>/);\n+    assert.match(sections[\"taxon-labels\"], /<li class=\"vf-content\"> Mouse<\\/li>/);\n+    assert.equal((sections[\"taxon-labels\"].match(/<li\\b/g) ?? []).length, 3);\n+});\n+\n+test(\"dataset overviews retain main file totals, image-count fallbacks, voxel values and formats\", () => {\n+    assert.match(sections.complete, /<b>Description:<\\/b> First dataset description/);\n+    assert.match(sections.empiar, /<b>Description:<\\/b> EMPIAR dataset description/);\n+    assert.match(sections.complete, /<b>Number of images\\/files:<\\/b> 4/);\n+    assert.match(sections.complete, /<b>Top 5 file formats:<\\/b> tif \\(4\\)<\\/p>/);\n+    assert.match(sections.repeated, /<b>Number of images\\/files:<\\/b> 2/);\n+    assert.match(sections.empty, /<b>Number of images\\/files:<\\/b> 0/);\n+    assert.match(sections.empiar, /<b>Number of images\\/files:<\\/b> 8/);\n+    assert.doesNotMatch(sections.complete, /Top 5 file formats:<\\/b>[^<]*(?:directory|file)/);\n+    assert.match(sections.empiar, /<b>Physical Voxel Size:<\\/b> Recorded source value/);\n+    assert.match(sections.complete, /<b>Physical Voxel Size:<\\/b> 1 x 2 x 3 nm/);\n+    assert.match(sections.states, /<b>Number of images\\/files:<\\/b> Not reported/);\n+});\n+\n+test(\"statistics remain visible without a description and preserve supplied format order\", () => {\n+    assert.doesNotMatch(sections.statistics, /<b>Description:<\\/b>/);\n+    assert.match(sections.statistics, /<b>Number of images\\/files:<\\/b> 6/);\n+    assert.match(sections.statistics, /<b>Top 5 file formats:<\\/b> czi \\(3\\), zip \\(2\\), xlsx \\(1\\)<\\/p>/);\n+});\n+\n+test(\"missing statistics retain the accepted main fallback without inventing a zero\", () => {\n+    for (const id of [\"no-statistics\", \"directory-only\", \"invalid-formats\"]) {\n+        assert.match(sections[id], /<b>Description:<\\/b> Description without statistics/);\n+        assert.match(sections[id], /<b>Number of images\\/files:<\\/b> Not reported/);\n+        assert.doesNotMatch(sections[id], /Top 5 file formats/);\n+    }\n+});\n+\n+test(\"empty groups stay absent and missing titles receive readable fallbacks\", () => {\n+    assert.match(sections.empty, /Untitled dataset/);\n+    assert.equal(records(sections.empty).length, 0);\n+    assert.doesNotMatch(sections.empty, /data-metadata-group/);\n+    assert.match(sections.literal, /Untitled record/);\n+});\n+\n+test(\"the shared image presentation keeps its text, initial state and original spacing\", () => {\n+    assert.doesNotMatch(sections.image, /dataset-metadata__|<dl/);\n+    assert.match(sections.image, /style=\"margin-bottom: 0.5rem;\"/);\n+    assert.match(sections.image, /Line one, Line two | pipe/);\n+    assert.match(sections.image, /Method A,Method B/);\n+    assert.match(sections.image, /<details[^>]* open/);\n+});\n+\n+test(\"malformed groups fail the actual Astro build with the dataset and property identified\", async () => {\n+    await assert.rejects(promisify(execFile)(process.execPath,\n+        [path.join(repository, \"node_modules/astro/astro.js\"), \"build\", \"--root\", application],\n+        { cwd: repository, timeout: 120000, maxBuffer: 2 * 1024 * 1024,\n+            env: { ...process.env, BIJUX_METADATA_INVALID: \"true\" } }), error => {\n+        assert.match(error.stdout + error.stderr, /Dataset Invalid group dataset: biological_entity must be an array/);\n+        return true;\n+    });\n+});\n+\n+\n+test(\"additional metadata retains precedence for counts, formats and voxel axes\", () => {\n+    const html = sections[\"additional-metadata\"];\n+    assert.match(html, /<b>Number of images\\/files:<\\/b> 7/);\n+    assert.match(html, /<b>File types and counts:<\\/b> tif \\(5\\), csv \\(2\\)/);\n+    assert.match(html, /<b>Voxel size \\(X \u00d7 Y\\):<\\/b> 1.25 \u00d7 2.5/);\n+    assert.doesNotMatch(html, /obsolete|999|Top 5 file formats|Physical Voxel Size/);\n+});\n+\n+test(\"file-list fallbacks and invalid additional metadata retain main behavior\", () => {\n+    assert.match(sections[\"file-list\"], /<b>Number of images\\/files:<\\/b> 12/);\n+    assert.match(sections[\"file-list\"], /<b>File formats:<\\/b> csv/);\n+    assert.match(sections[\"metadata-fallback\"], /<b>Number of images\\/files:<\\/b> 3/);\n+    assert.match(sections[\"metadata-fallback\"], /<b>Top 5 file formats:<\\/b> png \\(3\\)/);\n+});\n+\n+test(\"merged FBBI searches remain available in dataset and default image presentations\", () => {\n+    const study = sections[\"api-S-BIAD3335\"];\n+    assert.equal((study.match(/>FBbi:00000639 \\(search OLS\\)<\\/a>/g) ?? []).length, 2);\n+    assert.match(study, /data-metadata-field=\"fbbi_id\"/);\n+    assert.match(study, /q=FBbi%3A00000639&amp;ontology=fbbi&amp;isDefiningOntology=true/);\n+    assert.match(sections[\"api-image\"], />FBbi:00000256 \\(search OLS\\)<\\/a>/);\n+    assert.doesNotMatch(sections[\"api-S-BIAD3397\"], /data-metadata-field=\"fbbi_id\"|\\/ols4\\/search/);\n+});\n+\n+test(\"file-count summaries reject invalid cardinalities without inventing zero counts\", () => {\n+    assert.match(sections[\"invalid-counts\"], /<b>Number of images\\/files:<\\/b> Not reported/);\n+    assert.match(sections[\"invalid-counts\"], /<b>Top 5 file formats:<\\/b> png \\(3\\)<\\/p>/);\n+    assert.doesNotMatch(sections[\"invalid-counts\"], /negative|fractional|boolean|whitespace|array|unsafe/);\n+    assert.match(sections[\"invalid-fallback-counts\"], /<b>Number of images\\/files:<\\/b> Not reported/);\n+});\n+\n+test(\"safe numeric strings and actual zero counts remain reportable\", () => {\n+    assert.match(sections[\"numeric-counts\"], /<b>Number of images\\/files:<\\/b> 3/);\n+    assert.match(sections[\"numeric-counts\"], /png \\(3\\), tif \\(0\\)/);\n+});\n+\n+test(\"compiled summaries reject rounded fractions and retain valid fallback counts\", () => {\n+    for (const id of [\"rounded-count\", \"underflow-count\"]) {\n+        assert.match(sections[id], /<b>Number of images\\/files:<\\/b> Not reported/);\n+    }\n+    assert.match(sections[\"rounded-file-list\"], /<b>Number of images\\/files:<\\/b> 7/);\n+    assert.match(sections[\"rounded-formats\"], /<b>Number of images\\/files:<\\/b> 9/);\n+    assert.match(sections[\"rounded-formats\"], /png \\(3\\)/);\n+    assert.doesNotMatch(sections[\"rounded-formats\"], /tif \\(/);\n+});\n+\n+test(\"a sum outside the safe integer range does not display a rounded file total\", () => {\n+    assert.match(sections[\"overflow-counts\"], /<b>Number of images\\/files:<\\/b> Not reported/);\n+    assert.doesNotMatch(sections[\"overflow-counts\"], /Number of images\\/files:<\\/b> 9007199254740992/);\n+});"
+    },
+    {
+      "sha": "c469b5842fae8276050fd80081c6a70a89cf9c38",
+      "filename": "tests/metadata/fixtures/dataset-metadata.astro",
+      "status": "added",
+      "additions": 47,
+      "deletions": 0,
+      "changes": 47,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fmetadata%2Ffixtures%2Fdataset-metadata.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fmetadata%2Ffixtures%2Fdataset-metadata.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fmetadata%2Ffixtures%2Fdataset-metadata.astro?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,47 @@\n+---\n+import DatasetInfo from \"../../../src/components/DatasetInfo.astro\";\n+import DatasetDetail from \"../../../src/components/DatasetDetail.astro\";\n+import fieldMap from \"../../../src/data/metadata-field-name-mapping.json\";\n+import { testCases, imageRecord, deepFreeze } from \"./dataset-metadata.mjs\";\n+import studyResponse from \"../../fixtures/api/study-s-biad3335-response.json\";\n+import otherStudyResponse from \"../../fixtures/api/study-s-biad3397-response.json\";\n+import imageResponse from \"../../fixtures/api/image-001b8ef2-7a5e-4b94-b91c-d93f5095ee39-response.json\";\n+\n+const studies = [\n+    studyResponse.hits.hits.find(hit => hit._source.accession_id === \"S-BIAD3335\")._source,\n+    otherStudyResponse.hits.hits.find(hit => hit._source.accession_id === \"S-BIAD3397\")._source,\n+];\n+const image = imageResponse.hits.hits.find(hit => hit._source.uuid === \"001b8ef2-7a5e-4b94-b91c-d93f5095ee39\")._source;\n+const repeatedDataset = testCases.find(entry => entry.id === \"repeated\").dataset;\n+const inputs = [testCases, imageRecord, studyResponse, otherStudyResponse, imageResponse];\n+const before = JSON.stringify(inputs);\n+inputs.forEach(deepFreeze);\n+---\n+<!doctype html>\n+<html lang=\"en\">\n+    <head><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width\" /><title>Dataset metadata regression fixture</title></head>\n+    <body>\n+        <h1>Dataset metadata</h1>\n+        <h2>Datasets</h2>\n+        {testCases.map(({ id, ...props }) => <article id={id}><DatasetInfo {...props} /></article>)}\n+        <article id=\"image\"><DatasetDetail data={imageRecord} fieldMap={fieldMap.image_acquisition} /></article>\n+        {studies.map(study => (\n+            <article id={`api-${study.accession_id}`}>\n+                {study.dataset.map(dataset => (\n+                    <div data-fixture-dataset-uuid={dataset.uuid}><DatasetInfo dataset={dataset} /></div>\n+                ))}\n+            </article>\n+        ))}\n+        <article id=\"api-image\">\n+            {image.creation_process.acquisition_process.map(record => (\n+                <DatasetDetail data={record} fieldMap={fieldMap.image_acquisition} />\n+            ))}\n+        </article>\n+        <article id=\"many\">\n+            {Array.from({ length: 50 }, (_, index) => (\n+                <DatasetInfo dataset={deepFreeze({ ...repeatedDataset, uuid: `load-${index}`, description: `Dataset occurrence ${index}` })} />\n+            ))}\n+        </article>\n+        {JSON.stringify(inputs) !== before && (() => { throw new Error(\"Metadata render mutated source data\"); })()}\n+    </body>\n+</html>"
+    },
+    {
+      "sha": "4bbc605f4a35c16cdfd085c64237dee7a4f3dd49",
+      "filename": "tests/metadata/fixtures/dataset-metadata.mjs",
+      "status": "added",
+      "additions": 88,
+      "deletions": 0,
+      "changes": 88,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fmetadata%2Ffixtures%2Fdataset-metadata.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fmetadata%2Ffixtures%2Fdataset-metadata.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fmetadata%2Ffixtures%2Fdataset-metadata.mjs?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,88 @@\n+// Synthetic boundaries cover values absent from the shared API captures.\n+// Real study/image integration cases read complete responses from tests/fixtures/api.\n+const record = (title, protocol_description) => ({ title, protocol_description });\n+\n+export const completeDataset = {\n+    uuid: \"dataset-one\", title: \"Repeated dataset title\", description: \"First dataset description: \u03bcm < 5 | intact\\nSecond line\",\n+    image_count: 0, physical_voxel_size: \"1 x 2 x 3 nm\", file_type_counts: { \".tif\": 4, directory: 2, file: 4 },\n+    biological_entity: [{ title: \"Sample one\", biological_entity_description: \"First biological entity\",\n+        organism_classification: [{ scientific_name: \"Mus musculus\", common_name: \"Mouse\", ncbi_id: \"NCBI:txid10090\" }],\n+        growth_protocol: { protocol_description: \"Growth < 2 days | intact\\nAnother line\" },\n+        experimental_variable_description: [\"Time\", \"Dose\"], extrinsic_variable_description: false, intrinsic_variable_description: 0 }],\n+    specimen_imaging_preparation_protocol: [record(\"Repeated protocol\", \"Preparation one\"), record(\"Repeated protocol\", \"Preparation two\")],\n+    acquisition_process: [{ ...record(\"Acquisition\", \"Acquisition description\"), imaging_instrument_description: \"Instrument\",\n+        imaging_method_name: [\"Method one\", \"Method two\"], default_open: false }],\n+    other_creation_process: [record(\"Growth\", \"Creation description\")],\n+    analysis_method: [record(\"Analysis\", \"Analysis description\")],\n+    correlation_method: [{ ...record(\"Correlation\", \"Correlation description\"), fiducials_used: \"Beads\", transformation_matrix: \"[1, 0, 0]\" }],\n+    annotation_process: [{ ...record(\"Annotation\", \"Annotation description\"), method_type: \"segmentation mask\",\n+        annotation_criteria: \"Criteria\", annotation_coverage: \"All selected images\" }],\n+};\n+\n+export const testCases = [\n+    { id: \"complete\", dataset: completeDataset },\n+    { id: \"repeated\", dataset: { uuid: \"dataset-two\", title: \"Repeated dataset title\", description: \"Second dataset description\",\n+        image_count: 2, annotation_process: [{ ...record(\"Annotation\", \"Different dataset annotation\"), default_open: \"False\" }] } },\n+    { id: \"empty\", dataset: { description: \"No records\", image_count: 0, biological_entity: [], acquisition_process: null } },\n+    { id: \"states\", dataset: { title: \"Disclosure states\", acquisition_process:\n+        [undefined, true, false, \"True\", \"False\", \"true\", \"false\", null, \"\", 0].map((state, index) => ({\n+            ...record(`State ${index}`, `Description ${index}`), ...(state === undefined ? {} : { default_open: state }),\n+        })) } },\n+    { id: \"literal\", dataset: { title: \"Literal metadata\", description: \"https://example.org/\" + \"x\".repeat(300),\n+        biological_entity: [{ title: '<img src=x onerror=\"alert(1)\">', biological_entity_description: '<script>alert(\"test\")</script> | literal',\n+            organism_classification: [{ scientific_name: \"<em>literal</em>\", common_name: 'Quote \" & pipe |', ncbi_id: '9606\" onclick=\"alert(1)' }],\n+            growth_protocol: { protocol_description: \"Growth <tag> & unchanged\" } }],\n+        acquisition_process: [{ protocol_description: \"Protocol without title\" }] } },\n+    { id: \"taxon-labels\", dataset: { title: \"Partial taxonomic labels\", biological_entity: [{ title: \"Partial organism names\",\n+        organism_classification: [\n+            { ncbi_id: \"9606\" },\n+            { scientific_name: \"Mus musculus\" },\n+            { common_name: \"Mouse\" },\n+        ] }] } },\n+    { id: \"empiar\", dataset: { title: \"EMPIAR overview\", description: \"EMPIAR dataset description\",\n+        physical_voxel_size: \"Recorded source value\", image_count: 8 } },\n+    { id: \"statistics\", dataset: { title: \"Dataset statistics\", image_count: 0,\n+        file_type_counts: { \".czi\": 3, \".zip\": 2, \".xlsx\": 1, directory: 2, file: 6, \"\": 1 } } },\n+    { id: \"no-statistics\", dataset: { title: \"Missing statistics\", description: \"Description without statistics\" } },\n+    { id: \"directory-only\", dataset: { title: \"Directory-only formats\", description: \"Description without statistics\",\n+        image_count: null, file_type_counts: { directory: 2, file: 6 } } },\n+    { id: \"invalid-formats\", dataset: { title: \"Invalid formats\", description: \"Description without statistics\",\n+        file_type_counts: \"not a format map\" } },\n+    { id: \"additional-metadata\", dataset: { title: \"Additional metadata precedence\", image_count: 999,\n+        physical_voxel_size: \"obsolete\", file_type_counts: { \".obsolete\": 999 }, additional_metadata: [\n+            { name: \"file_type_counts\", value: { file_type_counts: [{ file_type: \".tif\", count: 5 }, { file_type: \".csv\", count: 2 }] } },\n+            { name: \"voxel_sizes\", value: { voxel_sizes: [{ voxel_size_x: 1.25, voxel_size_y: 2.5, voxel_size_z: null }] } },\n+        ] } },\n+    { id: \"file-list\", dataset: { title: \"File-list fallback\", image_count: 1 },\n+        datasetFileSummaryString: { datasets: [{ dataset: \"File-list fallback\", file_count: 12, data_format: \"csv\" }] } },\n+    { id: \"metadata-fallback\", dataset: { title: \"Invalid additional metadata\", image_count: 9,\n+        file_type_counts: { \".png\": 3 }, additional_metadata: [\n+            { name: \"file_type_counts\", value: { file_type_counts: [{ file_type: \".tif\", count: \"invalid\" }] } },\n+        ] } },\n+    { id: \"invalid-counts\", dataset: { title: \"Invalid count values\", file_type_counts: {\n+        \".png\": 3, \".negative\": -1, \".fractional\": 1.5, \".boolean\": false,\n+        \".empty\": \"\", \".whitespace\": \" \", \".array\": [], \".unsafe\": 9007199254740992,\n+    } } },\n+    { id: \"invalid-fallback-counts\", dataset: { title: \"Invalid fallback count values\", image_count: false },\n+        datasetFileSummaryString: { datasets: [{ dataset: \"Invalid fallback count values\", file_count: -1 }] } },\n+    { id: \"numeric-counts\", dataset: { title: \"Numeric count values\", file_type_counts: { \".png\": \"3\", \".tif\": 0 } } },\n+    { id: \"overflow-counts\", dataset: { title: \"Count aggregate overflow\", file_type_counts: {\n+        \".png\": Number.MAX_SAFE_INTEGER, \".tif\": 1,\n+    } } },\n+    { id: \"rounded-count\", dataset: { title: \"Fractional source count\", image_count: \"1.0000000000000001\" } },\n+    { id: \"underflow-count\", dataset: { title: \"Underflowing source count\", image_count: \"-1e-400\" } },\n+    { id: \"rounded-file-list\", dataset: { title: \"Fractional file-list fallback\", image_count: 7 },\n+        datasetFileSummaryString: { datasets: [{ dataset: \"Fractional file-list fallback\", file_count: \"9007199254740991.1\" }] } },\n+    { id: \"rounded-formats\", dataset: { title: \"Partially invalid format counts\", image_count: 9,\n+        file_type_counts: { \".png\": \"3.0\", \".tif\": \"1e-400\" } } },\n+];\n+\n+export const imageRecord = { ...record(\"Image record\", \"Line one\\nLine two | pipe\"), imaging_method_name: [\"Method A\", \"Method B\"] };\n+\n+export function deepFreeze(value) {\n+    if (value && typeof value === \"object\" && !Object.isFrozen(value)) {\n+        Object.values(value).forEach(deepFreeze);\n+        Object.freeze(value);\n+    }\n+    return value;\n+}"
+    },
+    {
+      "sha": "31daa27d12f80971be743e7b52f9a43a39fdf668",
+      "filename": "tests/metadata/fixtures/invalid-dataset.astro",
+      "status": "added",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fmetadata%2Ffixtures%2Finvalid-dataset.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fmetadata%2Ffixtures%2Finvalid-dataset.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fmetadata%2Ffixtures%2Finvalid-dataset.astro?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,4 @@\n+---\n+import DatasetInfo from \"../../../src/components/DatasetInfo.astro\";\n+---\n+<DatasetInfo dataset={{ title: \"Invalid group dataset\", biological_entity: \"not an array\" }} />"
+    },
+    {
+      "sha": "770a65a16e22cb88c627e04f7e95752ab88ab51e",
+      "filename": "tests/metadata/metadata-values.test.mjs",
+      "status": "added",
+      "additions": 39,
+      "deletions": 0,
+      "changes": 39,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fmetadata%2Fmetadata-values.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fmetadata%2Fmetadata-values.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fmetadata%2Fmetadata-values.test.mjs?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -0,0 +1,39 @@\n+import assert from 'node:assert/strict';\n+import { test } from 'node:test';\n+import { renderMetadataValue } from '../../src/components/formatting/metadata-values.js';\n+\n+const render = (key, value, preserve = false) => renderMetadataValue(key, value, '/external.png', preserve);\n+\n+test('plain acquisition values escape markup and preserve literal pipes', () => {\n+    assert.equal(render('protocol_description', '<script>bad</script> | valid'), '&lt;script&gt;bad&lt;/script&gt; | valid');\n+    assert.equal(render('protocol_description', 'line one\\nline two'), 'line one, line two');\n+    assert.equal(render('protocol_description', 'line one\\nline two', true), 'line one\\nline two');\n+    assert.equal(render('protocol_description', 0), '0');\n+    assert.equal(render('protocol_description', false), 'false');\n+});\n+\n+test('taxon identifiers remain one encoded query value with escaped labels', () => {\n+    const identifier = '9606&name=<img src=x>';\n+    const html = render('organism_classification', [{ scientific_name: '<em>human</em>', ncbi_id: identifier }]);\n+    const target = html.match(/href=\"([^\"]+)\"/)[1];\n+    assert.equal(new URL(target).searchParams.get('id'), identifier);\n+    assert.equal(new URL(target).searchParams.size, 1);\n+    assert.match(html, /&lt;em&gt;human&lt;\\/em&gt;/);\n+    assert.doesNotMatch(html, /<em>|<img src=x>/);\n+});\n+\n+test('partial taxa remain readable and absent malformed entries are omitted', () => {\n+    const input = Object.freeze([null, false, Object.freeze({ common_name: 'Mouse' }), Object.freeze({ ncbi_id: '9606' })]);\n+    const html = render('organism_classification', input);\n+    assert.equal((html.match(/<li\\b/g) ?? []).length, 2);\n+    assert.doesNotMatch(html, /null|undefined/);\n+    assert.match(html, /Mouse/);\n+    assert.match(html, /id=9606/);\n+});\n+\n+test('growth protocol text and ontology searches retain their own rendering contracts', () => {\n+    assert.equal(render('growth_protocol', { protocol_description: '<growth> | original' }), '&lt;growth&gt; | original');\n+    const html = render('fbbi_id', ['FBbi:00000639']);\n+    assert.match(html, /q=FBbi%3A00000639&amp;ontology=fbbi/);\n+    assert.doesNotMatch(html, /entities|classes/);\n+});"
+    },
+    {
+      "sha": "1baca0b7f593a6b7e468a6c6830bc154e8d82067",
+      "filename": "tests/ontology/metadata-rendering.test.mjs",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 20,
+      "changes": 51,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fontology%2Fmetadata-rendering.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/eb9ce0cc026db174bf2ab141c613a0dbd733f007/tests%2Fontology%2Fmetadata-rendering.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fontology%2Fmetadata-rendering.test.mjs?ref=eb9ce0cc026db174bf2ab141c613a0dbd733f007",
+      "patch": "@@ -21,16 +21,11 @@ before(async () => {\n     await mkdir(output, { recursive: true });\n     root = await mkdtemp(path.join(output, \"application-\"));\n     await mkdir(path.join(root, \"src/pages\"), { recursive: true });\n-    for (const relative of [\n-        \"src/components/DatasetDetail.astro\", \"src/components/DatasetInfo.astro\",\n-        \"src/components/SharedJSFunctions.js\", \"src/components/formatting/fbbi-terms.mjs\",\n-        \"src/components/formatting/physical-dimensions.js\",\n-        \"src/assets/bioimage-archive/external-link-svgrepo-com.png\",\n-        \"src/assets/bioimage-archive/image_fallback.png\", \"src/data/metadata-field-name-mapping.json\",\n-    ]) {\n-        await mkdir(path.dirname(path.join(root, relative)), { recursive: true });\n-        await cp(path.join(repository, relative), path.join(root, relative));\n+    for (const relative of [\"src/components\", \"src/assets\", \"src/styles\"]) {\n+        await cp(path.join(repository, relative), path.join(root, relative), { recursive: true });\n     }\n+    await mkdir(path.join(root, \"src/data\"), { recursive: true });\n+    await cp(path.join(repository, \"src/data/metadata-field-name-mapping.json\"), path.join(root, \"src/data/metadata-field-name-mapping.json\"));\n     await writeFile(path.join(root, \"package.json\"), '{\"type\":\"module\"}\\n');\n     await symlink(path.join(repository, \"node_modules\"), path.join(root, \"node_modules\"), \"dir\");\n     await writeFile(path.join(root, \"astro.config.mjs\"), `\n@@ -52,6 +47,7 @@ export default defineConfig({\n     await writeFile(path.join(root, \"src/pages/index.astro\"), `---\n import DatasetInfo from '../components/DatasetInfo.astro';\n import DatasetDetail from '../components/DatasetDetail.astro';\n+import ImageInfo from '../components/ai-gallery/ImageInfo.astro';\n import fieldMap from '../data/metadata-field-name-mapping.json';\n import studyResponse from '../data/api/study-s-biad3335-response.json';\n import imageResponse from '../data/api/image-001b8ef2-7a5e-4b94-b91c-d93f5095ee39-response.json';\n@@ -64,21 +60,25 @@ const acquisition = image.creation_process.acquisition_process[0];\n const mismatched = { title: 'Independent arrays', imaging_method_name: ['Method A', 'Method B'], fbbi_id: ['FBbi:00000256'] };\n const unsupported = { title: 'Unsupported identifiers', fbbi_id: ['<img src=x onerror=\"alert(1)\">', 'NCBITaxon:9606', 'FBbi:00000256'] };\n ---\n-<section id=\"study\">{study.dataset.map(dataset => <DatasetInfo dataset={dataset} />)}</section>\n-<section id=\"image\"><DatasetDetail data={acquisition} fieldMap={fieldMap.image_acquisition} /></section>\n-<section id=\"missing\">{missingStudy.dataset.map(dataset => <DatasetInfo dataset={dataset} />)}</section>\n-<section id=\"absent\"><DatasetDetail data={{ title: 'No identifiers', imaging_method_name: ['Unspecified'] }} fieldMap={fieldMap.image_acquisition} /></section>\n-<section id=\"null\"><DatasetDetail data={{ title: 'Null identifiers', imaging_method_name: ['Unspecified'], fbbi_id: null }} fieldMap={fieldMap.image_acquisition} /></section>\n-<section id=\"mismatched\"><DatasetDetail data={mismatched} fieldMap={fieldMap.image_acquisition} /></section>\n-<section id=\"unsupported\"><DatasetDetail data={unsupported} fieldMap={fieldMap.image_acquisition} /></section>\n-<section id=\"identifier-only\"><DatasetDetail data={{ title: 'Identifier only', fbbi_id: ['FBbi:00000256'] }} fieldMap={fieldMap.image_acquisition} /></section>\n+<article id=\"viewer-panes\">{['Source Image', 'Input', 'Input', 'Annotation'].map((label, index) =>\n+  <ImageInfo url=\"https://example.org/image.ome.zarr\" imageRep={image.representation[0]}\n+    imageAtrributes={{}} text={label} btnID={label === 'Annotation' ? 'CopyAnnotationButton' : 'CopyInput' + index} />\n+)}</article>\n+<article id=\"study\">{study.dataset.map(dataset => <DatasetInfo dataset={dataset} />)}</article>\n+<article id=\"image\"><DatasetDetail data={acquisition} fieldMap={fieldMap.image_acquisition} /></article>\n+<article id=\"missing\">{missingStudy.dataset.map(dataset => <DatasetInfo dataset={dataset} />)}</article>\n+<article id=\"absent\"><DatasetDetail data={{ title: 'No identifiers', imaging_method_name: ['Unspecified'] }} fieldMap={fieldMap.image_acquisition} /></article>\n+<article id=\"null\"><DatasetDetail data={{ title: 'Null identifiers', imaging_method_name: ['Unspecified'], fbbi_id: null }} fieldMap={fieldMap.image_acquisition} /></article>\n+<article id=\"mismatched\"><DatasetDetail data={mismatched} fieldMap={fieldMap.image_acquisition} /></article>\n+<article id=\"unsupported\"><DatasetDetail data={unsupported} fieldMap={fieldMap.image_acquisition} /></article>\n+<article id=\"identifier-only\"><DatasetDetail data={{ title: 'Identifier only', fbbi_id: ['FBbi:00000256'] }} fieldMap={fieldMap.image_acquisition} /></article>\n `);\n     await promisify(execFile)(process.execPath,\n         [path.join(repository, \"node_modules/astro/astro.js\"), \"build\", \"--root\", root],\n         { cwd: repository, timeout: 120000, maxBuffer: 2 * 1024 * 1024 });\n     const html = await readFile(path.join(root, \"dist/index.html\"), \"utf8\");\n-    sections = Object.fromEntries([...html.matchAll(/<section id=\"([^\"]+)\">([\\s\\S]*?)<\\/section>/g)]\n-        .map((match) => [match[1], match[2]]));\n+    sections = Object.fromEntries([...html.matchAll(/<article id=\"([^\"]+)\">([\\s\\S]*?)<\\/article>/g)]\n+        .map((match) => [match[1], match[2].replace(/<\\/dt>\\s*<dd>/g, \"&nbsp; \").replace(/<\\/?(?:dt|dd)\\b[^>]*>/g, \"\")]));\n });\n \n test(\"the reference study offers an FBBI search without claiming that its term exists\", () => {\n@@ -88,7 +88,9 @@ test(\"the reference study offers an FBBI search without claiming that its term e\n     assert.equal((sections.study.match(/>FBbi:00000639 \\(search OLS\\)<\\/a>/g) ?? []).length, 2);\n     assert.doesNotMatch(sections.study, /\\/entities\\/|\\/classes\\/|href=\"https:\\/\\/purl\\.obolibrary\\.org/);\n     assert.match(sections.study, /<i>Mus musculus<\\/i> \\(Mouse\\)/);\n-    assert.match(sections.study, /href=\"https:\\/\\/www\\.ncbi\\.nlm\\.nih\\.gov\\/Taxonomy\\/Browser\\/wwwtax\\.cgi\\?id=NCBI:txid10090\"/);\n+    const taxonomyLink = sections.study.match(/href=\"(https:\\/\\/www\\.ncbi\\.nlm\\.nih\\.gov\\/Taxonomy\\/Browser\\/wwwtax\\.cgi\\?[^\" ]+)\"/);\n+    assert.ok(taxonomyLink);\n+    assert.equal(new URL(taxonomyLink[1]).searchParams.toString(), \"id=NCBI%3Atxid10090\");\n });\n \n test(\"image acquisition metadata accepts the observed obo namespace alias\", () => {\n@@ -118,3 +120,12 @@ test(\"unsupported values remain readable and cannot inject markup\", () => {\n     assert.doesNotMatch(sections.unsupported, /<img|<script/);\n     assert.equal((sections.unsupported.match(/<a /g) ?? []).length, 1);\n });\n+\n+\n+test(\"repeated viewer panes have unique identifiers and preserve annotation carousel hooks\", () => {\n+    const ids = [...sections[\"viewer-panes\"].matchAll(/\\bid=\"([^\"]+)\"/g)].map(match => match[1]);\n+    assert.equal(new Set(ids).size, ids.length);\n+    for (const id of [\"OpenAnnotationInVizarr\", \"OpenAnnotationInITK\", \"annotated-size\", \"annotated-metadata\", \"CopyAnnotationButton\"])\n+        assert(ids.includes(id), id);\n+    assert.doesNotMatch(sections[\"viewer-panes\"], /<a\\b[^>]*>\\s*<button\\b|<button\\b[^>]*>\\s*<a\\b/);\n+});"
+    }
+  ]
+}

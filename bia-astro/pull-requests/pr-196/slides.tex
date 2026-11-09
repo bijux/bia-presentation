@@ -1,0 +1,29 @@
+\PR{196}{Read the metadata}{16 OCT 2026}
+\begin{frame}{Group the metadata within each dataset}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\point{The problem}{Long metadata blocks obscured which records belonged to each dataset.}
+\point{The change}{Use dataset headings, named groups and separate expand/collapse controls.}
+\point{Keep the overview visible}{Keep descriptions, counts, formats and size information visible when detailed records are collapsed.}
+\end{column}
+\begin{column}{.475\textwidth}
+\begin{panel}[left=1mm,right=1mm,top=1mm,bottom=1mm]\includegraphics[width=\linewidth,viewport=0 190 704 601,clip]{bia-astro/pull-requests/pr-196/screenshots/dataset-open.png}\end{panel}
+\captiontext{Retained local study capture of the grouped layout.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Preserve content while changing the layout}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\eyebrow{Review: a missing repetition marker}\par\vspace{2mm}
+\includegraphics[width=.75\linewidth]{bia-astro/pull-requests/pr-196/screenshots/pr196-review-beta.png}\par\vspace{2mm}
+\includegraphics[width=.75\linewidth]{bia-astro/pull-requests/pr-196/screenshots/pr196-review-proposal.png}
+\captiontext{PR screenshots: baseline above; intermediate proposal below, corrected before merge.}
+\end{column}
+\begin{column}{.48\textwidth}
+\begin{panel}[colback=Mint]\point{Retained in the final change}{Restore ``(as above)'', preserve metadata order and values, and keep zero file counts valid.}\point{Related safeguards}{Escape text without damaging scientific notation; use distinct viewer-pane IDs.}\end{panel}
+\end{column}
+\end{columns}
+\takeaway{The final layout retains the repetition markers.}
+\end{frame}
