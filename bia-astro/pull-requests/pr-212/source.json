@@ -1,0 +1,185 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "12d1144c7e6898fe3bac9f1fc0b64ab1fa2cb5f3",
+    "body": "addressing: https://embl.atlassian.net/browse/BIOIM-479\r\n\r\nRemove unused helpers, imports and bindings; keep internally used helpers private. Preserve table initialisation and callback argument positions.\r\n\r\nFocused follow-up to the audit in #193.\r\n\r\nVerification: 159 tests pass; source checking reports no errors or warnings. Representative component HTML matches main, and SPORA table switching and copying pass browser checks.\r\n\r\nAcknowledgement:\r\n\r\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\r\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABduoDKg",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 5d1f7c288ace1a8f814872036370522799c27975 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ad75311c1ae24c361bc95b0 |",
+        "createdAt": "2026-10-20T11:40:04Z",
+        "includesCreatedEdit": false,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/212#issuecomment-6290015018",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-20T11:34:28Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-20T11:34:28Z",
+        "messageBody": "",
+        "messageHeadline": "refactor(source): remove unused helpers and bindings",
+        "oid": "5d1f7c288ace1a8f814872036370522799c27975"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/components/RightMenu.astro",
+        "additions": 0,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/SharedJSFunctions.js",
+        "additions": 6,
+        "deletions": 23,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/VolumeEMTable.astro",
+        "additions": 1,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/ai-benchmarking/BenchmarkingTable.astro",
+        "additions": 1,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/ai-gallery/SourceAnnotatedImage.astro",
+        "additions": 1,
+        "deletions": 1,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/spatialomics/DatasetInfo.astro",
+        "additions": 1,
+        "deletions": 19,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/spatialomics/SOTables.astro",
+        "additions": 2,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "5d1f7c288ace1a8f814872036370522799c27975",
+    "mergeCommit": {
+      "oid": "09749bdc17896c7af4e27016aa4c926b9bf2b4d3"
+    },
+    "mergedAt": "2026-11-05T12:17:53Z",
+    "number": 212,
+    "state": "MERGED",
+    "title": "refactor(source): remove unused helpers and bindings",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/212"
+  },
+  "files": [
+    {
+      "sha": "eaed8c4784bde29e1d8cb5265af96951e8bcb6b3",
+      "filename": "src/components/RightMenu.astro",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2FRightMenu.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2FRightMenu.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FRightMenu.astro?ref=5d1f7c288ace1a8f814872036370522799c27975",
+      "patch": "@@ -2,7 +2,6 @@\n import onlineImage from '../assets/bioimage-archive/online_tutorial_image.png';\n import paperImage from '../assets/bioimage-archive/BioImage_Archive_paper.png';\n import EMPIARpaperImage from '../assets/bioimage-archive/EMPIAR_paper.png';\n-import EMDBbrowse from '../assets/bioimage-archive/EMDB_browse.png'\n import { getTutorialURLs } from './SharedJSFunctions';\n \n export const tutorial_url = getTutorialURLs(\"quick-tour\");"
+    },
+    {
+      "sha": "bdae301162f87615a4c64a995e677766ef69074b",
+      "filename": "src/components/SharedJSFunctions.js",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 23,
+      "changes": 29,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2FSharedJSFunctions.js",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2FSharedJSFunctions.js",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FSharedJSFunctions.js?ref=5d1f7c288ace1a8f814872036370522799c27975",
+      "patch": "@@ -2,7 +2,7 @@ import { PUBLIC_SEARCH_API } from \"astro:env/client\";\n import imageFallback from \"../assets/bioimage-archive/image_fallback.png\"\n import { parseNumericRange } from \"./formatting/numeric-ranges.mjs\";\n \n-export function getPlaceholderHeroImage(accessionID) {\n+function getPlaceholderHeroImage(accessionID) {\n     const match = (accessionID.match(/(\\d{1,5})$/)) || ['0','1'];\n     const accessionIDNumber = parseInt(match[1]);\n     const imageNumber = (accessionIDNumber % 45) + 1;\n@@ -49,7 +49,7 @@ export function formatBytesToHumanSize(sizeBytes) {\n   return `${Number(sizeBytes / Math.pow(1000, i)).toFixed(2)} ${['B', 'kB', 'MB', 'GB', 'TB', 'PB'][i]}`\n }\n \n-export function formatMetresToHumanSize(metres) {\n+function formatMetresToHumanSize(metres) {\n   var i = metres == 0 ? 0 : Math.floor(Math.log(metres) / Math.log(1000)) * -1;\n   var formatted = `${Number(metres / Math.pow(1000, i*-1)).toFixed(0)} ${['mm', '\u00b5m', 'nm', \"pm\"][i-1]}`\n   return formatted;\n@@ -155,24 +155,14 @@ export function getDatasetStatsByUUID(study) {\n     return aggregateDatasetStats(study?.dataset || []);\n }\n \n-export function aggregateDatasetStats(datasets) {\n+function aggregateDatasetStats(datasets) {\n     const dataset_uuids = []\n     for (var dataset of datasets) {\n       dataset_uuids.push([dataset.uuid,dataset.file_reference_count,dataset.title])\n     }\n     return dataset_uuids\n }\n \n-export function getImagingMethodType(study) {\n-    const imagingTypeList = []\n-    for (var methodNames in study?.imaging_method){\n-      if (!imagingTypeList.includes(methodNames)) {\n-                    imagingTypeList.push(methodNames)\n-                }\n-    }\n-    return imagingTypeList\n-}\n-\n export function getTaxons(study) {\n     const taxonHtmlList = []\n     const taxonList = []\n@@ -381,13 +371,6 @@ export async function getFromAPI(url){\n     }\n }\n \n-export async function getStudyFromApiByUUID(uuid){\n-    // This can work with dataset uuid or study uuid.\n-    const response = await getFromAPI(`${PUBLIC_SEARCH_API}/website/study?query=${uuid}`);\n-    const study = response?.hits?.hits?.[0]?._source; \n-    return study\n-}\n-\n export async function getStudyFromApiByAccession(accessionID){\n     const response = await getFromAPI(`${PUBLIC_SEARCH_API}/website/study?facet.accession_id=${accessionID}`);\n     const study = response?.hits?.hits?.find(\n@@ -544,11 +527,11 @@ export function getTutorialURLs(urlType){\n     return urlType === \"submission\"? `${quickTourURL}/submitting-data-to-bioimage-archive-2/submission/` : quickTourURL\n }\n \n-export function highlightText(text, query) {\n+function highlightText(text, query) {\n   return query && text ? applyHighlight(text, query) : text;\n }\n \n-export function formatUniqueList(values = [], { sort = true, transform = value => value } = {}) {\n+function formatUniqueList(values = [], { sort = true, transform = value => value } = {}) {\n   if(values == null){\n     return \"\"\n   }\n@@ -587,7 +570,7 @@ export function applyHighlight(text, query) {\n     .join(\"\");\n }\n \n-export function textFragmentLink(baseUrl, highlightStr, query) {\n+function textFragmentLink(baseUrl, highlightStr, query) {\n   const clean = highlightStr.replace(/__HIT__|__\\/HIT__/g, \"\").trim();\n   if (!clean || !clean.toLowerCase().includes(query.toLowerCase()) ) return baseUrl;\n   return `${baseUrl}#:~:text=${encodeURIComponent(clean)}`;"
+    },
+    {
+      "sha": "957aa4a32a7db2a05f9ad9be869d7b6f3f282cf7",
+      "filename": "src/components/VolumeEMTable.astro",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2FVolumeEMTable.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2FVolumeEMTable.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FVolumeEMTable.astro?ref=5d1f7c288ace1a8f814872036370522799c27975",
+      "patch": "@@ -34,7 +34,7 @@ interface Image {\n         </tr>\n     </thead>\n     <tbody>\n-        {Object.entries(images).map(([uuid, image]: [string, Image]) => (\n+        {Object.entries(images).map(([, image]: [string, Image]) => (\n             <tr>\n                 <td style=\"width: 100px;\">\n                     <img src={image.thumbnail_src} alt=\"\" style=\"width: 100px; height: 100px; object-fit: cover;\" loading=\"lazy\"/>"
+    },
+    {
+      "sha": "3fecd059d4ccc09ccf4cd996e7e490e3056b0cf0",
+      "filename": "src/components/ai-benchmarking/BenchmarkingTable.astro",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2Fai-benchmarking%2FBenchmarkingTable.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2Fai-benchmarking%2FBenchmarkingTable.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fai-benchmarking%2FBenchmarkingTable.astro?ref=5d1f7c288ace1a8f814872036370522799c27975",
+      "patch": "@@ -26,7 +26,7 @@ export function formatSingleParameter(acc, key_value) {\n }\n \n export function formatRowAnalysisParameters(analysisParameters) {\n-    return Object.entries(analysisParameters).filter(([key, value]) => value != null).reduce(formatSingleParameter, \"\")\n+    return Object.entries(analysisParameters).filter(([, value]) => value != null).reduce(formatSingleParameter, \"\")\n }\n \n const filtered_table_rows = tableRows.filter(row => row.precision != null)"
+    },
+    {
+      "sha": "eef0e32a001afacdc1a5c4eeb874dad34886e8b3",
+      "filename": "src/components/ai-gallery/SourceAnnotatedImage.astro",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2Fai-gallery%2FSourceAnnotatedImage.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2Fai-gallery%2FSourceAnnotatedImage.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fai-gallery%2FSourceAnnotatedImage.astro?ref=5d1f7c288ace1a8f814872036370522799c27975",
+      "patch": "@@ -1,6 +1,6 @@\n ---\n import ImageInfo from \"./ImageInfo.astro\";\n-import { buildITKViewerURL, buildVizarrViewerURL, getPublicVisualisationURI, getSimpleAttributeValue } from \"../../components/SharedJSFunctions\"\n+import { buildVizarrViewerURL, getPublicVisualisationURI, getSimpleAttributeValue } from \"../../components/SharedJSFunctions\"\n \n const { annotatedImages, sourceImage } = Astro.props;\n "
+    },
+    {
+      "sha": "bd9a2e1d42a37c5e812cc8fc7de414cc17dbd9df",
+      "filename": "src/components/spatialomics/DatasetInfo.astro",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 19,
+      "changes": 20,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2Fspatialomics%2FDatasetInfo.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2Fspatialomics%2FDatasetInfo.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fspatialomics%2FDatasetInfo.astro?ref=5d1f7c288ace1a8f814872036370522799c27975",
+      "patch": "@@ -1,31 +1,13 @@\n ---\n import DatasetDetail from \"../DatasetDetail.astro\";\n import fieldMap from \"../../data/metadata-field-name-mapping.json\";\n-import { formatListItem, taxonRender } from \"../SharedJSFunctions\";\n+import { formatListItem } from \"../SharedJSFunctions\";\n \n const { dataset } = Astro.props;\n const biosampleMap = fieldMap[\"biosample\"];\n const annotationMethodMap = fieldMap[\"annotation_method\"];\n \n \n-function getTaxons(dataset) {\n-    var taxons\n-    if (!dataset.biological_entity || !Array.isArray(dataset.biological_entity)) {\n-        taxons = [];\n-    }\n-\n-    taxons = dataset.biological_entity\n-        .flatMap(entity => entity.organism_classification || [])\n-        .filter(item => typeof item === \"object\"); \n-\n-    var taxonHTMLList = new Array()\n-    for (var taxon of taxons) {\n-        taxonHTMLList.push(taxonRender(taxon))\n-    }\n-\n-    return taxonHTMLList\n-};\n-\n function getImagingType(dataset) {\n     var imagingTypeList = new Array()\n     for (var ia of dataset.acquisition_process) {"
+    },
+    {
+      "sha": "cc6e1d265e69c964b760c83b859df5624c4eb4f7",
+      "filename": "src/components/spatialomics/SOTables.astro",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 3,
+      "changes": 5,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2Fspatialomics%2FSOTables.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/5d1f7c288ace1a8f814872036370522799c27975/src%2Fcomponents%2Fspatialomics%2FSOTables.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fspatialomics%2FSOTables.astro?ref=5d1f7c288ace1a8f814872036370522799c27975",
+      "patch": "@@ -25,7 +25,6 @@ const { datasetUUIDsAndFileStats } = Astro.props;\n       document.addEventListener(\"DOMContentLoaded\", function () {\n         const dropdown = document.getElementById(\"sotables_dataset_selector\") as HTMLSelectElement; // Get the dropdown element\n         const datasetDetails = JSON.parse(dropdown.dataset.datasetUuids); // Ensure datasetUuids is parsed correctly\n-        let dataTable;\n \n         // Function to initialize or update the DataTable\n         const initializeDataTable = async (datasetUuid, totalFiles) => {\n@@ -54,7 +53,7 @@ const { datasetUUIDsAndFileStats } = Astro.props;\n                         );\n                     });\n                     // Initialize the DataTable\n-                    dataTable = $('#sotables_file_references_table').DataTable({\n+                    $('#sotables_file_references_table').DataTable({\n                         data: filteredFiles,\n                         columns: [\n                             { data: \"uuid\", title: \"File UUID\" },\n@@ -67,7 +66,7 @@ const { datasetUUIDsAndFileStats } = Astro.props;\n                         processing: true,\n                         scrollX: true,\n                         columnDefs: [{ type: \"natural\", targets: 0 }],\n-                        createdRow: (row, data) => {\n+                        createdRow: (row) => {\n                             $(row).find(\".copy-btn\").on(\"click\", function () {\n                                 const link = $(this).data(\"uri\");\n                                 navigator.clipboard.writeText(link).then(() => {"
+    }
+  ]
+}

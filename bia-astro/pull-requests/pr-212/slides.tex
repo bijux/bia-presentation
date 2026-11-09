@@ -1,0 +1,14 @@
+\PR{212}{Maintain the application}{5 NOV 2026}
+\begin{frame}{Remove dead code while keeping live behaviour}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}
+\begin{panel}[colback=Rose,height=28mm]\eyebrow{Remove}\par\vspace{2mm}\small Unused imports, unused exported helpers and unused local bindings across seven files.\end{panel}
+\end{column}
+\begin{column}{.485\textwidth}
+\begin{panel}[colback=Mint,height=28mm]\eyebrow{Preserve}\par\vspace{2mm}\small Functions still used within their file, table setup calls and the meaning of callback arguments.\end{panel}
+\end{column}
+\end{columns}
+\vspace{2mm}
+\point{The practical benefit}{Fewer unused functions and imports, with existing page behaviour retained.}
+\captiontext{Maintenance work; the final diff does not establish a measured performance gain.}
+\end{frame}
