@@ -1,0 +1,419 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "fdf6d1a5a9198f8e42137bb31564a50d42b28f80",
+    "body": "Numeric filters could remain applied while their checkboxes appeared unchecked. Submitting another change could then drop those selections. This PR keeps checkboxes, selected-filter chips and submitted values in agreement.\n\n- Retain selected numeric options when a successful API response omits their buckets.\n- Preserve API range ordering, legacy URL values and equality aliases.\n- Handle scientific comparisons and intervals without splitting exponent signs or truncating values.\n\nAdd regressions using saved API responses and compiled search components. CI runs all suites through `npm test` with a bounded preview wait.\n\nRecorded at `b0bf1531`: 121 tests passed, zero Astro errors/warnings, and six controlled-API browser cases passed across Chromium, Firefox and WebKit. These cover frontend behaviour; a full catalogue build was not repeated. The Netlify preview build hit its time limit.\n\nIssue: [BIOIM-271](https://embl.atlassian.net/browse/BIOIM-271)\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABbkGhIQ",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u274c</span> Deploy Preview for *bia-beta-website* failed.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ace18bf5f1bc5177b3eb8ae |",
+        "createdAt": "2026-10-13T11:42:40Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/197#issuecomment-6144762145",
+        "viewerDidAuthor": false
+      },
+      {
+        "id": "IC_kwDOKve4ws8AAAABbkJnjw",
+        "author": {
+          "login": "bijux"
+        },
+        "authorAssociation": "MEMBER",
+        "body": "# Reviewing numeric filters \u2014 PR #197\n\nReview head: `b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1`.\n\nPlease check that a numeric selection survives changes to other filters. Paths below follow `/bioimage-archive` on the preview or local server.\n\n1. Open `/images?size_t=1`. Expand **Time Steps**: `1` should be checked and match its selected-filter chip.\n2. Apply an available text filter, then remove it through its chip. Time Steps should remain checked and present in the URL.\n3. Change the page size and reload. The numeric selection should survive.\n4. Select another numeric option, then uncheck the first and submit. Only the unchecked selection should disappear.\n5. Repeat on `/studies?facet.year=2025` with **Release Year**. Try Tab/Space and repeat at mobile width.\n\n**A few boundary checks**\n\nUse these queries on `/images`:\n\n| Query | Expected result |\n| --- | --- |\n| `size_t=%201` or `size_t.eq=1` | Time Steps `1` is checked; resubmission uses the unpadded value. |\n| `size_t=1&size_t=2-10` | Both selections remain checked, including an option absent from the returned buckets. |\n| `size_t=0` | Zero remains a valid selection. |\n| `size_t=` | No empty numeric option or chip is created. |\n\nAn absent bucket has no count label; an actual returned count of zero displays `0`. Tests reproduce missing buckets/groups after successful responses; live data may not expose these cases reliably.\n\nFor scientific values, open `/images?total_physical_size_x=%3E1e-9`. Check that its label contains no `NaN`. Automated tests verify that the server-side API request uses `.gt=1e-9`, and that `1e-9-2e-9` retains both endpoints as `.gte`/`.lte`.\n\n**Run locally**\n\nUse Node 22 and a separate checkout outside your existing source tree:\n\n```sh\ngit clone https://github.com/BioImage-Archive/BIA-astro.git BIA-astro-facets-review\ncd BIA-astro-facets-review\ngit fetch origin pull/197/head\ngit switch --detach FETCH_HEAD\ngit rev-parse HEAD\nnpm ci\nnpm test\nnpm run astro -- check\nnpm run dev -- --host 127.0.0.1 --port 4399\n```\n\nConfirm the SHA above and inspect each command's result. Open `http://localhost:4399/bioimage-archive/images?size_t=1`; stop with Ctrl-C.\n\nRecorded checks: **121 tests passed**, zero Astro errors/warnings and six controlled-API browser cases across Chromium, Firefox and WebKit. These cover frontend behaviour, not live backend filtering or a full catalogue build. The recorded Netlify deployment hit its build-time limit.\n\nReport concerns with the page URL, steps and observed checkbox/chip/request values.\n",
+        "createdAt": "2026-10-13T11:45:45Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/197#issuecomment-6144812943",
+        "viewerDidAuthor": true
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-13T01:10:22Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:22Z",
+        "messageBody": "",
+        "messageHeadline": "test(search): retain complete browse response fixtures and provenance",
+        "oid": "9117712e2ebb50a3b23f80a22a258631d459302a"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:22Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:22Z",
+        "messageBody": "",
+        "messageHeadline": "fix(search): preserve numeric facet identity and active selections",
+        "oid": "28e9cc0acdca8bba648b2c8bb33ad0137ffdd3c6"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:22Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:22Z",
+        "messageBody": "",
+        "messageHeadline": "test(files): verify table and tree pressed-state contracts",
+        "oid": "735a8bec35c59b78340914ff3344a4c0d021697b"
+      },
+      {
+        "authoredDate": "2026-10-13T01:10:22Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:10:22Z",
+        "messageBody": "",
+        "messageHeadline": "ci(checks): run all tests and bound preview readiness",
+        "oid": "a9847ff8af6e0ab00f98341f5cae7ea58b0f3f56"
+      },
+      {
+        "authoredDate": "2026-10-13T01:59:22Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T01:59:22Z",
+        "messageBody": "",
+        "messageHeadline": "fix(search): preserve scientific comparison and interval operators",
+        "oid": "29db9b61425bd6a76c50c1c9c7893f0d2db770d7"
+      },
+      {
+        "authoredDate": "2026-10-13T10:39:59Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-13T10:39:59Z",
+        "messageBody": "",
+        "messageHeadline": "chore(git): merge accepted main into numeric facet selection",
+        "oid": "b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1"
+      }
+    ],
+    "files": [
+      {
+        "path": ".github/workflows/basic_checks.yaml",
+        "additions": 5,
+        "deletions": 14,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/SharedJSFunctions.js",
+        "additions": 11,
+        "deletions": 17,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/formatting/numeric-ranges.mjs",
+        "additions": 13,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "src/components/search/Search.astro",
+        "additions": 23,
+        "deletions": 47,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/search/SearchFacet.astro",
+        "additions": 5,
+        "deletions": 5,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/components/search/facet-options.mjs",
+        "additions": 79,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/browser/file-view-controls.test.mjs",
+        "additions": 40,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/fixtures/api/README.md",
+        "additions": 8,
+        "deletions": 3,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "tests/fixtures/api/browse-image-response.json",
+        "additions": 1,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/fixtures/api/browse-study-response.json",
+        "additions": 1,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/fixtures/api/provenance.json",
+        "additions": 12,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "tests/formatting/numeric-ranges.test.mjs",
+        "additions": 22,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/ontology/metadata-rendering.test.mjs",
+        "additions": 4,
+        "deletions": 9,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "tests/search/facet-options.test.mjs",
+        "additions": 82,
+        "deletions": 0,
+        "changeType": "ADDED"
+      },
+      {
+        "path": "tests/search/facet-rendering.test.mjs",
+        "additions": 270,
+        "deletions": 0,
+        "changeType": "ADDED"
+      }
+    ],
+    "headRefOid": "b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+    "mergeCommit": {
+      "oid": "90efa2a9c338392c530504a879bfdde326efd344"
+    },
+    "mergedAt": "2026-10-16T08:23:19Z",
+    "number": 197,
+    "state": "MERGED",
+    "title": "fix(search): keep numeric facets checked across filter changes",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/197"
+  },
+  "files": [
+    {
+      "sha": "541dbf6cc40005a6fcf9887624d9efef1092ec57",
+      "filename": ".github/workflows/basic_checks.yaml",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 14,
+      "changes": 19,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/.github%2Fworkflows%2Fbasic_checks.yaml",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/.github%2Fworkflows%2Fbasic_checks.yaml?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -8,7 +8,7 @@ env:\n   site_name: bia-beta-website # remainder added by netlify\n \n jobs:\n-  news-tests:\n+  tests:\n     runs-on: ubuntu-latest\n     permissions:\n       contents: read\n@@ -21,16 +21,18 @@ jobs:\n           node-version: 22\n           cache: npm\n       - run: npm ci\n-      - run: npm run test:news\n+      - run: npm test\n \n   wait-for-deploy:\n     runs-on: ubuntu-latest\n+    timeout-minutes: 22\n     steps:\n       - name: Waiting for 200 from the Netlify Preview\n         uses: jakepartusch/wait-for-netlify-action@v1.4\n         with:\n           site_name: ${{ env.site_name }}\n-          max_timeout: 180\n+          max_timeout: 1200\n+          base_path: /bioimage-archive/\n \n   link-check:\n     needs: wait-for-deploy\n@@ -46,14 +48,3 @@ jobs:\n             --ignore-url '.*\\/dataset\\/?.*' \\\n             --ignore-url '.*\\/sodataset\\/?.*' \\\n             --ignore-url '.*\\/aidataset\\/?.*'\n-\n-  fbbi-tests:\n-    runs-on: ubuntu-latest\n-    steps:\n-      - uses: actions/checkout@v6\n-      - uses: actions/setup-node@v4\n-        with:\n-          node-version: 22\n-          cache: npm\n-      - run: npm ci\n-      - run: npm run test:fbbi"
+    },
+    {
+      "sha": "16a637803078486498ff3749995c01f685204182",
+      "filename": "src/components/SharedJSFunctions.js",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 17,
+      "changes": 28,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/src%2Fcomponents%2FSharedJSFunctions.js",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/src%2Fcomponents%2FSharedJSFunctions.js",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2FSharedJSFunctions.js?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -1,5 +1,6 @@\n import { PUBLIC_SEARCH_API } from \"astro:env/client\";\n import imageFallback from \"../assets/bioimage-archive/image_fallback.png\"\n+import { parseNumericRange } from \"./formatting/numeric-ranges.mjs\";\n \n export function getPlaceholderHeroImage(accessionID) {\n     const match = (accessionID.match(/(\\d{1,5})$/)) || ['0','1'];\n@@ -72,16 +73,16 @@ function formatValueHumanReadable(fieldName, value) {\n \n export function formatFieldName(fieldName, fieldValue) {\n   const bIsCompared = fieldValue.startsWith(\">\") || fieldValue.startsWith(\"<\") || fieldValue.startsWith(\"\u2264\") || fieldValue.startsWith(\"\u2265\");\n-  const bIsRange = fieldValue.includes(\"-\");\n+  const range = parseNumericRange(fieldValue);\n   if(Number.isFinite(fieldValue)) {\n     return formatValueHumanReadable(fieldName, fieldValue);\n   }\n   else if (bIsCompared) {\n     const fieldValueNumeric = fieldValue.slice(1);\n     return `${fieldValue[0]} ${formatValueHumanReadable(fieldName, fieldValueNumeric)}`;\n   }\n-  else if (bIsRange) {\n-    const [start, end] = fieldValue.split(\"-\");\n+  else if (range) {\n+    const { start, end } = range;\n     return `${formatValueHumanReadable(fieldName, start)} - ${formatValueHumanReadable(fieldName, end)}`;\n   }\n   else {\n@@ -340,19 +341,6 @@ export function generateParamString(baseURL, query, page, selectedFacets, pageSi\n       if (isPageURL) {\n         url.searchParams.append(facetKey, stringValue);\n       }\n-      else if (stringValue.includes(\"-\")) {\n-        const [start, end] = stringValue.split(\"-\");\n-        \n-        if(\n-          start !== \"\" && !Number.isNaN(Number(start)) &&\n-          end !== \"\" && !Number.isNaN(Number(end))) {\n-            url.searchParams.append(`${facetKey}.gte`, start);\n-            url.searchParams.append(`${facetKey}.lte`, end);\n-          }\n-        else {\n-          url.searchParams.append(`${facetKey}.eq`, stringValue);\n-        }\n-      }\n       else if (stringValue[0] === \">\") {\n         url.searchParams.append(`${facetKey}.gt`, stringValue.slice(1));\n       }\n@@ -369,7 +357,13 @@ export function generateParamString(baseURL, query, page, selectedFacets, pageSi\n         url.searchParams.append(url.pathname.endsWith(\"image\") ? \"has.converted_image\" : \"has.thumbnail\", \"true\");\n       }\n       else {\n-        url.searchParams.append(`${facetKey}.eq`, stringValue);\n+        const range = parseNumericRange(stringValue);\n+        if (range) {\n+          url.searchParams.append(`${facetKey}.gte`, range.start);\n+          url.searchParams.append(`${facetKey}.lte`, range.end);\n+        } else {\n+          url.searchParams.append(`${facetKey}.eq`, stringValue);\n+        }\n       }\n     }\n   }"
+    },
+    {
+      "sha": "df9ec7a1a2003f3a04f05005c8251492c571417e",
+      "filename": "src/components/formatting/numeric-ranges.mjs",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0,
+      "changes": 13,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/src%2Fcomponents%2Fformatting%2Fnumeric-ranges.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/src%2Fcomponents%2Fformatting%2Fnumeric-ranges.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fformatting%2Fnumeric-ranges.mjs?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -0,0 +1,13 @@\n+const numberToken = String.raw`[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?`;\n+const rangePattern = new RegExp(`^\\\\s*(${numberToken})\\\\s*-\\\\s*(${numberToken})\\\\s*$`);\n+\n+/** Parse a complete numeric interval without consuming a sign or exponent minus.\n+ * Keep the authored endpoints as strings so query serialization retains precision.\n+ * @param {string} value\n+ */\n+export function parseNumericRange(value) {\n+    const match = rangePattern.exec(value);\n+    return match && Number.isFinite(Number(match[1])) && Number.isFinite(Number(match[2]))\n+        ? { start: match[1], end: match[2] }\n+        : null;\n+}"
+    },
+    {
+      "sha": "e78a2c1e4230055b06f4da85d549bbd56ba032e2",
+      "filename": "src/components/search/Search.astro",
+      "status": "modified",
+      "additions": 23,
+      "deletions": 47,
+      "changes": 70,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/src%2Fcomponents%2Fsearch%2FSearch.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/src%2Fcomponents%2Fsearch%2FSearch.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fsearch%2FSearch.astro?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -13,6 +13,7 @@ import {type SelectedFacets, type SearchHits, type FacetData, type PaginationDat\n import SearchResultsTable  from \"./SearchResultsTable.astro\"\n import SearchResultsCompactCards  from \"./SearchCompactCards.astro\"\n import { PUBLIC_SEARCH_API } from \"astro:env/client\";\n+import { buildFacetOptions, getFacetQueryValues as readFacetQueryValues, isNumericFacet } from \"./facet-options.mjs\";\n \n const { url, query, searchType} =\n   Astro.props as {\n@@ -47,12 +48,7 @@ const cappedPage = Math.max(1, Math.floor(maxResultWindow / pageSize));\n const displayPage = cursor ? Math.max(cappedPage + 1, page) : page;\n \n function getFacetQueryValues(paramName: string) {\n-  const directValues = url.searchParams.getAll(paramName);\n-  if (directValues.length > 0) {\n-    return directValues;\n-  }\n-\n-  return url.searchParams.getAll(`${paramName}.eq`);\n+  return readFacetQueryValues(url.searchParams, paramName);\n }\n \n const selectedFacets: SelectedFacets = {\n@@ -114,6 +110,7 @@ const FACET_CONFIG: Record<\n let hits = {} as SearchHits;\n let facetData = {} as FacetData;\n let paginationData = {} as PaginationData;\n+let hasFacetResponse = false;\n \n const hasQueryParam = query || query ===\"\";\n if (hasQueryParam) {\n@@ -139,6 +136,7 @@ if (hasQueryParam) {\n     const data = await res.json();\n     hits = data.hits;\n     facetData = data.facets;\n+    hasFacetResponse = !!facetData && typeof facetData === \"object\" && !Array.isArray(facetData);\n     paginationData = data.pagination;\n   }\n }\n@@ -191,57 +189,35 @@ function hasMinMax(x: any): x is { min: number; max: number; globalMin: number;\n }\n \n \n-const facets = Object.entries(facetData).reduce((acc, [facetKey, data]) => {\n+const facetEntries = Object.entries(facetData);\n+// Restore omitted numeric groups only for the endpoint that offers them.\n+if (hasFacetResponse) {\n+  for (const [facetKey, cfg] of Object.entries(FACET_CONFIG)) {\n+    const supportsNumericGroup = isNumericFacet(cfg.queryKey!) &&\n+      (searchType === \"study\" ? cfg.queryKey === \"facet.year\" : cfg.queryKey !== \"facet.year\");\n+    if (supportsNumericGroup && selectedFacets[cfg.queryKey!]?.length && !(facetKey in facetData)) {\n+      facetEntries.push([facetKey, { buckets: [], sum_other_doc_count: 0 }]);\n+    }\n+  }\n+}\n+\n+const facets = facetEntries.reduce((acc, [facetKey, data]) => {\n   const cfg = FACET_CONFIG[facetKey];\n   if (!cfg) return acc;\n \n   // TERMS FACETS (buckets)\n   if (cfg.type === \"terms\" || cfg.type === \"boolean\") {\n     if (!hasBuckets(data)) return acc;\n \n-    let valuesAndCounts = data.buckets\n-      .slice()\n-      .sort((a, b) => {\n-        const aKey = (a.key_as_string ?? a.key ?? \"\").toString().toLowerCase();\n-        const bKey = (b.key_as_string ?? b.key ?? \"\").toString().toLowerCase();\n-        return aKey.localeCompare(bKey);\n-      })\n-      .reduce((obj, bucket) => {\n-        const k = (bucket.key_as_string ?? bucket.key ?? \"\").toString();\n-        obj[k] = bucket.doc_count;\n-        return obj;\n-      }, {} as Record<string, number>);\n-    \n-    // restore backend order\n-    //   reduce above also causes 2048 to be misplaced so re-apply order\n-    if([\n-      \"total_size_in_bytes\",\n-      \"time_steps\",\n-      \"total_physical_size_x\",\n-      \"total_physical_size_y\",\n-      \"total_physical_size_z\",\n-      \"voxel_physical_size_x\",\n-      \"voxel_physical_size_y\",\n-      \"voxel_physical_size_z\",\n-      \"image_pixel_z\",\n-      \"image_pixel_x\",\n-      \"image_pixel_y\",\n-    ].includes(facetKey)) {\n-      const preservedOrderValuesAndCounts = {};\n-      data.buckets.map((bucket) => {\n-        // space needed so 2048 isn't a numeric key, which would cause it to be the first key in the dictionary, independent of insertion order\n-        preservedOrderValuesAndCounts[\" \" + bucket.key] = bucket.doc_count;\n-      });\n-      valuesAndCounts = preservedOrderValuesAndCounts;\n-    };\n-\n-    const totalFacetCounts =\n-      Object.keys(valuesAndCounts).length + (data.sum_other_doc_count ?? 0);\n+    const selectedValue = selectedFacets[cfg.queryKey!] ?? [];\n+    const options = buildFacetOptions(data.buckets, cfg.queryKey, selectedValue);\n+    const returnedOptionCount = options.filter(option => option.count !== null).length;\n+    const totalFacetCounts = returnedOptionCount + (data.sum_other_doc_count ?? 0);\n \n     acc[cfg.queryKey!] = {\n       kind: cfg.type,\n-      valuesAndCounts,\n-      selectedValue: selectedFacets[cfg.queryKey!] ?? [],\n+      options,\n+      selectedValue,\n       totalFacetCounts,\n       title: cfg.title,\n     };"
+    },
+    {
+      "sha": "89a28419f76347575ab0cd0a66a7d39baec3fb4e",
+      "filename": "src/components/search/SearchFacet.astro",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/src%2Fcomponents%2Fsearch%2FSearchFacet.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/src%2Fcomponents%2Fsearch%2FSearchFacet.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fsearch%2FSearchFacet.astro?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -4,12 +4,12 @@ import { formatBytes, formatFieldName } from \"../SharedJSFunctions.js\"\n const { facet, id} = Astro.props;\n const title = facet['title'];\n const totalCounts = facet['totalFacetCounts'];\n-const filter = facet[\"valuesAndCounts\"];\n+const options = facet.options;\n const selectedValue= facet[\"selectedValue\"];\n \n // Get the number of filter options available\n // Show TOP 10 warning if we have 10 or more\n-const filterCount = facet.kind === \"terms\"? Object.keys(filter).length: 0;\n+const filterCount = facet.kind === \"terms\"? options.filter(option => option.count !== null).length: 0;\n const showWarning = filterCount >= 10;\n \n const minBound = Number.isFinite(facet.globalMin) ? Math.floor(facet.globalMin) : 0;\n@@ -50,20 +50,20 @@ export function capitalizeFirstLetter(str: string): string {\n     <div class=\"facet-count\">{totalCounts}</div>\n   </div>\n   <div class=\"facet-options\" id={`facet-option-${id}`}>\n-    {facet.kind === \"terms\" && Object.entries(filter).map(([key, count], index) => (\n+    {facet.kind === \"terms\" && options.map(({ value: key, count }, index) => (\n       <div class=\"facet-option\">\n           <div class=\"facet-label-group\">\n             <input\n               type=\"checkbox\"\n               name={id}\n               value={key}\n               id={`${id}-${index}`}\n-              checked={selectedValue ? Object.values(selectedValue).includes(key) : false}\n+              checked={selectedValue ? selectedValue.includes(key) : false}\n             />\n           <label for={`${id}-${index}`} class=\"facet-label\">\n               <div class=\"facet-label-inner\">\n                 <div>{title !==\"Image Format\" && title !== \"File Type\"? formatFieldName(facet.title, capitalizeFirstLetter(key.replaceAll(\"_\", \" \"))) : key}</div>\n-                <div class=\"facet-count\">{count}</div>\n+                {count !== null && <div class=\"facet-count\">{count}</div>}\n               </div>\n             </label>\n           </div>"
+    },
+    {
+      "sha": "b224189ffbcd46c6de503f81a6facd9f1ebe3e13",
+      "filename": "src/components/search/facet-options.mjs",
+      "status": "added",
+      "additions": 79,
+      "deletions": 0,
+      "changes": 79,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/src%2Fcomponents%2Fsearch%2Ffacet-options.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/src%2Fcomponents%2Fsearch%2Ffacet-options.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fsearch%2Ffacet-options.mjs?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -0,0 +1,79 @@\n+// These range/equality buckets have a deliberate order supplied by the API.\n+// Legacy URLs may carry one leading space from the object-key ordering workaround.\n+const orderedNumericFields = new Set([\n+    'size_x', 'size_y', 'size_z', 'size_t', 'total_size_in_bytes',\n+    'total_physical_size_x', 'total_physical_size_y', 'total_physical_size_z',\n+    'voxel_physical_size_x', 'voxel_physical_size_y', 'voxel_physical_size_z',\n+]);\n+\n+const numericFields = new Set([...orderedNumericFields, 'size_c', 'facet.year']);\n+\n+/** @param {string} queryKey */\n+export function isNumericFacet(queryKey) {\n+    return numericFields.has(queryKey);\n+}\n+\n+/** @param {string} queryKey */\n+function usesBackendOrder(queryKey) {\n+    return orderedNumericFields.has(queryKey);\n+}\n+\n+/**\n+ * @param {string} queryKey\n+ * @param {string} value\n+ */\n+function normalizeFacetValue(queryKey, value) {\n+    return usesBackendOrder(queryKey) && value.startsWith(' ') ? value.slice(1) : value;\n+}\n+\n+/**\n+ * @param {URLSearchParams} searchParams\n+ * @param {string} queryKey\n+ */\n+export function getFacetQueryValues(searchParams, queryKey) {\n+    const direct = searchParams.getAll(queryKey);\n+    const values = direct.length > 0 ? direct : searchParams.getAll(`${queryKey}.eq`);\n+    const normalized = values.map(value => normalizeFacetValue(queryKey, value));\n+    return isNumericFacet(queryKey) ? normalized.filter(value => value.trim() !== '') : normalized;\n+}\n+\n+/**\n+ * @param {{key: string | number, key_as_string?: string, doc_count: number}[]} buckets\n+ * @param {string} queryKey\n+ * @param {string[]} selectedValues\n+ * @returns {{value: string, count: number | null}[]}\n+ */\n+export function buildFacetOptions(buckets, queryKey, selectedValues = []) {\n+    /** @type {{value: string, count: number | null}[]} */\n+    let options;\n+    if (usesBackendOrder(queryKey)) {\n+        const ordered = new Map();\n+        for (const bucket of buckets) {\n+            const value = String(bucket.key ?? '');\n+            ordered.set(value, { value, count: bucket.doc_count });\n+        }\n+        options = [...ordered.values()];\n+    } else {\n+        // Keep the established text ordering and ascending integer keys used by\n+        // channel/year facets. Numeric range ordering never depends on keys.\n+        const counts = Object.create(null);\n+        for (const bucket of buckets.slice().sort((a, b) =>\n+            String(a.key_as_string ?? a.key ?? '').toLowerCase().localeCompare(\n+                String(b.key_as_string ?? b.key ?? '').toLowerCase()))) {\n+            counts[String(bucket.key_as_string ?? bucket.key ?? '')] = bucket.doc_count;\n+        }\n+        options = Object.entries(counts).map(([value, count]) => ({ value, count }));\n+    }\n+    // An active numeric filter remains a successful form control even when its\n+    // bucket is absent. An unknown count must not be displayed as a zero count.\n+    if (isNumericFacet(queryKey)) {\n+        const known = new Set(options.map(option => option.value));\n+        for (const value of selectedValues) {\n+            if (!known.has(value)) {\n+                options.push({ value, count: null });\n+                known.add(value);\n+            }\n+        }\n+    }\n+    return options;\n+}"
+    },
+    {
+      "sha": "a4417386f3bdfc0651bcd7eaa685e8092cf0ebec",
+      "filename": "tests/browser/file-view-controls.test.mjs",
+      "status": "added",
+      "additions": 40,
+      "deletions": 0,
+      "changes": 40,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Fbrowser%2Ffile-view-controls.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Fbrowser%2Ffile-view-controls.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fbrowser%2Ffile-view-controls.test.mjs?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -0,0 +1,40 @@\n+import assert from 'node:assert/strict';\n+import { readFile } from 'node:fs/promises';\n+import { test } from 'node:test';\n+import vm from 'node:vm';\n+import ts from 'typescript';\n+\n+const source = await readFile(new URL('../../src/components/FileListTable.astro',import.meta.url),'utf8');\n+const script = source.match(/<script>([\\s\\S]*?)<\\/script>/)[1];\n+const javascript = ts.transpileModule(script,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;\n+function controls() {\n+  class Element {}\n+  class HTMLElement extends Element {blur(){} }\n+  class HTMLIFrameElement extends HTMLElement {}\n+  const buttons=['table','tree'].map(view=>Object.assign(new HTMLElement(),{dataset:{view},pressed:view==='table'?'true':'false',setAttribute(name,value){assert.equal(name,'aria-pressed');this.pressed=value;}}));\n+  const frames=['table','tree'].map(view=>{\n+   const classes=new Set(view==='table'?['is-active']:[]);\n+   return Object.assign(new HTMLIFrameElement(),{src:'',dataset:{src:`https://example.org/${view}`},classes,classList:{toggle(name,active){active?classes.add(name):classes.delete(name);}}});\n+  });\n+  let click;\n+  vm.runInNewContext(javascript,{Element,HTMLElement,HTMLIFrameElement,window:{addEventListener(){}},document:{\n+   querySelector:()=>new HTMLElement(),\n+   querySelectorAll(selector){if(selector==='.file-list-viewer')return frames;assert.equal(selector,'.file-list-view-button');return buttons;},\n+   getElementById(id){return frames[['file-list-table-viewer','file-list-tree-viewer'].indexOf(id)];},\n+   addEventListener(event,handler){assert.equal(event,'click');click=handler;}\n+  }});\n+  function select(view) {\n+   const target=Object.assign(new HTMLElement(),{closest(selector){assert.equal(selector,'.file-list-view-button');return buttons.find(button=>button.dataset.view===view);}});\n+   let prevented=false;click({target,preventDefault(){prevented=true;}});return prevented;\n+  }\n+  return {buttons,frames,select};\n+}\n+test('file views switch the actual iframe and preserve matching pressed state',()=>{\n+  const {buttons,frames,select}=controls();\n+  assert(select('tree'));assert.deepEqual(buttons.map(button=>button.pressed),['false','true']);assert.deepEqual(frames.map(frame=>frame.classes.has('is-active')),[false,true]);\n+  assert.deepEqual(frames.map(frame=>frame.src),['https://example.org/table','https://example.org/tree']);\n+  assert(select('table'));assert.deepEqual(buttons.map(button=>button.pressed),['true','false']);assert.deepEqual(frames.map(frame=>frame.classes.has('is-active')),[true,false]);\n+});\n+test('unrelated clicks leave the existing file view state untouched',()=>{\n+  const {buttons,frames,select}=controls();assert.equal(select('unrelated'),false);assert.deepEqual(buttons.map(button=>button.pressed),['true','false']);assert(frames.every(frame=>frame.src===''));\n+});"
+    },
+    {
+      "sha": "2df48b7042732e97803d357afa9a65453aa6edbf",
+      "filename": "tests/fixtures/api/README.md",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 3,
+      "changes": 11,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Ffixtures%2Fapi%2FREADME.md",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Ffixtures%2Fapi%2FREADME.md",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Ffixtures%2Fapi%2FREADME.md?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -1,13 +1,18 @@\n # Search API fixtures\n \n-These are complete public API responses captured on 5 October 2026, shared by\n-tests that need study or image metadata. Payload files preserve the saved JSON\n-without field selection, added metadata or a test-specific wrapper.\n+These are complete public API responses shared by tests that need study/image\n+metadata or browse aggregations. Capture dates are recorded in `provenance.json`.\n+Payload files preserve the saved JSON without field selection, added metadata or\n+a test-specific wrapper.\n \n - `study-s-biad3335-response.json`: study metadata with `FBbi:00000639`.\n - `image-001b8ef2-7a5e-4b94-b91c-d93f5095ee39-response.json`: image metadata\n   from EMPIAR-12104 with `obo:FBbi_00000256`.\n - `study-s-biad3397-response.json`: study metadata with empty FBBI arrays.\n+- `browse-image-response.json`: image browse results and numeric/text facets.\n+- `browse-study-response.json`: study browse results and year/text facets.\n+  Both browse captures request one result per page, retaining the complete\n+  response and all returned aggregations for reuse by search tests.\n \n `provenance.json` records endpoints, capture dates and SHA-256 hashes of the\n response files. The S-BIAD3397 capture date has day precision; no capture time"
+    },
+    {
+      "sha": "7ea9fe3850b1a89db4fa76d8ea7a389904d3db06",
+      "filename": "tests/fixtures/api/browse-image-response.json",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Ffixtures%2Fapi%2Fbrowse-image-response.json",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Ffixtures%2Fapi%2Fbrowse-image-response.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Ffixtures%2Fapi%2Fbrowse-image-response.json?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -0,0 +1 @@\n+{\"hits\":{\"total\":{\"value\":36783,\"relation\":\"eq\"},\"max_score\":1.0,\"hits\":[{\"_index\":\"test_index_images\",\"_id\":\"0003c996-7d5d-400d-b10b-f73cf265cebd\",\"_score\":1.0,\"_source\":{\"uuid\":\"0003c996-7d5d-400d-b10b-f73cf265cebd\",\"additional_metadata\":[{\"provenance\":\"bia_ingest\",\"name\":\"uuid_unique_input\",\"value\":{\"uuid_unique_input\":\"c7f51789-f194-493f-9c95-344c78edffbd\"}},{\"provenance\":\"bia_ingest\",\"name\":\"attributes_from_file_reference\",\"value\":{\"attributes\":{\"biostudies_type\":\"file\"}}},{\"provenance\":\"bia_image_conversion\",\"name\":\"image_thumbnail_uri\",\"value\":{\"256\":{\"uri\":\"https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD1201/0003c996-7d5d-400d-b10b-f73cf265cebd/thumbnail_256_256.png\",\"size\":256}}}],\"label\":\"A375P_GRC(Talin Rod)/A375P_GRC_Grp2_0727_Cell6_LongTerm.tif\",\"representation\":[{\"object_creator\":\"bia_ingest\",\"uuid\":\"dcb5205d-51a8-441a-bc4f-4e94224506f7\",\"version\":0,\"model\":{\"type_name\":\"ImageRepresentation\",\"version\":4},\"additional_metadata\":[{\"provenance\":\"bia_ingest\",\"name\":\"uuid_unique_input\",\"value\":{\"uuid_unique_input\":\"0003c996-7d5d-400d-b10b-f73cf265cebd\"}}],\"image_format\":\".tif\",\"file_uri\":[\"https://www.ebi.ac.uk/biostudies/files/S-BIAD1201/A375P_GRC(Talin Rod)/A375P_GRC_Grp2_0727_Cell6_LongTerm.tif\"],\"total_size_in_bytes\":189852703,\"voxel_physical_size_x\":null,\"voxel_physical_size_y\":null,\"voxel_physical_size_z\":null,\"size_x\":null,\"size_y\":null,\"size_z\":null,\"size_c\":null,\"size_t\":null,\"image_viewer_setting\":[],\"representation_of_uuid\":\"0003c996-7d5d-400d-b10b-f73cf265cebd\"},{\"object_creator\":\"bia_image_conversion\",\"uuid\":\"96b8945f-6fd5-422b-b944-30d6b08f5160\",\"version\":0,\"model\":{\"type_name\":\"ImageRepresentation\",\"version\":4},\"additional_metadata\":[{\"provenance\":\"bia_image_conversion\",\"name\":\"uuid_unique_input\",\"value\":{\"uuid_unique_input\":\"{'image_representation_of_submitted_by_uploader': 'dcb5205d-51a8-441a-bc4f-4e94224506f7', 'conversion_function': {'conversion_function': 'bioformats2raw', 'version': '0.13.0-SNAPSHOT'}, 'conversion_config': {'bioformats2raw_build_id': 'bioformats2raw-0.13.0-SNAPSHOT-shardpatch-51a5d48', 'bioformats2raw_jar_sha256': 'f2fdb7339387ade1f5a99709ce57ca4bad334858504428a3f3553c1cbd579d21', 'bioformats2raw_options': ['--chunk-depth', '16', '--compression', 'zstd', '--compression-properties', 'level=3', '--compression-properties', 'checksum=true', '--downsample-type', 'AREA', '--ngff-version', '0.5', '--shard-depth', '256', '--shard-height', '2048', '--shard-width', '2048', '--target-min-size', '256', '--tile-height', '256', '--tile-width', '256']}}\"}}],\"image_format\":\".ome.zarr\",\"file_uri\":[\"https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD1201/0003c996-7d5d-400d-b10b-f73cf265cebd/96b8945f-6fd5-422b-b944-30d6b08f5160.ome.zarr/0\"],\"total_size_in_bytes\":167422540,\"voxel_physical_size_x\":1.5486701337261173e-07,\"voxel_physical_size_y\":1.5486701337261173e-07,\"voxel_physical_size_z\":1.0,\"size_x\":512,\"size_y\":512,\"size_z\":1,\"size_c\":2,\"size_t\":181,\"image_viewer_setting\":[],\"representation_of_uuid\":\"0003c996-7d5d-400d-b10b-f73cf265cebd\"}],\"total_physical_size_x\":7.92919108467772e-05,\"total_physical_size_y\":7.92919108467772e-05,\"total_physical_size_z\":null,\"accession_id\":\"S-BIAD1201\",\"licence_details\":{\"uri\":\"https://creativecommons.org/licenses/by/4.0/\",\"label\":\"CC BY 4.0\",\"logo_uri\":\"http://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by.svg\"},\"study_release_date\":\"2024-06-07\",\"dataset_title\":\"A375P GRC(Talin Rod)\",\"total_size_in_bytes\":189852703.0,\"file_path\":[\"A375P_GRC(Talin Rod)/A375P_GRC_Grp2_0727_Cell6_LongTerm.tif\"],\"organism_classification\":[{\"additional_metadata\":[],\"common_name\":\"human\",\"scientific_name\":\"Homo sapiens\",\"ncbi_id\":null}],\"imaging_method\":[\"FRAP\",\"TIRF\"],\"annotation_type\":null},\"sort\":[\"0003c996-7d5d-400d-b10b-f73cf265cebd\"]}]},\"facets\":{\"scientific_name\":{\"doc_count_error_upper_bound\":0,\"sum_other_doc_count\":2037,\"buckets\":[{\"key\":\"marine plankton environmental sample\",\"doc_count\":18261},{\"key\":\"homo sapiens\",\"doc_count\":6029},{\"key\":\"saccharomyces cerevisiae\",\"doc_count\":2755},{\"key\":\"arabidopsis thaliana\",\"doc_count\":1551},{\"key\":\"mus musculus\",\"doc_count\":1380},{\"key\":\"schizosaccharomyces pombe\",\"doc_count\":1274},{\"key\":\"escherichia coli\",\"doc_count\":1272},{\"key\":\"caenorhabditis elegans\",\"doc_count\":737},{\"key\":\"drosophila melanogaster\",\"doc_count\":415},{\"key\":\"e. coli\",\"doc_count\":354}]},\"image_format\":{\"doc_count_error_upper_bound\":0,\"sum_other_doc_count\":987,\"buckets\":[{\"key\":\"ome.zarr\",\"doc_count\":32858},{\"key\":\"zarr.zip\",\"doc_count\":18268},{\"key\":\"tif\",\"doc_count\":10417},{\"key\":\"czi\",\"doc_count\":2372},{\"key\":\"tiff\",\"doc_count\":2217},{\"key\":\"lif\",\"doc_count\":959},{\"key\":\"png\",\"doc_count\":589},{\"key\":\"nd2\",\"doc_count\":339},{\"key\":\"jpg\",\"doc_count\":334},{\"key\":\"ims\",\"doc_count\":307}]},\"imaging_method\":{\"doc_count_error_upper_bound\":0,\"sum_other_doc_count\":3394,\"buckets\":[{\"key\":\"fluorescence microscopy\",\"doc_count\":23497},{\"key\":\"confocal microscopy\",\"doc_count\":22672},{\"key\":\"bright-field microscopy\",\"doc_count\":19901},{\"key\":\"tirf\",\"doc_count\":2911},{\"key\":\"cryo-electron tomography\",\"doc_count\":2772},{\"key\":\"upaint\",\"doc_count\":2400},{\"key\":\"spinning disk confocal microscopy\",\"doc_count\":1638},{\"key\":\"frap\",\"doc_count\":1393},{\"key\":\"time lapse microscopy\",\"doc_count\":1176},{\"key\":\"cryogenic electron tomography\",\"doc_count\":706}]},\"annotation_method\":{\"doc_count_error_upper_bound\":0,\"sum_other_doc_count\":0,\"buckets\":[{\"key\":\"segmentation mask\",\"doc_count\":417},{\"key\":\"other\",\"doc_count\":15},{\"key\":\"class labels\",\"doc_count\":8},{\"key\":\"tracks\",\"doc_count\":4},{\"key\":\"geometrical annotations\",\"doc_count\":3}]},\"licence\":{\"doc_count_error_upper_bound\":0,\"sum_other_doc_count\":0,\"buckets\":[{\"key\":\"CC BY 4.0\",\"doc_count\":25979},{\"key\":\"CC0\",\"doc_count\":10764},{\"key\":\"CC BY-SA 3.0\",\"doc_count\":25},{\"key\":\"CC BY 3.0\",\"doc_count\":10},{\"key\":\"CC BY-NC 4.0\",\"doc_count\":5}]},\"number_of_channels\":{\"buckets\":[{\"key\":\"1\",\"doc_count\":6646},{\"key\":\"2\",\"doc_count\":3635},{\"key\":\"3\",\"doc_count\":4417},{\"key\":\"4\",\"doc_count\":17873},{\"key\":\"5\",\"doc_count\":141},{\"key\":\">5\",\"doc_count\":134}]},\"image_pixel_x\":{\"buckets\":[{\"key\":\"\u2264512\",\"doc_count\":6555},{\"key\":\"513-1024\",\"doc_count\":4221},{\"key\":\"1025-2047\",\"doc_count\":3319},{\"key\":\"2048\",\"doc_count\":17724},{\"key\":\"2049-4096\",\"doc_count\":1014},{\"key\":\"4097-8192\",\"doc_count\":359},{\"key\":\">8192\",\"doc_count\":668}]},\"image_pixel_y\":{\"buckets\":[{\"key\":\"\u2264512\",\"doc_count\":7977},{\"key\":\"513-1024\",\"doc_count\":3013},{\"key\":\"1025-2047\",\"doc_count\":3309},{\"key\":\"2048\",\"doc_count\":17761},{\"key\":\"2049-4096\",\"doc_count\":1082},{\"key\":\"4097-8192\",\"doc_count\":306},{\"key\":\">8192\",\"doc_count\":480}]},\"image_pixel_z\":{\"buckets\":[{\"key\":\"\u2264512\",\"doc_count\":32740},{\"key\":\"513-1024\",\"doc_count\":66},{\"key\":\"1025-2047\",\"doc_count\":24},{\"key\":\"2048\",\"doc_count\":9},{\"key\":\"2049-4096\",\"doc_count\":8},{\"key\":\"4097-8192\",\"doc_count\":3},{\"key\":\">8192\",\"doc_count\":4}]},\"total_size_in_bytes\":{\"buckets\":[{\"key\":\"\u22641000000\",\"doc_count\":4158},{\"key\":\"1000000-10000000\",\"doc_count\":19976},{\"key\":\"10000000-100000000\",\"doc_count\":11427},{\"key\":\"100000000-1000000000\",\"doc_count\":4954},{\"key\":\"1000000000-10000000000\",\"doc_count\":1239},{\"key\":\"10000000000-100000000000\",\"doc_count\":306},{\"key\":\"\u2265100000000000\",\"doc_count\":31}]},\"time_steps\":{\"buckets\":[{\"key\":\"1\",\"doc_count\":27341},{\"key\":\"2-10\",\"doc_count\":113},{\"key\":\"11-50\",\"doc_count\":1264},{\"key\":\"51-200\",\"doc_count\":500},{\"key\":\">200\",\"doc_count\":3497}]},\"total_physical_size_x\":{\"buckets\":[{\"key\":\"\u22640.000000001000000\",\"doc_count\":2},{\"key\":\"0.000000001000000-0.000000010000000\",\"doc_count\":0},{\"key\":\"0.000000010000000-0.000000100000000\",\"doc_count\":1},{\"key\":\"0.000000100000000-0.000000250000000\",\"doc_count\":0},{\"key\":\"0.000000250000000-0.000000500000000\",\"doc_count\":10},{\"key\":\"0.000000500000000-0.000001000000000\",\"doc_count\":3},{\"key\":\"0.000001000000000-0.000005000000000\",\"doc_count\":232},{\"key\":\"0.000005000000000-0.000010000000000\",\"doc_count\":115},{\"key\":\"0.000010000000000-0.001000000000000\",\"doc_count\":24953},{\"key\":\"\u22650.001000000000000\",\"doc_count\":1401}]},\"total_physical_size_y\":{\"buckets\":[{\"key\":\"\u22640.000000001000000\",\"doc_count\":2},{\"key\":\"0.000000001000000-0.000000010000000\",\"doc_count\":0},{\"key\":\"0.000000010000000-0.000000100000000\",\"doc_count\":1},{\"key\":\"0.000000100000000-0.000000250000000\",\"doc_count\":2},{\"key\":\"0.000000250000000-0.000000500000000\",\"doc_count\":11},{\"key\":\"0.000000500000000-0.000001000000000\",\"doc_count\":2},{\"key\":\"0.000001000000000-0.000005000000000\",\"doc_count\":57},{\"key\":\"0.000005000000000-0.000010000000000\",\"doc_count\":170},{\"key\":\"0.000010000000000-0.001000000000000\",\"doc_count\":25039},{\"key\":\"\u22650.001000000000000\",\"doc_count\":1433}]},\"total_physical_size_z\":{\"buckets\":[{\"key\":\"\u22640.000000001000000\",\"doc_count\":35},{\"key\":\"0.000000001000000-0.000000010000000\",\"doc_count\":1},{\"key\":\"0.000000010000000-0.000000100000000\",\"doc_count\":19},{\"key\":\"0.000000100000000-0.000000250000000\",\"doc_count\":135},{\"key\":\"0.000000250000000-0.000000500000000\",\"doc_count\":86},{\"key\":\"0.000000500000000-0.000001000000000\",\"doc_count\":47},{\"key\":\"0.000001000000000-0.000005000000000\",\"doc_count\":724},{\"key\":\"0.000005000000000-0.000010000000000\",\"doc_count\":471},{\"key\":\"0.000010000000000-0.001000000000000\",\"doc_count\":1801},{\"key\":\"\u22650.001000000000000\",\"doc_count\":121}]},\"voxel_physical_size_x\":{\"buckets\":[{\"key\":\"\u22640.000000001000000\",\"doc_count\":22},{\"key\":\"0.000000001000000-0.000000010000000\",\"doc_count\":279},{\"key\":\"0.000000010000000-0.000000100000000\",\"doc_count\":1920},{\"key\":\"0.000000100000000-0.000000250000000\",\"doc_count\":3066},{\"key\":\"0.000000250000000-0.000000500000000\",\"doc_count\":19727},{\"key\":\"0.000000500000000-0.000001000000000\",\"doc_count\":463},{\"key\":\"0.000001000000000-0.000005000000000\",\"doc_count\":635},{\"key\":\"0.000005000000000-0.000010000000000\",\"doc_count\":51},{\"key\":\"0.000010000000000-0.001000000000000\",\"doc_count\":393},{\"key\":\"\u22650.001000000000000\",\"doc_count\":5116}]},\"voxel_physical_size_y\":{\"buckets\":[{\"key\":\"\u22640.000000001000000\",\"doc_count\":23},{\"key\":\"0.000000001000000-0.000000010000000\",\"doc_count\":103},{\"key\":\"0.000000010000000-0.000000100000000\",\"doc_count\":1905},{\"key\":\"0.000000100000000-0.000000250000000\",\"doc_count\":3065},{\"key\":\"0.000000250000000-0.000000500000000\",\"doc_count\":19741},{\"key\":\"0.000000500000000-0.000001000000000\",\"doc_count\":468},{\"key\":\"0.000001000000000-0.000005000000000\",\"doc_count\":637},{\"key\":\"0.000005000000000-0.000010000000000\",\"doc_count\":49},{\"key\":\"0.000010000000000-0.001000000000000\",\"doc_count\":565},{\"key\":\"\u22650.001000000000000\",\"doc_count\":5116}]},\"voxel_physical_size_z\":{\"buckets\":[{\"key\":\"\u22640.000000001000000\",\"doc_count\":41},{\"key\":\"0.000000001000000-0.000000010000000\",\"doc_count\":279},{\"key\":\"0.000000010000000-0.000000100000000\",\"doc_count\":125},{\"key\":\"0.000000100000000-0.000000250000000\",\"doc_count\":923},{\"key\":\"0.000000250000000-0.000000500000000\",\"doc_count\":716},{\"key\":\"0.000000500000000-0.000001000000000\",\"doc_count\":861},{\"key\":\"0.000001000000000-0.000005000000000\",\"doc_count\":536},{\"key\":\"0.000005000000000-0.000010000000000\",\"doc_count\":32},{\"key\":\"0.000010000000000-0.001000000000000\",\"doc_count\":60},{\"key\":\"\u22650.001000000000000\",\"doc_count\":10053}]}},\"pagination\":{\"page\":1,\"page_size\":1,\"total_pages\":36783}}\n\\ No newline at end of file"
+    },
+    {
+      "sha": "a94c184bf7d76b1a5b22eb9cc532c1d455a55553",
+      "filename": "tests/fixtures/api/browse-study-response.json",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Ffixtures%2Fapi%2Fbrowse-study-response.json",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Ffixtures%2Fapi%2Fbrowse-study-response.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Ffixtures%2Fapi%2Fbrowse-study-response.json?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -0,0 +1 @@\n+{\"hits\":{\"total\":{\"value\":1914,\"relation\":\"eq\"},\"max_score\":1.0,\"hits\":[{\"_index\":\"test_index\",\"_id\":\"5675c5fc-fb78-4315-b556-73cc78a8e59f\",\"_score\":1.0,\"_source\":{\"uuid\":\"5675c5fc-fb78-4315-b556-73cc78a8e59f\",\"additional_metadata\":[{\"provenance\":\"bia_ingest\",\"name\":\"uuid_unique_input\",\"value\":{\"uuid_unique_input\":\"S-BIAD3974\"}}],\"accession_id\":\"S-BIAD3974\",\"title\":\"Biological Visions: Nano Ice skaters\",\"release_date\":\"2026-09-10\",\"description\":\"We used cryo 3D FIB/SEM to develop a new approach for characterizing fouling induced by biomolecule filtration through polymeric membranes. During observation, some dust particles were found frozen onto the side of the sample and on the sample holder. Those particles resemble tiny figures in motion, perhaps ice skating or engaged in a playful snowball fight. What might otherwise go unnoticed becomes a lively winter scene, where chance and imagination bring character to the microscopic world.\\n\\nRunner-up image of Euro-BioImaging's Contest: Four Seasons of the Invisible - Winter.\",\"keyword\":[\"dust\",\"cryo-SEM\",\"winter\",\"frozen\"],\"licence_details\":{\"uri\":\"https://creativecommons.org/licenses/by/4.0/\",\"label\":\"CC BY 4.0\",\"logo_uri\":\"http://mirrors.creativecommons.org/presskit/buttons/88x31/svg/by.svg\"},\"example_image_uri\":[\"https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD3974/7a77d052-2387-4eed-aa5d-a2a1e8fcf267/a17fa325-2508-4f72-9f5e-934a8142d142/artwork_rgb_v1_1024_700.png\"],\"organism_classification\":[{\"additional_metadata\":[],\"common_name\":\"\",\"scientific_name\":\"environmental samples <unclassified sequences,environmental samples,unclassified sequences>\",\"ncbi_id\":null}],\"imaging_method\":[\"cryogenic scanning electron microscopy\"],\"annotation_type\":[]}}]},\"facets\":{\"scientific_name\":{\"doc_count_error_upper_bound\":0,\"sum_other_doc_count\":249,\"buckets\":[{\"key\":\"homo sapiens\",\"doc_count\":392},{\"key\":\"mus musculus\",\"doc_count\":274},{\"key\":\"arabidopsis thaliana\",\"doc_count\":34},{\"key\":\"drosophila melanogaster\",\"doc_count\":34},{\"key\":\"danio rerio\",\"doc_count\":28},{\"key\":\"rattus norvegicus\",\"doc_count\":21},{\"key\":\"caenorhabditis elegans\",\"doc_count\":20},{\"key\":\"saccharomyces cerevisiae\",\"doc_count\":18},{\"key\":\"escherichia coli\",\"doc_count\":17},{\"key\":\"nicotiana benthamiana\",\"doc_count\":9}]},\"release_date\":{\"buckets\":[{\"key_as_string\":\"2013\",\"key\":1356998400000,\"doc_count\":4},{\"key_as_string\":\"2014\",\"key\":1388534400000,\"doc_count\":12},{\"key_as_string\":\"2015\",\"key\":1420070400000,\"doc_count\":22},{\"key_as_string\":\"2016\",\"key\":1451606400000,\"doc_count\":31},{\"key_as_string\":\"2017\",\"key\":1483228800000,\"doc_count\":45},{\"key_as_string\":\"2018\",\"key\":1514764800000,\"doc_count\":94},{\"key_as_string\":\"2019\",\"key\":1546300800000,\"doc_count\":108},{\"key_as_string\":\"2020\",\"key\":1577836800000,\"doc_count\":271},{\"key_as_string\":\"2021\",\"key\":1609459200000,\"doc_count\":77},{\"key_as_string\":\"2022\",\"key\":1640995200000,\"doc_count\":147},{\"key_as_string\":\"2023\",\"key\":1672531200000,\"doc_count\":195},{\"key_as_string\":\"2024\",\"key\":1704067200000,\"doc_count\":318},{\"key_as_string\":\"2025\",\"key\":1735689600000,\"doc_count\":401},{\"key_as_string\":\"2026\",\"key\":1767225600000,\"doc_count\":189}]},\"imaging_method\":{\"doc_count_error_upper_bound\":0,\"sum_other_doc_count\":502,\"buckets\":[{\"key\":\"fluorescence microscopy\",\"doc_count\":310},{\"key\":\"confocal microscopy\",\"doc_count\":278},{\"key\":\"bright-field microscopy\",\"doc_count\":113},{\"key\":\"spinning disk confocal microscopy\",\"doc_count\":80},{\"key\":\"light microscopy\",\"doc_count\":48},{\"key\":\"time lapse microscopy\",\"doc_count\":26},{\"key\":\"electron microscopy\",\"doc_count\":22},{\"key\":\"macroscopy\",\"doc_count\":22},{\"key\":\"microscopy\",\"doc_count\":21},{\"key\":\"transmission electron microscopy (tem)\",\"doc_count\":21}]},\"annotation_method\":{\"doc_count_error_upper_bound\":0,\"sum_other_doc_count\":0,\"buckets\":[{\"key\":\"segmentation mask\",\"doc_count\":50},{\"key\":\"other\",\"doc_count\":25},{\"key\":\"class labels\",\"doc_count\":17},{\"key\":\"point annotations\",\"doc_count\":11},{\"key\":\"tracks\",\"doc_count\":11},{\"key\":\"geometrical annotations\",\"doc_count\":9},{\"key\":\"counts\",\"doc_count\":7},{\"key\":\"derived annotations\",\"doc_count\":6},{\"key\":\"bounding boxes\",\"doc_count\":5},{\"key\":\"graphs\",\"doc_count\":3}]},\"licence\":{\"doc_count_error_upper_bound\":0,\"sum_other_doc_count\":0,\"buckets\":[{\"key\":\"CC0\",\"doc_count\":1410},{\"key\":\"CC BY 4.0\",\"doc_count\":473},{\"key\":\"CC BY-SA 3.0\",\"doc_count\":23},{\"key\":\"CC BY-NC 4.0\",\"doc_count\":3},{\"key\":\"CC BY 3.0\",\"doc_count\":1},{\"key\":\"CC BY-NC-ND 4.0\",\"doc_count\":1},{\"key\":\"CC BY-NC-SA 3.0\",\"doc_count\":1},{\"key\":\"CC BY-SA 2.1 JP\",\"doc_count\":1},{\"key\":\"MIT\",\"doc_count\":1}]},\"file_type\":{\"doc_count_error_upper_bound\":0,\"sum_other_doc_count\":2736,\"buckets\":[{\"key\":\"ome.zarr\",\"doc_count\":814},{\"key\":\"tiff\",\"doc_count\":445},{\"key\":\"mrc\",\"doc_count\":319},{\"key\":\"tif\",\"doc_count\":293},{\"key\":\"txt\",\"doc_count\":152},{\"key\":\"star\",\"doc_count\":151},{\"key\":\"mrcs\",\"doc_count\":150},{\"key\":\"czi\",\"doc_count\":118},{\"key\":\"jpg\",\"doc_count\":118},{\"key\":\"png\",\"doc_count\":101}]}},\"pagination\":{\"page\":1,\"page_size\":1,\"total_pages\":1914}}\n\\ No newline at end of file"
+    },
+    {
+      "sha": "2f948501616f6aae130b76d80cf8b1d944027305",
+      "filename": "tests/fixtures/api/provenance.json",
+      "status": "modified",
+      "additions": 12,
+      "deletions": 0,
+      "changes": 12,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Ffixtures%2Fapi%2Fprovenance.json",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Ffixtures%2Fapi%2Fprovenance.json",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Ffixtures%2Fapi%2Fprovenance.json?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -18,6 +18,18 @@\n       \"url\": \"https://alpha.bioimagearchive.org/search/v1/website/study?facet.accession_id=S-BIAD3397\",\n       \"capturedAt\": \"2026-10-05\",\n       \"sha256\": \"635987ee122eab2bbcfa04218bfb8d7470eeb3fbd854991618dc750e240dbf23\"\n+    },\n+    {\n+      \"file\": \"browse-image-response.json\",\n+      \"url\": \"https://alpha.bioimagearchive.org/search/v1/website/browse/image?pagination.page=1&pagination.page_size=1\",\n+      \"capturedAt\": \"2026-10-12T20:10:17.990Z\",\n+      \"sha256\": \"40caf25ab7bce0bb9ae7dc850c5fa80d3ce1cf66c27a34bad76be7370f7df761\"\n+    },\n+    {\n+      \"file\": \"browse-study-response.json\",\n+      \"url\": \"https://alpha.bioimagearchive.org/search/v1/website/browse/study?pagination.page=1&pagination.page_size=1\",\n+      \"capturedAt\": \"2026-10-12T20:10:18.064Z\",\n+      \"sha256\": \"c8f6bf9c4d0bf1e1eda0ac3f5e54b8872828a9b6d749c2942035a8d12cd4de74\"\n     }\n   ]\n }"
+    },
+    {
+      "sha": "bf978117b1b0e43154af66d859f082fee5f70d6c",
+      "filename": "tests/formatting/numeric-ranges.test.mjs",
+      "status": "added",
+      "additions": 22,
+      "deletions": 0,
+      "changes": 22,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Fformatting%2Fnumeric-ranges.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Fformatting%2Fnumeric-ranges.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fformatting%2Fnumeric-ranges.test.mjs?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -0,0 +1,22 @@\n+import assert from 'node:assert/strict';\n+import { test } from 'node:test';\n+import { parseNumericRange } from '../../src/components/formatting/numeric-ranges.mjs';\n+\n+for (const [value, start, end] of [\n+    ['1-2', '1', '2'],\n+    ['1e-9-2e-9', '1e-9', '2e-9'],\n+    ['-10--1', '-10', '-1'],\n+    ['+.5-1.', '+.5', '1.'],\n+    ['2.50e-12-3.00e-12', '2.50e-12', '3.00e-12'],\n+    [' 12.0 - 24.00 ', '12.0', '24.00'],\n+]) {\n+    test(`numeric interval ${value} retains exact endpoints`, () => {\n+        assert.deepEqual(parseNumericRange(value), { start, end });\n+    });\n+}\n+\n+for (const value of ['1e-9', '>1e-9', '\u22641e-9', '1-2-3', '-1', 'A-B', '', '1e999-2e999', '1e-2-3extra', '1-NaN']) {\n+    test(`non-interval ${JSON.stringify(value)} is not partially parsed`, () => {\n+        assert.equal(parseNumericRange(value), null);\n+    });\n+}"
+    },
+    {
+      "sha": "52d4e6994bb95fe346fcb2e4ce8cfa05935877ce",
+      "filename": "tests/ontology/metadata-rendering.test.mjs",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 9,
+      "changes": 13,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Fontology%2Fmetadata-rendering.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Fontology%2Fmetadata-rendering.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fontology%2Fmetadata-rendering.test.mjs?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -21,16 +21,11 @@ before(async () => {\n     await mkdir(output, { recursive: true });\n     root = await mkdtemp(path.join(output, \"application-\"));\n     await mkdir(path.join(root, \"src/pages\"), { recursive: true });\n-    for (const relative of [\n-        \"src/components/DatasetDetail.astro\", \"src/components/DatasetInfo.astro\",\n-        \"src/components/SharedJSFunctions.js\", \"src/components/formatting/fbbi-terms.mjs\",\n-        \"src/components/formatting/physical-dimensions.js\",\n-        \"src/assets/bioimage-archive/external-link-svgrepo-com.png\",\n-        \"src/assets/bioimage-archive/image_fallback.png\", \"src/data/metadata-field-name-mapping.json\",\n-    ]) {\n-        await mkdir(path.dirname(path.join(root, relative)), { recursive: true });\n-        await cp(path.join(repository, relative), path.join(root, relative));\n+    for (const relative of [\"src/components\", \"src/assets\", \"src/styles\"]) {\n+        await cp(path.join(repository, relative), path.join(root, relative), { recursive: true });\n     }\n+    await mkdir(path.join(root, \"src/data\"), { recursive: true });\n+    await cp(path.join(repository, \"src/data/metadata-field-name-mapping.json\"), path.join(root, \"src/data/metadata-field-name-mapping.json\"));\n     await writeFile(path.join(root, \"package.json\"), '{\"type\":\"module\"}\\n');\n     await symlink(path.join(repository, \"node_modules\"), path.join(root, \"node_modules\"), \"dir\");\n     await writeFile(path.join(root, \"astro.config.mjs\"), `"
+    },
+    {
+      "sha": "784ea88772852f1ad14c3bad5136fc202ab578c6",
+      "filename": "tests/search/facet-options.test.mjs",
+      "status": "added",
+      "additions": 82,
+      "deletions": 0,
+      "changes": 82,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Fsearch%2Ffacet-options.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Fsearch%2Ffacet-options.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fsearch%2Ffacet-options.test.mjs?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -0,0 +1,82 @@\n+import assert from 'node:assert/strict';\n+import { readFile } from 'node:fs/promises';\n+import { test } from 'node:test';\n+import { buildFacetOptions, getFacetQueryValues } from '../../src/components/search/facet-options.mjs';\n+\n+const fixture = JSON.parse(await readFile(new URL('../fixtures/api/browse-image-response.json', import.meta.url)));\n+function readValue(queryKey, value) {\n+    return getFacetQueryValues(new URLSearchParams([[queryKey, value]]), queryKey)[0];\n+}\n+\n+const numericFacets = {\n+    image_pixel_x: 'size_x', image_pixel_y: 'size_y', image_pixel_z: 'size_z', time_steps: 'size_t',\n+    total_size_in_bytes: 'total_size_in_bytes',\n+    total_physical_size_x: 'total_physical_size_x', total_physical_size_y: 'total_physical_size_y', total_physical_size_z: 'total_physical_size_z',\n+    voxel_physical_size_x: 'voxel_physical_size_x', voxel_physical_size_y: 'voxel_physical_size_y', voxel_physical_size_z: 'voxel_physical_size_z',\n+};\n+for (const [facetKey, queryKey] of Object.entries(numericFacets)) {\n+    test(`${facetKey} preserves captured API order, values and counts`, () => {\n+        const buckets = fixture.facets[facetKey].buckets;\n+        const before = structuredClone(buckets);\n+        const options = buildFacetOptions(buckets, queryKey);\n+        assert.deepEqual(options, buckets.map(bucket => ({ value: String(bucket.key), count: bucket.doc_count })));\n+        assert.deepEqual(buckets, before);\n+        for (const { value } of options) {\n+            assert.equal(readValue(queryKey, ` ${value}`), value);\n+            assert.deepEqual(getFacetQueryValues(new URLSearchParams([[queryKey, value]]), queryKey), [value]);\n+        }\n+    });\n+}\n+\n+test('integer-like buckets keep their deliberate position without padding', () => {\n+    const buckets = Object.freeze([{ key: '\u2264512', doc_count: 4 }, { key: 2048, doc_count: 5 }, { key: '>2048', doc_count: 6 }].map(Object.freeze));\n+    assert.deepEqual(buildFacetOptions(buckets, 'size_x').map(option => option.value), ['\u2264512', '2048', '>2048']);\n+});\n+\n+test('text and channel/year facets retain their existing ordering and identities', () => {\n+    const buckets = [{ key: '10', doc_count: 10 }, { key: '2', doc_count: 2 }, { key: 'B', doc_count: 3 }, { key: 'a', doc_count: 4 }];\n+    for (const key of ['facet.organism', 'size_c', 'facet.year']) {\n+        assert.deepEqual(buildFacetOptions(buckets, key).map(option => option.value), ['2', '10', 'a', 'B']);\n+        assert.equal(readValue(key, ' 2'), ' 2');\n+    }\n+    assert.equal(buildFacetOptions([{ key: 2026, key_as_string: '2026', doc_count: 1 }], 'facet.year')[0].value, '2026');\n+});\n+\n+test('direct values win over eq aliases and repeated values remain intact', () => {\n+    const params = new URLSearchParams('size_t=+1&size_t=2-10&size_t=1&size_t.eq=51-200');\n+    assert.deepEqual(getFacetQueryValues(params, 'size_t'), ['1', '2-10', '1']);\n+    assert.deepEqual(getFacetQueryValues(new URLSearchParams('size_t.eq=+1&size_t.eq=2-10'), 'size_t'), ['1', '2-10']);\n+    assert.deepEqual(getFacetQueryValues(new URLSearchParams(), 'size_t'), []);\n+});\n+\n+test('zero and opaque decimal/comparison tokens are not coerced through numbers', () => {\n+    for (const value of ['0', '0.000000001000000', '\u22640.000000001000000', '0.000000001000000-0.000000002000000', '>200', '1e-9']) {\n+        const options = buildFacetOptions([{ key: value, doc_count: 0 }], 'size_t', [value]);\n+        assert.deepEqual(options, [{ value, count: 0 }]);\n+        assert.equal(readValue('size_t', ` ${value}`), value);\n+    }\n+});\n+\n+test('absent active numeric buckets have unknown counts and are included once', () => {\n+    assert.deepEqual(buildFacetOptions([{ key: '1', doc_count: 0 }], 'size_t', ['1', '2-10', '2-10']), [\n+        { value: '1', count: 0 }, { value: '2-10', count: null },\n+    ]);\n+    assert.deepEqual(buildFacetOptions([], 'size_t', ['0']), [{ value: '0', count: null }]);\n+    assert.deepEqual(buildFacetOptions([], 'size_t'), []);\n+    assert.deepEqual(buildFacetOptions([], 'facet.organism', ['Mouse']), []);\n+});\n+\n+test('empty numeric values are inactive without reviving a shadowed eq alias', () => {\n+    for (const queryKey of ['size_t', 'size_c', 'facet.year']) {\n+        assert.deepEqual(getFacetQueryValues(new URLSearchParams([[queryKey, ''], [`${queryKey}.eq`, '1']]), queryKey), []);\n+        assert.deepEqual(getFacetQueryValues(new URLSearchParams([[queryKey, '  '], [queryKey, '0']]), queryKey), ['0']);\n+    }\n+    assert.deepEqual(getFacetQueryValues(new URLSearchParams('facet.organism='), 'facet.organism'), ['']);\n+});\n+\n+test('channel and year selections survive absent buckets without numeric padding normalization', () => {\n+    for (const queryKey of ['size_c', 'facet.year']) {\n+        assert.deepEqual(buildFacetOptions([], queryKey, ['1']), [{ value: '1', count: null }]);\n+        assert.equal(readValue(queryKey, ' 1'), ' 1');\n+    }\n+});"
+    },
+    {
+      "sha": "bd0cd45e27834bb4a0929d3bcb2c32b50320836f",
+      "filename": "tests/search/facet-rendering.test.mjs",
+      "status": "added",
+      "additions": 270,
+      "deletions": 0,
+      "changes": 270,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Fsearch%2Ffacet-rendering.test.mjs",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1/tests%2Fsearch%2Ffacet-rendering.test.mjs",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/tests%2Fsearch%2Ffacet-rendering.test.mjs?ref=b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
+      "patch": "@@ -0,0 +1,270 @@\n+import assert from 'node:assert/strict';\n+import { execFile } from 'node:child_process';\n+import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';\n+import { createServer } from 'node:http';\n+import path from 'node:path';\n+import { promisify } from 'node:util';\n+import { fileURLToPath } from 'node:url';\n+import { after, before, test } from 'node:test';\n+\n+const repository = fileURLToPath(new URL('../../', import.meta.url));\n+const output = path.join(repository, 'artifacts/search-rendering');\n+let root;\n+let server;\n+const pages = {};\n+const cases = {\n+    canonical: \"size_t=1\",\n+    legacy: \"size_t=+1&facet.image_format=czi\",\n+    alias: \"size_t.eq=+1\",\n+    repeated: \"size_t=1&size_t=2-10&facet.image_format=czi&pagination.page_size=25&sort_by=accession_id&sort_order=asc\",\n+    missing: \"size_t=2-10\",\n+    omitted: \"size_t=2-10\",\n+    empty: \"size_t=0\",\n+    range: \"size_t=2-10&total_physical_size_x=%E2%89%A40.000000001000000\",\n+    study: \"facet.year=2025\",\n+    unavailable: \"size_t=1\",\n+    blank: \"size_t=&size_t.eq=1\",\n+    missing_channels: \"size_c=1\",\n+    omitted_channels: \"size_c=1\",\n+    missing_year: \"facet.year=2025\",\n+    omitted_year: \"facet.year=2025\",\n+    foreign_study: \"size_t=1\",\n+    foreign_image: \"facet.year=2025\",\n+    scientific_bounds: \"total_physical_size_x=%3E1e-9&total_physical_size_y=%E2%89%A42e-9&voxel_physical_size_x=1e-9-2e-9\",\n+    malformed_range: \"size_t=1-2-3\",\n+    scientific: \"total_physical_size_x=1e-9&total_physical_size_y=2.50e-12&voxel_physical_size_x=1e-9\",\n+\n+};\n+const requests = [];\n+let imageFixture;\n+\n+after(async () => {\n+    if (server) await new Promise(resolve => server.close(resolve));\n+    if (root) await rm(root, { recursive: true, force: true });\n+});\n+\n+before(async () => {\n+    const fixture = JSON.parse(await readFile(path.join(repository, 'tests/fixtures/api/browse-image-response.json')));\n+    imageFixture = fixture;\n+    const studyFixture = JSON.parse(await readFile(path.join(repository, 'tests/fixtures/api/browse-study-response.json')));\n+    server = createServer((request, response) => {\n+        const url = new URL(request.url, 'http://local');\n+        requests.push(url);\n+        if (url.searchParams.get('query') === 'unavailable') {\n+            response.writeHead(503);\n+            response.end();\n+            return;\n+        }\n+        const data = structuredClone(url.pathname.endsWith('/study') ? studyFixture : fixture);\n+        // Synthetic omissions/empty results exercise API boundaries absent from\n+        // the complete captures. The stub does not emulate backend filtering.\n+        if (url.searchParams.get('query') === 'missing') data.facets.time_steps.buckets = [];\n+        if (url.searchParams.get('query') === 'omitted') delete data.facets.time_steps;\n+        if (url.searchParams.get('query') === 'missing_channels') data.facets.number_of_channels.buckets = [];\n+        if (url.searchParams.get('query') === 'omitted_channels') delete data.facets.number_of_channels;\n+        if (url.searchParams.get('query') === 'missing_year') data.facets.release_date.buckets = [];\n+        if (url.searchParams.get('query') === 'omitted_year') delete data.facets.release_date;\n+        if (url.searchParams.get('query') === 'empty') {\n+            data.hits.hits = [];\n+            data.hits.total.value = 0;\n+            data.facets = {};\n+        }\n+        response.writeHead(200, { 'Content-Type': 'application/json' });\n+        response.end(JSON.stringify(data));\n+    });\n+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));\n+    await mkdir(output, { recursive: true });\n+    root = await mkdtemp(path.join(output, 'application-'));\n+    await cp(path.join(repository, 'src'), path.join(root, 'src'), {\n+        recursive: true, filter: source => !['pages', 'content'].includes(path.relative(path.join(repository, 'src'), source).split(path.sep)[0]),\n+    });\n+    await mkdir(path.join(root, 'src/pages'), { recursive: true });\n+    await symlink(path.join(repository, 'node_modules'), path.join(root, 'node_modules'), 'dir');\n+    await writeFile(path.join(root, 'package.json'), '{\"type\":\"module\"}\\n');\n+    await writeFile(path.join(root, 'astro.config.mjs'), `\n+import { defineConfig, envField } from 'astro/config';\n+export default defineConfig({\n+    cacheDir: ${JSON.stringify(path.join(root, '.astro-cache'))},\n+    vite: { cacheDir: ${JSON.stringify(path.join(root, '.vite'))} },\n+    env: { schema: { PUBLIC_SEARCH_API: envField.string({ access: 'public', context: 'client', default: 'http://127.0.0.1:${server.address().port}' }) } }\n+});\n+`);\n+    for (const [name, params] of Object.entries(cases)) {\n+        await writeFile(path.join(root, `src/pages/${name}.astro`), `---\n+import Search from '../components/search/Search.astro';\n+const url = new URL(${JSON.stringify('http://local/bioimage-archive/' + (['study', 'missing_year', 'omitted_year', 'foreign_study'].includes(name) ? 'studies' : 'images') + '?' + params + '&query=' + name)});\n+---\n+<Search url={url} query=${JSON.stringify(name)} searchType=${JSON.stringify(['study', 'missing_year', 'omitted_year', 'foreign_study'].includes(name) ? 'study' : 'image')} />\n+`);\n+    }\n+    await promisify(execFile)(process.execPath, [path.join(repository, 'node_modules/astro/astro.js'), 'build', '--root', root],\n+        {\n+            cwd: repository,\n+            // A developer's API override must not redirect fixture tests to a\n+            // live service. The child build owns this server-reachable endpoint.\n+            env: { ...process.env, PUBLIC_SEARCH_API: `http://127.0.0.1:${server.address().port}` },\n+            timeout: 120000,\n+            maxBuffer: 2 * 1024 * 1024,\n+        });\n+    for (const name of Object.keys(cases)) pages[name] = await readFile(path.join(root, `dist/${name}/index.html`), 'utf8');\n+});\n+\n+function inputs(html, name) {\n+    return [...html.matchAll(/<input\\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>/g)].map(match => match[0]).filter(tag => tag.includes(`name=\"${name}\"`));\n+}\n+function checked(html, name, value) {\n+    const input = inputs(html, name).find(tag => tag.includes(`value=\"${value}\"`));\n+    assert.ok(input, `Missing ${name}=${value}`);\n+    assert.match(input, /\\schecked(?:\\s|>|=)/);\n+    return input;\n+}\n+function request(name) { return requests.find(url => url.searchParams.get('query') === name); }\n+function chipURL(html, label) {\n+    const tag = [...html.matchAll(/<a\\b[^>]*>/g)].map(match => match[0]).find(tag => tag.includes(`aria-label=\"${label}\"`));\n+    assert.ok(tag, `Missing chip: ${label}`);\n+    return new URL(tag.match(/href=\"([^\"]+)\"/)[1].replaceAll('&amp;', '&').replace(/&#(\\d+);/g, (_, code) => String.fromCodePoint(Number(code))), 'http://local');\n+}\n+\n+for (const name of ['canonical', 'legacy', 'alias']) {\n+    test(`${name} numeric deep link renders a checked successful control`, () => {\n+        checked(pages[name], 'size_t', '1');\n+        assert.equal(request(name).searchParams.get('size_t.eq'), '1');\n+        assert.match(pages[name], /aria-label=\"Remove Time Steps: 1\"/);\n+        assert.ok(inputs(pages[name], 'size_t').every(tag => !tag.includes('value=\" ')));\n+    });\n+}\n+\n+test('text-chip removal retains repeated numeric values and navigation preferences', () => {\n+    checked(pages.repeated, 'size_t', '1');\n+    checked(pages.repeated, 'size_t', '2-10');\n+    const url = chipURL(pages.repeated, 'Remove Image Format: czi');\n+    assert.deepEqual(url.searchParams.getAll('size_t'), ['1', '2-10']);\n+    assert.equal(url.searchParams.has('facet.image_format'), false);\n+    assert.equal(url.searchParams.get('pagination.page_size'), '25');\n+    assert.equal(url.searchParams.get('sort_by'), 'accession_id');\n+    assert.equal(url.searchParams.get('sort_order'), 'asc');\n+    const numericRemoved = chipURL(pages.repeated, 'Remove Time Steps: 1');\n+    assert.deepEqual(numericRemoved.searchParams.getAll('size_t'), ['2-10']);\n+    assert.equal(numericRemoved.searchParams.get('facet.image_format'), 'czi');\n+});\n+\n+for (const name of ['missing', 'omitted', 'empty']) {\n+    test(`${name} response retains the active numeric control and removal chip`, () => {\n+        const value = name === 'empty' ? '0' : '2-10';\n+        checked(pages[name], 'size_t', value);\n+        assert.match(pages[name], new RegExp(`aria-label=\"Remove Time Steps: ${value}\"`));\n+        assert.equal(chipURL(pages[name], `Remove Time Steps: ${value}`).searchParams.has('size_t'), false);\n+        const section = pages[name].split('id=\"facet-section-size_t\"')[1].split('<form')[0];\n+        const row = section.split('class=\"facet-label-inner\"')[1].split('</label>')[0];\n+        assert.doesNotMatch(row, /class=\"facet-count\"/);\n+        if (name === 'empty') assert.match(pages[name], /data-total-results=\"0\"/);\n+    });\n+}\n+\n+test('range/comparison tokens reach the existing API serializer without precision loss', () => {\n+    checked(pages.range, 'size_t', '2-10');\n+    checked(pages.range, 'total_physical_size_x', '\u22640.000000001000000');\n+    const params = request('range').searchParams;\n+    assert.equal(params.get('size_t.gte'), '2');\n+    assert.equal(params.get('size_t.lte'), '10');\n+    assert.equal(params.get('total_physical_size_x.lte'), '0.000000001000000');\n+});\n+\n+test('scientific-notation selections retain readable labels and exact submitted values', () => {\n+    for (const [field, value, title] of [\n+        ['total_physical_size_x', '1e-9', 'Total Physical Size X (m)'],\n+        ['total_physical_size_y', '2.50e-12', 'Total Physical Size Y (m)'],\n+        ['voxel_physical_size_x', '1e-9', 'Voxel Physical Size X (m/px)'],\n+    ]) {\n+        const input = checked(pages.scientific, field, value);\n+        const id = input.match(/\\sid=\"([^\"]+)\"/)[1];\n+        const label = pages.scientific.match(new RegExp(`<label\\\\b[^>]*for=\"${id}\"[^>]*>([\\\\s\\\\S]*?)<\\\\/label>`))[1];\n+        assert.equal(label.replace(/<[^>]*>/g, '').trim(), value);\n+        const chip = pages.scientific.match(new RegExp(`<a\\\\b[^>]*aria-label=\"Remove ${title.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}: ${value}\"[^>]*>([\\\\s\\\\S]*?)<\\\\/a>`))[1];\n+        assert.equal(chip.match(/<span\\b[^>]*class=\"facet-value\"[^>]*>([\\s\\S]*?)<\\/span>/)[1], value);\n+        assert.equal(request('scientific').searchParams.get(`${field}.eq`), value);\n+    }\n+});\n+\n+test('study facets retain numeric year checkedness and the study endpoint', () => {\n+    checked(pages.study, 'facet.year', '2025');\n+    assert.equal(request('study').pathname, '/website/browse/study');\n+    assert.equal(request('study').searchParams.get('facet.year.eq'), '2025');\n+});\n+\n+test('an API failure does not fabricate a successful selected-only aggregation', () => {\n+    assert.equal(inputs(pages.unavailable, 'size_t').length, 0);\n+    assert.doesNotMatch(pages.unavailable, /aria-label=\"Remove Time Steps: 1\"/);\n+});\n+\n+test('all numeric facets render the original API order with label/control wiring', () => {\n+    const fields = {\n+        image_pixel_x: 'size_x', image_pixel_y: 'size_y', image_pixel_z: 'size_z', time_steps: 'size_t',\n+        total_size_in_bytes: 'total_size_in_bytes',\n+        total_physical_size_x: 'total_physical_size_x', total_physical_size_y: 'total_physical_size_y', total_physical_size_z: 'total_physical_size_z',\n+        voxel_physical_size_x: 'voxel_physical_size_x', voxel_physical_size_y: 'voxel_physical_size_y', voxel_physical_size_z: 'voxel_physical_size_z',\n+    };\n+    for (const [facetKey, queryKey] of Object.entries(fields)) {\n+        const controls = inputs(pages.canonical, queryKey);\n+        const values = controls.map(tag => tag.match(/value=\"([^\"]*)\"/)[1]\n+            .replace(/&#(\\d+);/g, (_, code) => String.fromCodePoint(Number(code))).replaceAll('&gt;', '>').replaceAll('&lt;', '<'));\n+        assert.deepEqual(values, imageFixture.facets[facetKey].buckets.map(bucket => String(bucket.key)));\n+        for (const tag of controls) {\n+            const id = tag.match(/\\sid=\"([^\"]+)\"/)[1];\n+            assert.ok(pages.canonical.includes(`for=\"${id}\"`));\n+        }\n+    }\n+});\n+\n+test('an empty numeric value creates no selected option or active chip', () => {\n+    assert.ok(inputs(pages.blank, 'size_t').every(tag => !/\\schecked(?:\\s|>|=)/.test(tag)));\n+    assert.doesNotMatch(pages.blank, /aria-label=\"Remove Time Steps:/);\n+    assert.equal(request('blank').searchParams.has('size_t.eq'), false);\n+});\n+\n+for (const [name, queryKey, value, title] of [\n+    ['missing_channels', 'size_c', '1', 'Channels'],\n+    ['omitted_channels', 'size_c', '1', 'Channels'],\n+    ['missing_year', 'facet.year', '2025', 'Release Year'],\n+    ['omitted_year', 'facet.year', '2025', 'Release Year'],\n+]) {\n+    test(`${name} retains the selected numeric control and chip`, () => {\n+        checked(pages[name], queryKey, value);\n+        assert.equal(chipURL(pages[name], `Remove ${title}: ${value}`).searchParams.has(queryKey), false);\n+    });\n+}\n+\n+test('omitted-group retention does not add image controls to study browse or vice versa', () => {\n+    assert.equal(inputs(pages.foreign_study, 'size_t').length, 0);\n+    assert.equal(inputs(pages.foreign_image, 'facet.year').length, 0);\n+});\n+\n+\n+test('scientific comparisons and range bounds preserve API operators and source precision', () => {\n+    for (const [field, value] of [\n+        ['total_physical_size_x', '>1e-9'], ['total_physical_size_y', '\u22642e-9'],\n+        ['voxel_physical_size_x', '1e-9-2e-9'],\n+    ]) checked(pages.scientific_bounds, field, value);\n+    const params = request('scientific_bounds').searchParams;\n+    assert.equal(params.get('total_physical_size_x.gt'), '1e-9');\n+    assert.equal(params.get('total_physical_size_y.lte'), '2e-9');\n+    assert.equal(params.get('voxel_physical_size_x.gte'), '1e-9');\n+    assert.equal(params.get('voxel_physical_size_x.lte'), '2e-9');\n+    for (const field of ['total_physical_size_x', 'total_physical_size_y', 'voxel_physical_size_x']) {\n+        assert.equal(params.has(`${field}.eq`), false);\n+    }\n+    const input = checked(pages.scientific_bounds, 'voxel_physical_size_x', '1e-9-2e-9');\n+    const id = input.match(/\\sid=\"([^\"]+)\"/)[1];\n+    const label = pages.scientific_bounds.match(new RegExp(`<label\\\\b[^>]*for=\"${id}\"[^>]*>([\\\\s\\\\S]*?)<\\\\/label>`))[1];\n+    assert.match(label, /1 nm - 2 nm/);\n+    assert.doesNotMatch(label, /undefined|NaN/);\n+});\n+\n+test('malformed numeric ranges remain whole instead of discarding extra bounds', () => {\n+    checked(pages.malformed_range, 'size_t', '1-2-3');\n+    const params = request('malformed_range').searchParams;\n+    assert.equal(params.get('size_t.eq'), '1-2-3');\n+    assert.equal(params.has('size_t.gte'), false);\n+    assert.equal(params.has('size_t.lte'), false);\n+    assert.match(pages.malformed_range, />1-2-3</);\n+});"
+    }
+  ]
+}

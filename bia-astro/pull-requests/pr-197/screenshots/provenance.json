@@ -1,0 +1,18 @@
+[
+  {
+    "pr": 197,
+    "file": "bia-astro/pull-requests/pr-197/screenshots/facet-before.png",
+    "sha256": "d1baadcf1ea2abb0fccf9a7949011c89a6e97b6ff53be865a1638b6f7f586b9f",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/numeric-facet-selection/unchecked-applied-numeric.png"
+  },
+  {
+    "pr": 197,
+    "file": "bia-astro/pull-requests/pr-197/screenshots/facet-after.png",
+    "sha256": "d0d7739374661721dfd731af87db6ebe41e141fe202fe183b7483971a5bb6479",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/numeric-facet-selection/checked-numeric-preview.png"
+  }
+]

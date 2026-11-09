@@ -1,0 +1,28 @@
+\PR{197}{Interact reliably}{16 OCT 2026}
+\begin{frame}{The checkbox should match the active filter}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.30\textwidth}\eyebrow{Before}\par\vspace{2mm}\includegraphics[width=\linewidth]{bia-astro/pull-requests/pr-197/screenshots/facet-before.png}\end{column}
+\begin{column}{.30\textwidth}\eyebrow{After}\par\vspace{2mm}\includegraphics[width=\linewidth]{bia-astro/pull-requests/pr-197/screenshots/facet-after.png}\end{column}
+\begin{column}{.34\textwidth}\point{The problem}{A numeric filter could stay active while its checkbox looked unchecked. A later submission could drop it.}\point{The change}{Keep selected numeric options, even when the search response leaves them out of its choices.}\end{column}
+\end{columns}
+\takeaway{Search state and visible controls tell the same story.}
+\captiontext{Retained browser review captures using saved API responses. No backend change.}
+\end{frame}
+
+\begin{frame}[fragile]{A minus sign is not always a range separator}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{codepanel}{A physical-size interval}
+\begin{Verbatim}[fontsize=\fontsize{12}{16}\selectfont]
+1e-7 - 2e-7
+\end{Verbatim}
+\end{codepanel}\vspace{2mm}
+\begin{panel}[colback=Mint]\small\textbf{Parse two complete numbers.}\\The minus in \texttt{1e-7} belongs to the exponent.\end{panel}
+\end{column}
+\begin{column}{.47\textwidth}
+\point{Keep both bounds}{Send lower and upper bounds without truncating exponent notation.}
+\point{Keep existing search semantics}{Keep the returned option order and support existing filter links. Do not turn a missing count into zero.}
+\end{column}
+\end{columns}
+\captiontext{Illustrative interval from the merged parser's supported syntax; not a scientific measurement.}
+\end{frame}
