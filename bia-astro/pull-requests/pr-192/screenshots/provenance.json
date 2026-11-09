@@ -1,0 +1,10 @@
+[
+  {
+    "pr": 192,
+    "file": "bia-astro/pull-requests/pr-192/screenshots/fbbi-study.png",
+    "sha256": "7fc8badc78c7dd3f22fd16ef9cea7fa0d00c8a43d7d2d74284977f77d1051ab2",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/fbbi-term-links/final-publication-review/-study-S-BIAD3335-1440.png"
+  }
+]
