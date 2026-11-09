@@ -1,0 +1,18 @@
+[
+  {
+    "pr": 187,
+    "file": "bia-astro/pull-requests/pr-187/screenshots/browse-embedded.png",
+    "sha256": "d41c6bcbb835eb9af9d1e825b3fd65afbf34841ef5f3a5a1a07a8eb8f082a08c",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/http-browse-label/S-BIAD2625-1440.png"
+  },
+  {
+    "pr": 187,
+    "file": "bia-astro/pull-requests/pr-187/screenshots/browse-http.png",
+    "sha256": "4d08ad16c21504ed47f47a8e8b0e7e5bd7bf581fe0278f23ca6c248c18106000",
+    "used": true,
+    "evidence": "Historical local review capture; not a new live-site verification.",
+    "original_source": "BIA-astro/artifacts/http-browse-label/S-BIAD3971-1440.png"
+  }
+]

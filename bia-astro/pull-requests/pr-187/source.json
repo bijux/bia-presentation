@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "author": {
+      "id": "U_kgDODUHGkA",
+      "is_bot": false,
+      "login": "bijux",
+      "name": "Bijan Mousavi"
+    },
+    "baseRefOid": "808857d90a142ab0dc10c873ec44a2e24a344a76",
+    "body": "Add a study file-browsing action immediately after View in BioStudies (or View in EMPIAR) and Cite this entry on standard study pages.\n\n- Use Browse all files to jump to the existing BioFile Finder section when both table and tree views are available.\n- Use Browse HTTP to open the study's HTTP files directory when the embedded browser is unavailable, including incomplete viewer metadata and EMPIAR studies.\n- Preserve Globus access while replacing the separate HTTP action, avoiding duplicate top-level file-browsing buttons.\n- Reuse the existing study action styles and named slots.\n\nIssue: [BIOIM-259](https://embl.atlassian.net/browse/BIOIM-259)\n\nThe conditional label addresses the blocking review comment on the original [PR #180](https://github.com/BioImage-Archive/BIA-astro/pull/180). S-BIAD3971 uses Browse HTTP; S-BIAD2625 retains Browse all files for the in-page file list.\n\nValidation of the label change:\n\n- Astro source check: 113 files, zero errors, with generated artifacts excluded using a local verification configuration.\n- Development browser checks: all 15 pass for S-BIAD3971, S-BIAD2625, S-BIAD3397, S-BIAD3785, and EMPIAR-12780 at 1440, 820, and 375 pixels. Checks cover labels, action order, anchor navigation, HTTP fallback destinations and target/rel attributes, Globus availability, keyboard focus, citation dialog, and button bounds.\n- Diff whitespace check: passes.\n- A local production build was not rerun for this label-only correction. Netlify deployment and GitHub Actions results are checked separately on the published head. Embedded viewer content is not retested.\n\nReview head: `36a5a3e12becf77b545a93f9998a49b92744aa55`.\n\nReplaces the closed [PR #180](https://github.com/BioImage-Archive/BIA-astro/pull/180) following deletion of the original fork. The commit sequence is unchanged; earlier review discussion remains available there.\n\n## Validation scope after PR recovery\n\nThe local test, build and browser results above were recorded during preparation of unchanged head `36a5a3e12becf77b545a93f9998a49b92744aa55`. Recovery preserved those commits; it did not rerun the local checks. Current remote outcomes are available in [this PR's Checks tab](https://github.com/BioImage-Archive/BIA-astro/pull/187/checks).\n\nAt the description audit on 5 October 2026 at 22:16 CEST, the [initial replacement-PR GitHub Actions run](https://github.com/BioImage-Archive/BIA-astro/actions/runs/37366919211) reported `action_required`, with zero jobs executed, and was awaiting maintainer approval. That is not a passed CI run; follow the linked run for its current result.\n\nAcknowledgement:\n\n- ChatGPT assisted with preparing and reviewing the pull request description and checking the proposed changes.\n",
+    "comments": [
+      {
+        "id": "IC_kwDOKve4ws8AAAABZcCKkg",
+        "author": {
+          "login": "netlify"
+        },
+        "authorAssociation": "NONE",
+        "body": "### <span aria-hidden=\"true\">\u2705</span> Deploy Preview for *bia-beta-website* ready!\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">\ud83d\udd28</span> Latest commit | 36a5a3e12becf77b545a93f9998a49b92744aa55 |\n|<span aria-hidden=\"true\">\ud83d\udd0d</span> Latest deploy log | https://app.netlify.com/projects/bia-beta-website/deploys/6ac40196392d8b0008898049 |\n|<span aria-hidden=\"true\">\ud83d\ude0e</span> Deploy Preview | [https://deploy-preview-187--bia-beta-website.netlify.app](https://deploy-preview-187--bia-beta-website.netlify.app) |\n|<span aria-hidden=\"true\">\ud83d\udcf1</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE4Ny0tYmlhLWJldGEtd2Vic2l0ZS5uZXRsaWZ5LmFwcCJ9.alVxYg6Y1AVYhFvAULgFvqfIdenUT2oO8VJuaggVFpU)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n<!-- [bia-beta-website Preview](https://deploy-preview-187--bia-beta-website.netlify.app) -->\n_To edit notification comments on pull requests, go to your [Netlify project configuration](https://app.netlify.com/projects/bia-beta-website/configuration/notifications#deploy-notifications)._",
+        "createdAt": "2026-10-05T20:08:58Z",
+        "includesCreatedEdit": true,
+        "isMinimized": false,
+        "minimizedReason": "",
+        "reactionGroups": [],
+        "url": "https://github.com/BioImage-Archive/BIA-astro/pull/187#issuecomment-6002084498",
+        "viewerDidAuthor": false
+      }
+    ],
+    "commits": [
+      {
+        "authoredDate": "2026-10-04T11:50:27Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-04T11:50:27Z",
+        "messageBody": "Refs: BIOIM-259\n\nhttps://embl.atlassian.net/browse/BIOIM-259",
+        "messageHeadline": "feat(study): add browse all files action with http fallback",
+        "oid": "18ffae44b886dd7f63a7e2c5c28be934414f5774"
+      },
+      {
+        "authoredDate": "2026-10-05T15:16:37Z",
+        "authors": [
+          {
+            "email": "mousavi.bijan@gmail.com",
+            "id": "U_kgDODUHGkA",
+            "login": "bijux",
+            "name": "Bijan Mousavi"
+          }
+        ],
+        "committedDate": "2026-10-05T15:16:37Z",
+        "messageBody": "",
+        "messageHeadline": "fix(study): distinguish http browsing from in-page file lists",
+        "oid": "36a5a3e12becf77b545a93f9998a49b92744aa55"
+      }
+    ],
+    "files": [
+      {
+        "path": "src/components/study-page/StudyContentsSummary.astro",
+        "additions": 1,
+        "deletions": 0,
+        "changeType": "MODIFIED"
+      },
+      {
+        "path": "src/pages/study/[accessionID].astro",
+        "additions": 22,
+        "deletions": 6,
+        "changeType": "MODIFIED"
+      }
+    ],
+    "headRefOid": "36a5a3e12becf77b545a93f9998a49b92744aa55",
+    "mergeCommit": {
+      "oid": "ccf95d1589a2d647dbf370d1e43f886a83486107"
+    },
+    "mergedAt": "2026-10-06T09:25:59Z",
+    "number": 187,
+    "state": "MERGED",
+    "title": "feat(study): BIOIM-259 add browse all files action",
+    "url": "https://github.com/BioImage-Archive/BIA-astro/pull/187"
+  },
+  "files": [
+    {
+      "sha": "07a070618523b5c3138417216a197787dddd75cb",
+      "filename": "src/components/study-page/StudyContentsSummary.astro",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/36a5a3e12becf77b545a93f9998a49b92744aa55/src%2Fcomponents%2Fstudy-page%2FStudyContentsSummary.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/36a5a3e12becf77b545a93f9998a49b92744aa55/src%2Fcomponents%2Fstudy-page%2FStudyContentsSummary.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fcomponents%2Fstudy-page%2FStudyContentsSummary.astro?ref=36a5a3e12becf77b545a93f9998a49b92744aa55",
+      "patch": "@@ -37,6 +37,7 @@ if (originalStudyLink?.startsWith(\"https://www.ebi.ac.uk/empiar/\") || originalSt\n     </a>\n     <slot name=\"ftp-link\" />\n     <slot name=\"how-to-cite\" />\n+    <slot name=\"browse-files\" />\n     <slot name=\"download-metadata\" />\n   </div>\n </section>"
+    },
+    {
+      "sha": "d11e856f71abb62eb9423652b39eceb4422af3d2",
+      "filename": "src/pages/study/[accessionID].astro",
+      "status": "modified",
+      "additions": 22,
+      "deletions": 6,
+      "changes": 28,
+      "blob_url": "https://github.com/BioImage-Archive/BIA-astro/blob/36a5a3e12becf77b545a93f9998a49b92744aa55/src%2Fpages%2Fstudy%2F%5BaccessionID%5D.astro",
+      "raw_url": "https://github.com/BioImage-Archive/BIA-astro/raw/36a5a3e12becf77b545a93f9998a49b92744aa55/src%2Fpages%2Fstudy%2F%5BaccessionID%5D.astro",
+      "contents_url": "https://api.github.com/repos/BioImage-Archive/BIA-astro/contents/src%2Fpages%2Fstudy%2F%5BaccessionID%5D.astro?ref=36a5a3e12becf77b545a93f9998a49b92744aa55",
+      "patch": "@@ -5,7 +5,6 @@ import StudyContentsSummary from \"../../components/study-page/StudyContentsSumma\n import DatasetInfo from \"../../components/DatasetInfo.astro\";\n import ViewableImageTable from \"../../components/ViewableImageTable.astro\";\n import FileListTable from \"../../components/FileListTable.astro\";\n-import StudyFiles from \"../../components/StudyFiles.astro\";\n import Citation from \"../../components/Citation.astro\";\n import { buildDatasetFileSummary, buildPDBandEMDBLinks, getMetadataValue, multilineTextRender, formatBytesToHumanSize, getFromAPI, getStudyImage, getStudyFromApiByAccession, getAllStudiesFromAPI} from \"../../components/SharedJSFunctions.js\"\n import { type Study } from \"../../components/SharedInterface.astro\"\n@@ -35,11 +34,13 @@ const ftpLink = await getFromAPI(`https://www.ebi.ac.uk/biostudies/api/v1/studie\n const ftpHttpsLink = isEMPIAR? `https://ftp.ebi.ac.uk/empiar/world_availability/${dirNumber}`: ftpLink?.httpLink;\n const globusLink = isEMPIAR? `https://app.globus.org/file-manager?origin_id=47772002-3e5b-4fd3-b97c-18cee38d6df2&origin_path=/empiar/world_availability/${dirNumber}/`: ftpLink?.globusLink || \"\";\n const fileListUrls = getMetadataValue(study?.additional_metadata, \"file_list_visualisation\");\n+const hasFileList = Boolean(fileListUrls?.table_view && fileListUrls?.tree_view);\n+const browseFilesLink = hasFileList ? \"#file_list\" : ftpHttpsLink;\n \n // Read EMPIAR XML header to get dataset summary\n const datasetFileSummaryString = isEMPIAR ? null: null; //await buildDatasetFileSummary(accessionID, study?.dataset) : null;\n \n-if (fileListUrls) {\n+if (hasFileList) {\n   tableOfContents[\"Browse All Files\"] = \"file_list\";\n }\n \n@@ -149,10 +150,25 @@ const breadcrumbs = [\n         <a href={studyImagePageLink? `/bioimage-archive/image/${studyImagePageLink}`: \"\"}><img class=\"vf-figure__image\" src={exampleStudyImage} /></a>\n       </figure>\n     </div>\n-    <div slot=\"ftp-link\">\n-      {!fileListUrls && (<StudyFiles accessionID={accessionID}/>)}\n-    </div>\n     <div slot=\"how-to-cite\" style=\"word-wrap: break-word;\"><Citation howToCite={howToCite}/></div>\n+    <div slot=\"browse-files\">\n+      {browseFilesLink && (\n+        <a\n+          class=\"vf-button vf-button--primary vf-button--sm\"\n+          href={browseFilesLink}\n+          target={hasFileList ? undefined : \"_blank\"}\n+          rel={hasFileList ? undefined : \"noopener noreferrer\"}\n+        >{hasFileList ? \"Browse all files\" : \"Browse HTTP\"}</a>\n+      )}\n+      {!hasFileList && globusLink && (\n+        <a\n+          class=\"vf-button vf-button--primary vf-button--sm\"\n+          href={globusLink}\n+          target=\"_blank\"\n+          rel=\"noopener noreferrer\"\n+        >Browse files on Globus</a>\n+      )}\n+    </div>\n     {\n       isEMPIAR && (\n         <div slot=\"download-metadata\">\n@@ -311,7 +327,7 @@ const breadcrumbs = [\n     </section>\n     <hr />\n   )}\n-  {fileListUrls && (\n+  {hasFileList && (\n     <FileListTable file_list_urls={fileListUrls} ftp_path={ftpHttpsLink} globus_link={globusLink}/>\n   )}\n </BaseLayout>"
+    }
+  ]
+}
