@@ -1,84 +1,98 @@
 % Stable PDF destinations are mirrored in verification/slide-map.json.
 \begin{frame}[plain]
-\SlideMeta{introduction}{Application improvements}{BIA website changes}{Merged}{23 merged PRs · 9 Nov 2026}
+\SlideMeta{introduction}{BIA website}{BIA website changes}{}{Bijan Mousavi · BIA team · review snapshot, 9 November 2026}
 \begin{canvas}
-  \Body{12}{33}{132}{Files, metadata and interface behaviour.}
-  \Card{12}{49}{132}{17}{Mint}{Selected examples from 23 merged pull requests. The complete contribution record follows in the appendix.}
-  \Label{12}{72}{130}{Bijan Mousavi · BIA team · archived review snapshot, 9 November 2026}
+  \Lead{12}{33}{132}{Reach study files, read the metadata that exists, and keep control of the page.}
+  \Rule{12}{57}{136}
+  \Body{12}{63}{132}{Selected work from 23 merged pull requests. The appendix maps every change to its source.}
 \end{canvas}
 \end{frame}
 
 \begin{frame}[plain]
-\SlideMeta{user-tasks}{The route}{Three tasks connect these changes}{Merged}{Editorial grouping · 23 PRs}
+\SlideMeta{user-tasks}{The route}{Three tasks for a visitor}{}{23 merged PRs · editorial grouping}
 \begin{canvas}
-  \Card{10}{32}{44}{31}{Mint}{\textbf{Find the right files}\\[2mm]Reach the data and the right contact or update.}
-  \Card{58}{32}{44}{31}{Sand}{\textbf{Understand metadata}\\[2mm]See the structure and keep useful information visible.}
-  \Card{106}{32}{44}{31}{Mint}{\textbf{Use the controls}\\[2mm]Keep selections and navigation consistent.}
-  \Body{11}{69}{138}{Clearer source structure supports these tasks.}
+  \Label{12}{31}{39}{FIND}
+  \Body{12}{37}{40}{Open the files attached to a study.}
+  \Rule{12}{52}{40}
+  \Label{60}{31}{39}{UNDERSTAND}
+  \Body{60}{37}{40}{Read a record without losing available fields.}
+  \Rule{60}{52}{40}
+  \Label{108}{31}{39}{USE}
+  \Body{108}{37}{40}{Keep selections and navigation predictable.}
+  \Rule{108}{52}{40}
+  \Small{12}{66}{136}{Template and page-setup repairs support these visible tasks.}
 \end{canvas}
 \end{frame}
 
 \begin{frame}[plain]
-\SlideMeta{file-access}{Find the files}{Reach the files from the study page}{Merged}{\prlink{187} · retained review captures}
+\SlideMeta{file-access}{Find the files}{One file action, two destinations}{}{\prlink{187} · retained study-page captures}
 \begin{canvas}
-  \Label{12}{30}{64}{EMBEDDED FILES AVAILABLE}
-  \Label{83}{30}{64}{HTTP FALLBACK}
-  \node[anchor=north west,inner sep=0pt] at (18,37) {\includegraphics[viewport=0 485 150 540,clip,width=40mm]{\AstroAsset{187}{browse-embedded.png}}};
-  \node[anchor=north west,inner sep=0pt] at (91,37) {\includegraphics[viewport=0 290 150 345,clip,width=40mm]{\AstroAsset{187}{browse-http.png}}};
-  \Small{12}{56}{64}{Jump to the file table and tree.}
-  \Small{83}{56}{64}{Open the HTTP file directory.}
-  \Small{11}{68}{138}{Both table and tree are needed for the in-page action. Globus stays.}
-  \Label{11}{74}{138}{Historical study-page captures · two cases, not before and after.}
+  \Label{13}{30}{61}{TABLE AND TREE PRESENT}
+  \Label{85}{30}{61}{OTHERWISE}
+  \node[anchor=north west,inner sep=0pt] at (16,38) {\includegraphics[viewport=0 485 150 540,clip,width=49mm]{\AstroAsset{187}{browse-embedded.png}}};
+  \node[anchor=north west,inner sep=0pt] at (89,38) {\includegraphics[viewport=0 290 150 345,clip,width=49mm]{\AstroAsset{187}{browse-http.png}}};
+  \Body{13}{57}{62}{Jump to embedded views.}
+  \Body{85}{57}{62}{Open the HTTP directory.}
+  \Rule{12}{67}{136}
+  \Small{12}{69}{136}{Both views enable the in-page jump. Globus stays. These are two supported cases, not before and after.}
 \end{canvas}
 \end{frame}
 
 \begin{frame}[plain]
-\SlideMeta{dataset-groups}{Understand metadata}{Dataset structure is visible at a glance}{Merged}{\prlink{196} · later local illustration}
+\SlideMeta{dataset-groups}{Understand metadata}{Dataset heading and grouped records}{}{\prlink{196} · later local layout illustration}
 \begin{canvas}
-  \node[anchor=north west,inner sep=0pt] at (11,30) {\includegraphics[trim=0bp 328bp 0bp 0bp,clip,width=90mm]{\AstroAsset{196}{dataset-open.png}}};
-  \Card{105}{31}{44}{16}{Mint}{\textbf{Dataset heading}\\Names the record.}
-  \Card{105}{50}{44}{20}{Sand}{\textbf{Groups}\\Expand each record separately.}
-  \Label{11}{74}{139}{Later local layout illustration · not certified as the exact merge build.}
+  \node[anchor=north west,inner sep=0pt] at (11,35) {\includegraphics[viewport=0 565 420 601,clip,width=100mm]{\AstroAsset{196}{dataset-open.png}}};
+  \node[anchor=north west,inner sep=0pt] at (11,46) {\includegraphics[viewport=0 336 520 456,clip,width=100mm]{\AstroAsset{196}{dataset-open.png}}};
+  \Label{116}{31}{33}{RECORD}
+  \Body{116}{37}{32}{The dataset has a heading.}
+  \Rule{116}{47}{32}
+  \Label{116}{51}{33}{GROUPS}
+  \Body{116}{57}{32}{Records sit in named groups.}
+  \Small{11}{72}{138}{Later local illustration of the grouped layout · \prlink{196}}
 \end{canvas}
 \end{frame}
 
 \begin{frame}[plain]
-\SlideMeta{available-metadata}{Understand metadata}{Missing taxonomy need not hide other fields}{Merged}{\prlink{207} · editable rendering-rule schematic}
+\SlideMeta{available-metadata}{Understand metadata}{Show each field that is available}{}{\prlink{207} · rendering-rule schematic}
 \begin{canvas}
-  \Label{11}{30}{59}{ILLUSTRATIVE INPUT}
-  \Card{11}{35}{59}{13}{Sand}{Organism classification: not supplied}
-  \Card{11}{50}{59}{11}{Mint}{Description: supplied}
-  \Card{11}{62}{59}{10}{Mint}{Imaging method: supplied}
-  \Arrow{72}{54}{85}{54}
-  \Label{87}{30}{61}{UPDATED DISPLAY}
-  \Card{87}{37}{61}{15}{Mint}{Description remains visible}
-  \Card{87}{55}{61}{15}{Mint}{Imaging method remains visible}
-  \Label{11}{75}{137}{Fields render independently; missing values are not invented. Schematic.}
+  \Label{11}{30}{62}{INPUT RECORD}
+  \Body{11}{37}{59}{Organism classification: absent}
+  \Body{11}{48}{59}{Description: supplied}
+  \Body{11}{59}{59}{Imaging method: supplied}
+  \Arrow{73}{53}{86}{53}
+  \Label{88}{30}{59}{PAGE DISPLAY}
+  \Body{88}{42}{60}{Description remains visible}
+  \Body{88}{56}{60}{Imaging method remains visible}
+  \Rule{88}{69}{59}
+  \Small{11}{72}{138}{Fields render independently; missing values are not invented.}
 \end{canvas}
 \end{frame}
 
 \begin{frame}[plain]
-\SlideMeta{dimension-and-term-display}{Understand metadata}{Make sizes and term links easier to interpret}{Merged}{\prlink{191} · \prlink{192}}
+\SlideMeta{dimension-and-term-display}{Understand metadata}{Physical size and terminology}{}{\prlink{191} · \prlink{192}}
 \begin{canvas}
-  \Label{11}{30}{65}{PHYSICAL IMAGE SIZE · S-BIAD1154}
-  \Card{11}{35}{66}{31}{Mint}{\textbf{Display format}\\[2mm]{\ttfamily\fontsize{10.5}{12}\selectfont 0.000010 m} $\rightarrow$ {\ttfamily\fontsize{10.5}{12}\selectfont 1.0e-5 m}\\[1mm]Two significant digits across physical dimensions.}
-  \Label{84}{30}{65}{Imaging-method lookup}
-  \node[anchor=north west,inner sep=0pt] at (86,37) {\includegraphics[viewport=630 462 855 486,clip,width=64mm]{\AstroAsset{192}{fbbi-study.png}}};
-  \Small{85}{53}{64}{Open the Ontology Lookup Service search.}
-  \Label{11}{73}{138}{Two significant digits; source values unchanged. A lookup is not validation.}
+  \Label{12}{30}{66}{PHYSICAL IMAGE SIZE}
+  \node[anchor=north west,inner sep=0pt,text=Ink,font=\ttfamily\fontsize{11.5}{14}\selectfont] at (12,42) {0.000010 m};
+  \Arrow{53}{44}{63}{44}
+  \node[anchor=north west,inner sep=0pt,text=Ink,font=\ttfamily\fontsize{11.5}{14}\selectfont] at (66,42) {1.0e-5 m};
+  \Small{12}{57}{75}{Two significant digits; source values and units stay.}
+  \Label{91}{30}{58}{IMAGING-METHOD LOOKUP}
+  \node[anchor=north west,inner sep=0pt] at (91,41) {\includegraphics[viewport=630 462 855 486,clip,width=58mm]{\AstroAsset{192}{fbbi-study.png}}};
+  \Small{91}{57}{57}{Recognised imaging-method IDs open a term search.}
+  \Small{12}{72}{136}{A lookup does not validate the scientific meaning of the metadata.}
 \end{canvas}
 \end{frame}
 
 \begin{frame}[plain]
-\SlideMeta{selected-search-options}{Interface behaviour}{Search selections stay visible as filters change}{Merged}{\prlink{197} · retained browser review}
+\SlideMeta{selected-search-options}{Use the controls}{A chosen filter stays selected}{}{\prlink{197} · retained browser review}
 \begin{canvas}
-  \Label{12}{30}{59}{BEFORE · ACTIVE, BUT UNCHECKED}
-  \Label{86}{30}{61}{AFTER · SELECTION RETAINED}
+  \Label{12}{29}{62}{BEFORE · ACTIVE BUT UNCHECKED}
+  \Label{86}{29}{62}{AFTER · SELECTION RETAINED}
   \node[anchor=north west,inner sep=0pt] at (12,35) {\includegraphics[viewport=0 84 227 170,clip,width=60mm]{\AstroAsset{197}{facet-before.png}}};
   \node[anchor=north west,inner sep=0pt] at (86,35) {\includegraphics[viewport=0 84 231 170,clip,width=60mm]{\AstroAsset{197}{facet-after.png}}};
-  \Arrow{73}{49}{85}{49}
-  \Body{11}{66}{138}{Selected numeric option stays checked when another filter changes.}
-  \Label{11}{74}{139}{Retained browser review using saved API responses.}
+  \Arrow{74}{49}{84}{49}
+  \Body{12}{61}{135}{A chosen option stays checked when another filter’s response omits it.}
+  \Small{12}{72}{135}{Browser review with saved API responses; absent counts stay unknown.}
 \end{canvas}
 \end{frame}
 
@@ -92,51 +106,52 @@
 \end{frame}
 
 \begin{frame}[plain]
-\SlideMeta{contact-and-news}{Find the right destination}{Contact and update links are easier to recognise}{Merged}{\prlink{186} · \prlink{190} · \prlink{189} · \prlink{198}}
+\SlideMeta{contact-and-news}{Find the destination}{Contact links name their destinations}{}{\prlink{186} · \prlink{190} · \prlink{189} · \prlink{198}}
 \begin{canvas}
-  \Label{11}{30}{138}{FINAL RECORDED ORDER · EMAIL US · LINKEDIN · BLUESKY · GITHUB}
-  \Picture{11}{36}{138}{24}{\AstroAsset{190}{contact-desktop.png}}
-  \Small{11}{63}{67}{News: newest editorial date first.}
-  \Small{82}{63}{67}{Mailing list: one square-style button.}
-  \Label{11}{75}{138}{Historical contact capture · later design supersedes the icon-only row.}
+  \Picture{11}{34}{138}{24}{\AstroAsset{190}{contact-desktop.png}}
+  \Label{11}{30}{138}{RETAINED \#190 REVIEW CAPTURE · LABELLED CONTACT ROW}
+  \Rule{11}{61}{138}
+  \Small{11}{65}{65}{News uses editorial date, newest first.}
+  \Small{82}{65}{65}{Mailing button: square style.}
+  \Small{11}{73}{138}{Order: Email us, LinkedIn, Bluesky, GitHub. The earlier icon row was superseded.}
 \end{canvas}
 \end{frame}
 
 \begin{frame}[plain]
-\SlideMeta{browser-setup}{Support the tasks}{Page setup handles three problem cases}{Merged}{\prlink{205} · \prlink{206} · \prlink{209}}
+\SlideMeta{browser-setup}{Source foundations}{Three causes, three focused repairs}{}{\prlink{205} · \prlink{206} · \prlink{209}}
 \begin{canvas}
-  \Card{12}{31}{136}{13}{Mint}{\textbf{Optional control absent} $\rightarrow$ skip that control's setup}
-  \Card{12}{47}{136}{13}{Sand}{\textbf{Image table view changes} $\rightarrow$ reuse the existing table}
-  \Card{12}{61}{136}{12}{Mint}{\textbf{Page loads} $\rightarrow$ load table libraries before running setup}
-  \Label{12}{75}{136}{Patch-derived explanation of three recorded failure paths.}
+  \Label{12}{30}{17}{\prlink{205}}
+  \Body{33}{30}{111}{Absent optional controls are skipped during setup.}
+  \Rule{12}{43}{136}
+  \Label{12}{47}{17}{\prlink{206}}
+  \Body{33}{47}{111}{The image view switch reuses the existing table instance.}
+  \Rule{12}{60}{136}
+  \Label{12}{64}{17}{\prlink{209}}
+  \Body{33}{64}{111}{Table libraries load before page setup runs.}
 \end{canvas}
 \end{frame}
 
 \begin{frame}[plain]
-\SlideMeta{document-ownership}{Support the tasks}{Shared layouts have clear responsibilities}{Merged}{\prlink{210} · related repairs in appendix}
+\SlideMeta{document-ownership}{Source foundations}{Shared layout document boundaries}{}{\prlink{210} · BaseLayout structural diagram}
 \begin{canvas}
-  \Label{11}{29}{139}{BASELAYOUT EXAMPLE · \prlink{210}}
-  \draw[draw=Line,fill=Mint,rounded corners=1mm] (11,33) rectangle (149,47);
-  \Label{14}{35}{18}{PAGE SETUP\\(head)}
-  \Body{36}{36}{49}{Shared stylesheet links}
-  \Body{98}{36}{47}{Footer import link}
-  \draw[draw=Line,fill=Sand,rounded corners=1mm] (11,54) rectangle (149,73);
-  \Label{14}{57}{17}{PAGE CONTENT\\(body)}
-  \Card{32}{56}{28}{15}{Paper}{{\fontsize{10.5}{12.5}\selectfont Masthead + page content}}
-  \Card{63}{56}{22}{15}{Paper}{{\fontsize{10.5}{12.5}\selectfont BIA footer}}
-  \Card{88}{56}{29}{15}{Paper}{{\fontsize{10.5}{12.5}\selectfont Named footer target}}
-  \Card{120}{56}{26}{15}{Paper}{{\fontsize{10.5}{12.5}\selectfont Footer script}}
-  \draw[-{Stealth[length=1.6mm,width=1.2mm]},Teal,line width=.8pt] (112,45) -- (112,50) -- (102,50) -- (102,56);
-  \Label{11}{75}{138}{Eight retained comparisons preserved checked appearance and links.}
+  \Label{12}{29}{136}{HEAD · RESOURCE LINKS}
+  \Card{12}{35}{64}{12}{Mint}{Stylesheet links}
+  \Card{81}{35}{67}{12}{Mint}{Footer import link}
+  \Label{12}{52}{136}{BODY · PAGE CONTENT AND SCRIPTS}
+  \Card{12}{58}{49}{12}{Sand}{Masthead + page}
+  \Card{65}{58}{24}{12}{Sand}{BIA footer}
+  \Card{93}{58}{30}{12}{Sand}{Footer target}
+  \Card{127}{58}{21}{12}{Sand}{Script}
+  \Arrow{110}{47}{110}{56}
+  \Small{12}{72}{136}{The import link names the body target; the script follows it in the body.}
 \end{canvas}
 \end{frame}
 
 \begin{frame}[plain]
-\SlideMeta{summary}{Take aways}{Summary}{Merged}{23 PRs · appendix maps source and recorded checks}
+\SlideMeta{summary}{What changed}{What changed}{}{23 merged PRs · source and review detail in appendix}
 \begin{canvas}
-  \Card{12}{30}{136}{11}{Mint}{\textbf{Access} \quad Clearer routes to files, contacts and updates.}
-  \Card{12}{44}{136}{11}{Sand}{\textbf{Metadata} \quad Visible structure and available fields.}
-  \Card{12}{58}{136}{11}{Mint}{\textbf{Interaction} \quad Targeted fixes to search, navigation and setup.}
-  \Small{12}{72}{136}{The reference pages retain all 23 PRs and their exact scope.}
+  \Lead{12}{31}{132}{The changes cover file access, metadata display and selected page controls.}
+  \Rule{12}{59}{136}
+  \Body{12}{65}{132}{The source repairs support those changes. The following pages preserve the scope of all 23 merged PRs.}
 \end{canvas}
 \end{frame}

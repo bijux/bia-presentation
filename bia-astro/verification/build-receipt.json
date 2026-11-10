@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "deck": "bia-astro",
-  "built_at_utc": "2026-11-10T01:17:43.795294+00:00",
-  "source_revision_if_available": "3a38fc04e9c5fa2e12b01af637322570ad3a7bb2",
+  "built_at_utc": "2026-11-10T06:56:53.099322+00:00",
+  "source_revision_if_available": "88a7b1b754d3043321f4a0611473b2afbe353330",
   "identity_basis": "Exact input hashes; Git revision alone does not identify an edited working tree.",
   "source": "bia-astro/source/deck.tex",
   "output": {
     "file": "bia-astro.pdf",
-    "sha256": "1c3922be227cedeb57d8f1506bc56db8c12dea2b71d4792c4c79c64c2f3d6769"
+    "sha256": "8ce3772a3641de9a6918fa0daa3855912b54f31335560fd71f8e786137765c2e"
   },
   "inputs": {
     "bia-astro/pull-requests/pr-187/screenshots/browse-embedded.png": "d41c6bcbb835eb9af9d1e825b3fd65afbf34841ef5f3a5a1a07a8eb8f082a08c",
@@ -22,8 +22,8 @@
     "bia-astro/pull-requests/pr-211/screenshots/model-keyboard-navigation.png": "4e53445d611cc2a9284847096c9f75ed8813997449641003902ee6eeaa2bed70",
     "bia-astro/source/deck.tex": "1d2a18b115145f638390586241ae37d5da721e7a256e23882f8c84cb5ba23ff5",
     "bia-astro/source/preamble.tex": "c6e98098b0d43ee10a53300d1be8abcceb4018e8a125aeb073ba960a2cfa132e",
-    "bia-astro/source/reference.tex": "29e6609a5e9d92e20664b166d3ee52fe143cc4c5ac5ce0f2b369e746fd3f4346",
-    "bia-astro/source/talk.tex": "c4176481955fd13569a434ea080ea3c44a32c8ef80f3e4d32058ebaa8d00f6b3",
+    "bia-astro/source/reference.tex": "ddc642734c8596d5f186051c373fb2cc692dc8fe15396f67055cad794137d8b3",
+    "bia-astro/source/talk.tex": "baa0a4848406d3a5f51205f5c39c4ccf005658dbd6713a31a9cfd1bb53ea2e05",
     "shared/fonts/FiraMono-Medium.otf": "1641200aaae01668965ab4b142912320b88408770e987d023646b1ab892c4837",
     "shared/fonts/FiraMono-Regular.otf": "cb911751110c4d93343e426251c865c434253d4703aa10d6030cebaf0e2c61a3",
     "shared/fonts/FiraSans-Regular.otf": "6249d77fa313215cd66a97b942041ddbca73664309ac5e25bd0ab937d727c96e",
@@ -32,7 +32,7 @@
     "shared/fonts/SourceSansPro-Semibold.otf": "aa53ed4fc17334a0c2ee8412c1e4e728bfb732a96b119164f7354343dad8f2f2",
     "shared/fonts/SourceSansPro-SemiboldIt.otf": "cdeddc767fdb11770451c5fac8f98b7d343b7fc9604f9db5034f50f7f437047a",
     "shared/fonts/manifest.json": "5c39a49cd90e1c8ae817050e3e2e161186120d3a75470ce281dc800af4453bfb",
-    "shared/style.tex": "8a000bb8707f6bb22eb8fc38e0e18211647aca97e57b7e0ad4327ed58ee768ff"
+    "shared/style.tex": "63e958b957ed2037ba99cc0a9a9b76079a8528ac33754895b6ee56bf8772f71d"
   },
   "command": [
     "latexmk",
@@ -51,15 +51,15 @@
     "xelatex": "XeTeX 3.141592653-2.6-0.999996 (TeX Live 2024)",
     "latexmk": "Latexmk, John Collins, 31 Jan. 2024. Version 4.83"
   },
-  "layout_warnings": [],
+  "layout_warnings": [
+    "Underfull \\hbox (badness 10000) in paragraph at lines 137--137"
+  ],
   "inspection": {
     "pages": 22,
     "fonts": [
-      "OZGNIW+SourceSansPro-Regular-Identity-H",
-      "FFVNLA+FiraSans-Regular-Identity-H",
-      "TJHBCL+SourceSansPro-Semibold-Identity-H",
-      "JTNGHJ+FiraMono-Regular-Identity-H",
-      "CXBLTT+CMSY10"
+      "JRNKLE+SourceSansPro-Regular-Identity-H",
+      "LPRUJA+FiraSans-Regular-Identity-H",
+      "OOGJJO+FiraMono-Regular-Identity-H"
     ],
     "all_text_within_page": true,
     "all_fonts_embedded_with_unicode_mappings": true,

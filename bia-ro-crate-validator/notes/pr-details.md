@@ -8,7 +8,7 @@ The talk covers three merged contributions and a context-only PR still in review
 
 ## 2. What a RO-Crate contains
 
-A crate combines data files with descriptions of those files and their relationships. BIA metadata can describe studies, samples and protocols; a tabular file list can record per-image information. The validator reads these pieces together. This introduction deliberately leaves out ontology tooling and Python internals.
+An RO-Crate uses metadata to describe data and related entities. Data files may be local or linked. BIA metadata can describe studies, samples and protocols; a tabular file list can record per-image information. The validator reads these pieces together. This introduction deliberately leaves out ontology tooling and Python internals.
 
 ## 3. What vocabulary and context mean
 

@@ -1,9 +1,9 @@
 {
-  "checked_at_utc": "2026-11-10T01:20:02.080768+00:00",
+  "checked_at_utc": "2026-11-10T07:01:22.516601+00:00",
   "pdf": "bia-ro-crate-validator.pdf",
-  "sha256": "9cd553428bd2c430349b0baca2b0e990f4dd3707db774311c8ab70cbba4b7ee1",
-  "build_receipt_sha256": "90ed3fb9ee28eb897cbf9f920ab83c4e2a40c808db9fa2590603623e3ed905df",
-  "slide_map_sha256": "1f2b0cf60ef04d43275c25ad5c7dc08636c1aa45dd688134e00fd2641909913c",
+  "sha256": "83e6ec98265b87e64a1fa6ca08d6f11cc97a174e44067ded7895edfbc09e64fb",
+  "build_receipt_sha256": "fd1b748a79a080a98aaa84cffb80227a3b1d53eff647acb7dc6274e9fb889859",
+  "slide_map_sha256": "8d47e17c474037d0e55a792f9db1e06e65273d2d1b85b866b0f456efd5be6a65",
   "source_and_output_match_successful_build": true,
   "included_local_inputs_checked": 13,
   "slides": [
@@ -18,7 +18,7 @@
       "page": 2,
       "id": "study-example",
       "role": "main",
-      "title": "One study connects its descriptions",
+      "title": "A crate connects files and metadata",
       "prs": [
         18
       ]
@@ -27,7 +27,7 @@
       "page": 3,
       "id": "submission-and-development",
       "role": "main",
-      "title": "Submission and development are different checks",
+      "title": "Submission and development checks",
       "prs": [
         21
       ]
@@ -36,7 +36,7 @@
       "page": 4,
       "id": "term-declarations",
       "role": "main",
-      "title": "Python and the vocabulary need the same term names",
+      "title": "A shared term needs a Python name",
       "prs": [
         18
       ]
@@ -54,7 +54,7 @@
       "page": 6,
       "id": "protocol-summary",
       "role": "main",
-      "title": "A short summary can sit beside the full protocol",
+      "title": "A short summary introduces the protocol",
       "prs": [
         19
       ]
@@ -63,7 +63,7 @@
       "page": 7,
       "id": "reference-meaning",
       "role": "main",
-      "title": "The same text can be a link or a literal",
+      "title": "A context explains how to read a field",
       "prs": [
         20
       ]
@@ -72,7 +72,7 @@
       "page": 8,
       "id": "context-preservation",
       "role": "main",
-      "title": "Rebuilding metadata should keep the link",
+      "title": "Rebuilding a context must keep its meaning",
       "prs": [
         20
       ]
@@ -81,7 +81,7 @@
       "page": 9,
       "id": "vocabulary-checks",
       "role": "main",
-      "title": "The vocabulary itself needs checks",
+      "title": "The shared vocabulary also needs checks",
       "prs": [
         21
       ]
@@ -99,7 +99,7 @@
       "page": 11,
       "id": "checker-outcomes",
       "role": "main",
-      "title": "An unfinished check must not look successful",
+      "title": "Incomplete is not passed",
       "prs": [
         21
       ]
@@ -137,7 +137,7 @@
       "page": 15,
       "id": "related-vocabulary-review",
       "role": "appendix",
-      "title": "Vocabulary corrections from the related review",
+      "title": "Corrections from the related vocabulary review",
       "prs": [
         18,
         22
@@ -165,7 +165,7 @@
       "page": 18,
       "id": "checker-scope",
       "role": "appendix",
-      "title": "What the ontology checker checks and records",
+      "title": "What the development checker covers",
       "prs": [
         21
       ]
@@ -215,11 +215,11 @@
   "retained_screenshot_hashes_verified": false,
   "pages": 21,
   "fonts": [
-    "OZGNIW+SourceSansPro-Regular-Identity-H",
-    "FFVNLA+FiraSans-Regular-Identity-H",
-    "TJHBCL+FiraMono-Regular-Identity-H",
-    "JTNGHJ+SourceSansPro-Semibold-Identity-H",
-    "CXBLTT+CMSY10"
+    "EUTAPZ+SourceSansPro-Regular-Identity-H",
+    "HVOOZY+FiraSans-Regular-Identity-H",
+    "QHABCW+FiraMono-Regular-Identity-H",
+    "PHVHRO+SourceSansPro-Semibold-Identity-H",
+    "JYKDDE+CMSY10"
   ],
   "all_text_within_page": true,
   "all_fonts_embedded_with_unicode_mappings": true,

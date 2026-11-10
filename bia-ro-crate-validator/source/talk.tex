@@ -1,47 +1,47 @@
 % Main narrative: twelve slides. Coordinates in millimetres on the 160 x 90 canvas.
 \begin{frame}[plain]\SlideMeta{introduction}{Team briefing}{BIA metadata and validation}{Snapshot · 9 Nov 2026}{BioImage Archive · Bijan Mousavi}
 \begin{canvas}
-\Body{12}{33}{125}{One example connects field values, references and development checks.}
-\Card{12}{50}{136}{19}{Mint}{Three contributions are merged. The context proposal remains open, awaiting approval.}
-\Label{12}{74}{130}{BIA RO-Crate validator · 9 November 2026}
+\Lead{12}{33}{128}{A study is easier to use when its files, fields and links keep their intended meaning.}
+\Rule{12}{57}{22}
+\Body{12}{63}{132}{One study shows what changed in the validator and what is still in review.}
 \end{canvas}\end{frame}
 
-\begin{frame}[plain]\SlideMeta{study-example}{Running example}{One study connects its descriptions}{Illustrative}{\prlink{18} · selected fields}
+\begin{frame}[plain]\SlideMeta{study-example}{The starting point}{A crate connects files and metadata}{Illustrative}{\prlink{18} · selected fields}
 \begin{canvas}
-\Card{43}{29}{74}{12}{Mint}{Study · microscopy · 2024-02-29}
-\Arrow{69}{41}{32}{48}
-\Arrow{80}{41}{80}{48}
-\Arrow{91}{41}{128}{48}
-\Card{12}{48}{39}{16}{Paper}{Contributor\\Alice}
-\Card{60}{48}{40}{16}{Paper}{Protocol\\Confocal imaging}
-\Card{109}{48}{39}{16}{Paper}{File-list row\\image.ome.tif}
-\Small{12}{66}{136}{Illustrative records, not a complete submission.}
-\Small{12}{72}{136}{Author reference: \texttt{\{"author":\{"@id":"urn:person:alice"\}\}}.}
+\Body{12}{29}{136}{An RO-Crate uses machine-readable metadata to describe data files and related people, methods and links.}
+\Card{51}{42}{58}{11}{Mint}{Study · microscopy}
+\Arrow{65}{53}{31}{60}\Arrow{80}{53}{80}{60}\Arrow{95}{53}{129}{60}
+\Card{12}{60}{38}{12}{Paper}{Alice · contributor}
+\Card{61}{60}{38}{12}{Paper}{Confocal protocol}
+\Card{110}{60}{38}{12}{Paper}{image.ome.tif}
+\Small{12}{74}{136}{Illustrative fragment; not a complete submission.}
 \end{canvas}\end{frame}
 
-\begin{frame}[plain]\SlideMeta{submission-and-development}{Two responsibilities}{Submission and development are different checks}{Conceptual responsibilities}{\prlink{21} · merged}
+\begin{frame}[plain]\SlideMeta{submission-and-development}{Two responsibilities}{Submission and development checks}{Conceptual responsibilities}{\prlink{21} · merged}
 \begin{canvas}
-\Label{12}{30}{130}{READING A SUBMISSION}
-\Card{12}{35}{39}{16}{Mint}{Files + metadata}
-\Arrow{52}{43}{58}{43}
-\Card{59}{35}{42}{16}{Mint}{Existing parsing and validation}
-\Arrow{102}{43}{108}{43}
-\Card{109}{35}{39}{16}{Mint}{Parsed metadata / findings}
-\Label{12}{56}{130}{MAINTAINING THE VOCABULARY · DURING DEVELOPMENT}
-\Card{12}{61}{39}{16}{Sand}{Vocabulary\\terms and rules}
-\Arrow{52}{69}{58}{69}
-\Card{59}{61}{42}{16}{Sand}{Development checks}
-\Arrow{102}{69}{108}{69}
-\Card{109}{61}{39}{16}{Sand}{Findings for developers}
+\Label{12}{30}{136}{WHEN A SUBMISSION ARRIVES}
+\Body{12}{38}{41}{Crate files + metadata}
+\Arrow{53}{45}{64}{45}
+\Body{66}{38}{42}{Existing parsing and validation}
+\Arrow{108}{45}{119}{45}
+\Body{121}{38}{27}{Results}
+\Rule{12}{55}{136}
+\Label{12}{60}{136}{WHEN DEVELOPERS CHANGE SHARED TERMS AND RULES}
+\Body{12}{67}{56}{Check the definitions and rules}
+\Arrow{70}{71}{84}{71}
+\Body{87}{67}{61}{Report problems to developers}
 \end{canvas}\end{frame}
 
-\begin{frame}[plain]\SlideMeta{term-declarations}{Term declarations}{Python and the vocabulary need the same term names}{Merged · 23 Oct 2026}{\prlink{18}}
+\begin{frame}[plain]\SlideMeta{term-declarations}{Term declarations}{A shared term needs a Python name}{Merged · 23 Oct 2026}{\prlink{18}}
 \begin{canvas}
-\Card{12}{30}{62}{22}{Mint}{Vocabulary already declares\\\texttt{voxelSizeX}}
-\Card{85}{30}{63}{22}{Sand}{Python named-term list gains\\\texttt{BIA.voxelSizeX}}
-\Arrow{76}{41}{83}{41}
-\Label{12}{56}{136}{Before: lookup could warn. After: declared.}
-\Card{12}{62}{136}{15}{Paper}{The real parser reads \texttt{1.25e-7} from the file list; the source TSV stays unchanged. No unit is inferred.}
+\Body{12}{29}{136}{The vocabulary is the shared dictionary for field names and relationships. It already defines \texttt{voxelSizeX}.}
+\Label{12}{48}{60}{VOCABULARY}
+\Body{12}{55}{60}{\texttt{voxelSizeX} exists}
+\Arrow{74}{59}{84}{59}
+\Label{86}{48}{62}{PYTHON DECLARATIONS}
+\Body{86}{55}{62}{\texttt{BIA.voxelSizeX} added}
+\Rule{12}{67}{136}
+\Small{12}{71}{136}{The declared lookup avoids the missing-name warning; the parser reads \texttt{1.25e-7} from the file list. No unit is inferred.}
 \end{canvas}\end{frame}
 
 \begin{frame}[plain]\SlideMeta{study-dates}{Model values}{A study date stays a date inside Python}{Merged · 22 Oct 2026}{\prlink{19}}
@@ -54,7 +54,7 @@
 \Card{12}{55}{136}{21}{Paper}{\textbf{Accepted:} 2024-02-29 · leap day.\\\textbf{Rejected by model:} 2023-02-29 · impossible day. Publication date is required; modification date is optional.}
 \end{canvas}\end{frame}
 
-\begin{frame}[plain]\SlideMeta{protocol-summary}{Protocol fields}{A short summary can sit beside the full protocol}{Merged · 22 Oct 2026}{\prlink{19}}
+\begin{frame}[plain]\SlideMeta{protocol-summary}{Protocol fields}{A short summary introduces the protocol}{Merged · 22 Oct 2026}{\prlink{19}}
 \begin{canvas}
 \Label{13}{30}{130}{ILLUSTRATIVE PROTOCOL · SELECTED FIELDS}
 \Card{12}{35}{136}{13}{Mint}{Name · required: Confocal imaging}
@@ -62,57 +62,57 @@
 \Card{12}{66}{136}{12}{Paper}{Description · required: preparation and acquisition details.}
 \end{canvas}\end{frame}
 
-\begin{frame}[plain]\SlideMeta{reference-meaning}{Link or text}{The same text can be a link or a literal}{Open · approval pending}{\prlink{20}}
+\begin{frame}[plain]\SlideMeta{reference-meaning}{Context meaning}{A context explains how to read a field}{Open · approval pending}{\prlink{20}}
 \begin{canvas}
-\Label{12}{29}{136}{Custom JSON-LD context · \texttt{"author": "urn:person:alice"}}
-\Label{12}{36}{62}{LINK · AUTHOR REACHES A RECORD}
-\Card{12}{43}{24}{13}{Mint}{Study}
-\Arrow{38}{49}{47}{49}
-\Card{49}{43}{28}{13}{Mint}{Alice}
-\Label{83}{36}{65}{TEXT · AUTHOR STORES CHARACTERS}
-\Card{83}{43}{21}{13}{Sand}{Study}
-\Card{106}{43}{42}{13}{Sand}{\texttt{urn:person:alice}}
-\Card{106}{59}{42}{12}{Paper}{Alice record}
-\Small{12}{73}{136}{Context selects meaning. This string-valued example differs from an explicit \texttt{@id} object.}
+\Body{12}{29}{136}{A JSON-LD context maps a short field name to a shared term and can say whether its value is a link or text.}
+\Label{12}{45}{136}{EXPLICIT LINK IN AN ORDINARY CRATE}
+\Body{12}{51}{136}{\texttt{"author": \{"@id": "urn:person:alice"\}} \quad\(\longrightarrow\) Alice's record}
+\Rule{12}{61}{136}
+\Label{12}{64}{136}{CUSTOM CONTEXT · \texttt{"author": "urn:person:alice"}}
+\Small{12}{71}{64}{With \texttt{@type: @id} \(\rightarrow\) link to Alice}
+\Small{83}{71}{65}{Without it \(\rightarrow\) literal text}
 \end{canvas}\end{frame}
 
-\begin{frame}[plain]\SlideMeta{context-preservation}{Context preservation}{Rebuilding metadata should keep the link}{Open · approval pending}{\prlink{20}}
+\begin{frame}[plain]\SlideMeta{context-preservation}{Context preservation}{Rebuilding a context must keep its meaning}{Open · approval pending}{\prlink{20}}
 \begin{canvas}
-\Label{12}{30}{45}{INPUT · VALUE IS A LINK}
-\Card{12}{44}{24}{13}{Mint}{Study}
-\Arrow{38}{50}{43}{50}
-\Card{45}{44}{24}{13}{Mint}{Alice}
-\Card{71}{38}{35}{25}{Paper}{Keep setting\\\texttt{@type: @id}}
-\Label{109}{30}{39}{OUTPUT · LINK REMAINS}
-\Card{109}{44}{17}{13}{Mint}{Study}
-\Arrow{128}{50}{131}{50}
-\Card{133}{44}{15}{13}{Mint}{Alice}
-\Card{12}{66}{136}{11}{Sand}{Keep supported link settings. Report conflicting definitions.}
+\Label{12}{30}{59}{INPUT CONTEXT}
+\Body{12}{38}{59}{\texttt{author} has\\\texttt{@type: @id}}
+\Arrow{68}{47}{82}{47}
+\Label{86}{30}{62}{REBUILT CONTEXT}
+\Body{86}{38}{62}{\texttt{author} still has\\\texttt{@type: @id}}
+\Rule{12}{58}{136}
+\Lead{12}{64}{136}{The author string still points to Alice.}
+\Small{12}{74}{136}{Supported settings are preserved; conflicting definitions are reported.}
 \end{canvas}\end{frame}
 
-\begin{frame}[plain]\SlideMeta{vocabulary-checks}{Development checks}{The vocabulary itself needs checks}{Merged · 5 Nov 2026}{\prlink{21}}
+\begin{frame}[plain]\SlideMeta{vocabulary-checks}{Development checks}{The shared vocabulary also needs checks}{Merged · 5 Nov 2026}{\prlink{21}}
 \begin{canvas}
-\Card{12}{31}{42}{39}{Mint}{BIA vocabulary\\Local rules plus external term declarations}
-\Card{61}{31}{87}{10}{Paper}{Can the vocabulary be read correctly?}
-\Card{61}{45}{87}{10}{Paper}{Does it use the supported rule format?}
-\Card{61}{59}{87}{10}{Paper}{Can its rules and named groups be satisfied?}
-\Small{12}{73}{136}{These checks run during development, separate from submission validation.}
+\Body{12}{30}{136}{Development checks examine the shared terms and rules.}
+\Body{16}{45}{130}{1. Can we read the definitions?}
+\Body{16}{54}{130}{2. Do the rules use the supported form?}
+\Body{16}{63}{130}{3. Are the rules consistent? Could each group have members?}
+\Small{12}{76}{136}{Run during development, separate from submission validation.}
 \end{canvas}\end{frame}
 
 \begin{frame}[plain]\SlideMeta{impossible-category}{Logical rules}{Two rules can make a group impossible}{Synthetic checker example}{\prlink{21} · merged}
 \begin{canvas}
-\Card{12}{31}{65}{24}{Mint}{\textbf{Rule 1}\\Every red-labelled item must also be blue-labelled.}
-\Card{83}{31}{65}{24}{Sand}{\textbf{Rule 2}\\No item may have both labels.}
-\Card{12}{61}{136}{16}{Paper}{\textbf{Result: no possible red-labelled item.} Overall rules may stay consistent if that group remains empty.}
+\Label{12}{30}{136}{SYNTHETIC RULES · NO SUBMISSION IS SHOWN}
+\Card{12}{40}{40}{16}{Rose}{One item\\has a red label}
+\Arrow{54}{48}{65}{48}
+\Card{67}{40}{46}{16}{Mint}{Same item\\red + blue labels}
+\Arrow{115}{48}{124}{48}
+\Body{126}{41}{22}{Rule 2\\violated}
+\Small{12}{59}{136}{Rule 1: red implies blue. Rule 2: red and blue may not overlap.}
+\Rule{12}{68}{136}
+\Small{12}{72}{136}{No red item is possible. The overall rules can still be consistent if red stays empty.}
 \end{canvas}\end{frame}
 
-\begin{frame}[plain]\SlideMeta{checker-outcomes}{Trust the check}{An unfinished check must not look successful}{Merged · 5 Nov 2026}{\prlink{21}}
+\begin{frame}[plain]\SlideMeta{checker-outcomes}{Trust the check}{Incomplete is not passed}{Merged · 5 Nov 2026}{\prlink{21}}
 \begin{canvas}
-\Card{12}{32}{42}{29}{Mint}{\textbf{PASSED}\\Checks completed.}
-\Card{59}{32}{42}{29}{Sand}{\textbf{PROBLEM FOUND}\\A check found a vocabulary problem.}
-\Card{106}{32}{42}{29}{Rose}{\textbf{COULD NOT}\\\textbf{COMPLETE}\\Tool stopped; report absent.}
-\Label{62}{66}{85}{Both right-hand cases are not a pass.}
-\Small{12}{73}{136}{Explanatory outcomes; available reports and logs support diagnosis.}
+\Card{12}{36}{42}{26}{Mint}{\textbf{PASSED}\\Checks complete; no problem found.}
+\Card{59}{36}{42}{26}{Sand}{\textbf{PROBLEM}\\Definitions or rules fail a check.}
+\Card{106}{36}{42}{26}{Rose}{\textbf{INCOMPLETE}\\Tool stopped or a required report is missing.}
+\Body{12}{69}{136}{A problem or an incomplete run must fail the development check.}
 \end{canvas}\end{frame}
 
 \begin{frame}[plain]\SlideMeta{summary}{Takeaways}{What is in place, and what remains open}{Snapshot · 9 Nov 2026}{\prlink{18} · \prlink{19} · \prlink{20} · \prlink{21}}

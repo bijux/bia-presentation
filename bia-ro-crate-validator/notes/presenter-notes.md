@@ -8,25 +8,25 @@ The first 12 pages are the main talk. Pause after the summary; reference pages a
 
 Topic: `introduction`.
 
-Explain the four separate effects: named terms, model values, context meaning and development checks. Three original contributions are merged; #20 is still open.
+The talk follows one study. Its fields and links need shared meaning, and that meaning needs checking. Three original contributions are merged; #20 is still open. Give the contribution status at the end.
 
-## 2. One study connects its descriptions
+## 2. A crate connects files and metadata
 
 Topic: `study-example`.
 
-A crate describes files and related records. Follow this illustrative study to Alice, its protocol and an image-list row; the @id object is an explicit reference, not plain text. This excerpt is not a complete crate.
+An RO-Crate is machine-readable metadata that describes data and related entities. Follow this illustrative study to a contributor, protocol and image. Crate data can be local or external, and a minimum crate can be metadata-only; this diagram is an illustrative fragment, not a minimum-content claim. [RO-Crate introduction](https://www.researchobject.org/ro-crate/specification/1.1/introduction.html) · [structure](https://www.researchobject.org/ro-crate/specification/1.1/structure.html).
 
-## 3. Submission and development are different checks
+## 3. Submission and development checks
 
 Topic: `submission-and-development`.
 
-The upper lane reads and validates submissions. The lower lane checks the vocabulary during development: #21 adds that second kind of check, not a new public submission stage.
+The submission path reads crate files and metadata. The development path checks shared terms and rules. Slide 4 introduces the vocabulary as their shared dictionary. #21 adds this second check during development; it is not a public submission step.
 
-## 4. Python and the vocabulary need the same term names
+## 4. A shared term needs a Python name
 
 Topic: `term-declarations`.
 
-The vocabulary already contained these terms; the Python declaration list was incomplete. A lookup could warn even when it formed the right identifier. The regression exercises the real file-list parser without inferring a unit.
+Point to the term in the dictionary first, then its Python declaration. #18 adds the missing named declaration, not a new scientific concept. A lookup could warn before. The regression exercises the real file-list parser without inferring a unit.
 
 ## 5. A study date stays a date inside Python
 
@@ -34,41 +34,41 @@ Topic: `study-dates`.
 
 In Python, publication date becomes a calendar date. JSON-mode output still writes an ISO string. Use the leap-day example to explain calendar validity; callers expecting Python strings must adapt.
 
-## 6. A short summary can sit beside the full protocol
+## 6. A short summary introduces the protocol
 
 Topic: `protocol-summary`.
 
 The optional abstract gives a short introduction alongside the required name and full description. It maps to schema:abstract; it does not replace the description.
 
-## 7. The same text can be a link or a literal
+## 7. A context explains how to read a field
 
 Topic: `reference-meaning`.
 
-Now change to a custom string-valued author example. Its context determines whether the string links to Alice or stays literal text. Standalone examples under examples/ reproduce that distinction; no production study failure is claimed.
+Start with an explicit `@id` object: it links the study to Alice. Then use a custom string-valued example. The context maps `author` to its shared term and `@type: @id` makes the string a link; omit that setting and the same string is literal text. The retained [standalone examples](../examples/README.md) reproduce this distinction. This is an illustrative semantic example, not a claimed production failure. [JSON-LD context](https://www.w3.org/TR/json-ld11/#the-context) · [type coercion](https://www.w3.org/TR/json-ld11/#type-coercion).
 
-## 8. Rebuilding metadata should keep the link
+## 8. Rebuilding a context must keep its meaning
 
 Topic: `context-preservation`.
 
-Rebuilding a supported context must preserve reference coercion and use the serialized field name. Conflicts should be reported instead of silently changing meaning; this is progress toward read/write preservation, not a universal lossless round trip.
+If context generation drops `@type: @id`, the author string changes meaning. #20 preserves supported settings, uses the serialized field name, and reports conflicts. It remains in review. The detailed scope is in [PR background](pr-details.md).
 
-## 9. The vocabulary itself needs checks
+## 9. The shared vocabulary also needs checks
 
 Topic: `vocabulary-checks`.
 
-Explain the three questions before tool names: can the vocabulary be read, does it use the supported rule format, and can its rules and named groups be satisfied? Only local rules and explicit external declarations are in scope.
+Ask whether the definitions can be read, whether the rules use the supported form, whether they are consistent, and whether each named group could have members. #21 checks local BIA rules plus explicit external declarations. Technical tool scope is on backup page 18.
 
 ## 10. Two rules can make a group impossible
 
 Topic: `impossible-category`.
 
-If every red item must also be blue, but no item can have both labels, red has no possible members. The overall rules can still be consistent with an empty red group; that is why checking named groups matters.
+Follow the arrows: a hypothetical red item must also be blue, retaining both labels, but the second rule bars the overlap. Thus no red item is possible. The overall rules can still be consistent if red is empty; checking named-group satisfiability catches the problem. This is a synthetic checker case, not a discovered data defect.
 
-## 11. An unfinished check must not look successful
+## 11. Incomplete is not passed
 
 Topic: `checker-outcomes`.
 
-A completed pass, a discovered problem and a tool failure are different outcomes. Timeout, nonzero exit or absent required reports must fail; available diagnostics depend on where execution stopped.
+A pass means all required checks completed and found no problem. A definition or rule problem and an incomplete tool run are distinct failures. Timeout, nonzero exit or an absent required report must fail. Available diagnostics depend on where execution stopped.
 
 ## 12. What is in place, and what remains open
 
@@ -88,7 +88,7 @@ Topic: `voxel-regression`.
 
 The final #18 diff adds 17 declarations: two classes and 15 properties. The parser regression reads 1.25e-7, 2.50e-7 and 3.75e-7 from the first synthetic TSV row, with rtol=1e-12 and atol=0, and checks unchanged TSV bytes. It tests reading, not a complete read/write cycle.
 
-## 15. Vocabulary corrections from the related review
+## 15. Corrections from the related vocabulary review
 
 Topic: `related-vocabulary-review`.
 
@@ -106,7 +106,7 @@ Topic: `website-value-kind`.
 
 A datatype property needs a datatype range. The range of literal-valued bia:website becomes xsd:string. Existing models still govern URL syntax; no new runtime URL validation is introduced.
 
-## 18. What the ontology checker checks and records
+## 18. What the development checker covers
 
 Topic: `checker-scope`.
 

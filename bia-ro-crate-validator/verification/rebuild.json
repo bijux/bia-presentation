@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-11-10T01:19:23.698623+00:00",
+  "checked_at_utc": "2026-11-10T07:00:51.978165+00:00",
   "method": "Fresh Git-index export without .git or prior ignored caches; existing-PDF verification, independent rebuild, then verification and comparison.",
   "input_hashes_equal": true,
   "source_export_revision_is_null": true,
@@ -7,9 +7,9 @@
   "raster_comparison_resolution": "1000 pixels on longest page side; Poppler PNG output compared byte-for-byte",
   "all_rendered_pages_equal": true,
   "extracted_text_equal": true,
-  "delivered_pdf_sha256": "9cd553428bd2c430349b0baca2b0e990f4dd3707db774311c8ab70cbba4b7ee1",
-  "rebuilt_pdf_sha256": "0d303bcb11fb4d8bdd764f96171b73bab9f35de0314a48aeef02571f2b225583",
-  "build_support_sha256": "ca5466f4b509ac922f879514b1ea9be4f63dcea9eda01b60d3ae79e6cb8f2be0",
+  "delivered_pdf_sha256": "83e6ec98265b87e64a1fa6ca08d6f11cc97a174e44067ded7895edfbc09e64fb",
+  "rebuilt_pdf_sha256": "d29270be7ced7e4fb2a0e799ef65cdedb9226e4922f5e0490a01f80039454253",
+  "build_support_sha256": "d855c5b3c84a1da7286614cc2df51ba91395b1ef3275b9f4633e35428ea31d56",
   "same_installed_toolchain": true,
   "scope": "Source-package portability on this machine and same-toolchain rendered equivalence; not cross-platform reproducibility or application validation."
 }

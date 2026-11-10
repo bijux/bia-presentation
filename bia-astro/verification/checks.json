@@ -1,9 +1,9 @@
 {
-  "checked_at_utc": "2026-11-10T01:20:01.935702+00:00",
+  "checked_at_utc": "2026-11-10T07:01:22.396657+00:00",
   "pdf": "bia-astro.pdf",
-  "sha256": "1c3922be227cedeb57d8f1506bc56db8c12dea2b71d4792c4c79c64c2f3d6769",
-  "build_receipt_sha256": "826671ab00a596c00997fd2e0f5d13234db1e8628c7f92a1cf4502a8a0a41683",
-  "slide_map_sha256": "673a5e879b549a8b4a350a2759b39d2e5197c52e14e48216067a1ba1d3a93d55",
+  "sha256": "8ce3772a3641de9a6918fa0daa3855912b54f31335560fd71f8e786137765c2e",
+  "build_receipt_sha256": "8121786c1e5234e2d72a130c739bf7403cfab12633a8e424ea046096a6846143",
+  "slide_map_sha256": "de51df2d4b4eb95b7cfebdb43abacd49a535c409927079efa2effcd4fd53896f",
   "source_and_output_match_successful_build": true,
   "included_local_inputs_checked": 23,
   "slides": [
@@ -18,14 +18,14 @@
       "page": 2,
       "id": "user-tasks",
       "role": "main",
-      "title": "Three tasks connect these changes",
+      "title": "Three tasks for a visitor",
       "prs": []
     },
     {
       "page": 3,
       "id": "file-access",
       "role": "main",
-      "title": "Reach the files from the study page",
+      "title": "One file action, two destinations",
       "prs": [
         187
       ]
@@ -34,7 +34,7 @@
       "page": 4,
       "id": "dataset-groups",
       "role": "main",
-      "title": "Dataset structure is visible at a glance",
+      "title": "Dataset heading and grouped records",
       "prs": [
         196
       ]
@@ -43,7 +43,7 @@
       "page": 5,
       "id": "available-metadata",
       "role": "main",
-      "title": "Missing taxonomy need not hide other fields",
+      "title": "Show each field that is available",
       "prs": [
         207
       ]
@@ -52,7 +52,7 @@
       "page": 6,
       "id": "dimension-and-term-display",
       "role": "main",
-      "title": "Make sizes and term links easier to interpret",
+      "title": "Physical size and terminology",
       "prs": [
         191,
         192
@@ -62,7 +62,7 @@
       "page": 7,
       "id": "selected-search-options",
       "role": "main",
-      "title": "Search selections stay visible as filters change",
+      "title": "A chosen filter stays selected",
       "prs": [
         197
       ]
@@ -80,7 +80,7 @@
       "page": 9,
       "id": "contact-and-news",
       "role": "main",
-      "title": "Contact and update links are easier to recognise",
+      "title": "Contact links name their destinations",
       "prs": [
         186,
         190,
@@ -92,7 +92,7 @@
       "page": 10,
       "id": "browser-setup",
       "role": "main",
-      "title": "Page setup handles three problem cases",
+      "title": "Three causes, three focused repairs",
       "prs": [
         205,
         206,
@@ -103,7 +103,7 @@
       "page": 11,
       "id": "document-ownership",
       "role": "main",
-      "title": "Shared layouts have clear responsibilities",
+      "title": "Shared layout document boundaries",
       "prs": [
         210
       ]
@@ -112,7 +112,7 @@
       "page": 12,
       "id": "summary",
       "role": "main",
-      "title": "Summary",
+      "title": "What changed",
       "prs": []
     },
     {
@@ -126,7 +126,7 @@
       "page": 14,
       "id": "pr-index",
       "role": "appendix",
-      "title": "Where each merged PR appears",
+      "title": "All 23 merged PRs",
       "prs": [
         186,
         187,
@@ -157,7 +157,7 @@
       "page": 15,
       "id": "access-conditions",
       "role": "appendix",
-      "title": "Conditions behind the visible actions",
+      "title": "Conditions behind three actions",
       "prs": [
         187,
         188,
@@ -168,7 +168,7 @@
       "page": 16,
       "id": "grouping-review",
       "role": "appendix",
-      "title": "Grouping retained the repeated content",
+      "title": "The final grouping keeps repeated text",
       "prs": [
         196
       ]
@@ -177,7 +177,7 @@
       "page": 17,
       "id": "metadata-rules",
       "role": "appendix",
-      "title": "Three narrow rendering rules",
+      "title": "Three distinct display rules",
       "prs": [
         191,
         192,
@@ -188,7 +188,7 @@
       "page": 18,
       "id": "numeric-ranges",
       "role": "appendix",
-      "title": "Selected numeric facets and signed ranges",
+      "title": "Selection and signed numeric ranges",
       "prs": [
         197
       ]
@@ -197,7 +197,7 @@
       "page": 19,
       "id": "contact-scope",
       "role": "appendix",
-      "title": "Small changes with different scopes",
+      "title": "Three changes, three scopes",
       "prs": [
         186,
         190,
@@ -209,7 +209,7 @@
       "page": 20,
       "id": "setup-mechanisms",
       "role": "appendix",
-      "title": "Three distinct repair mechanisms",
+      "title": "Each browser repair has a separate cause",
       "prs": [
         205,
         206,
@@ -220,7 +220,7 @@
       "page": 21,
       "id": "template-boundaries",
       "role": "appendix",
-      "title": "Which templates were repaired",
+      "title": "Template repairs by source boundary",
       "prs": [
         200,
         201,
@@ -234,7 +234,7 @@
       "page": 22,
       "id": "active-source-rules",
       "role": "appendix",
-      "title": "Keep active source and style rules",
+      "title": "Remove only unused source and styles",
       "prs": [
         212,
         213
@@ -272,11 +272,9 @@
   "retained_screenshot_hashes_verified": true,
   "pages": 22,
   "fonts": [
-    "OZGNIW+SourceSansPro-Regular-Identity-H",
-    "FFVNLA+FiraSans-Regular-Identity-H",
-    "TJHBCL+SourceSansPro-Semibold-Identity-H",
-    "JTNGHJ+FiraMono-Regular-Identity-H",
-    "CXBLTT+CMSY10"
+    "JRNKLE+SourceSansPro-Regular-Identity-H",
+    "LPRUJA+FiraSans-Regular-Identity-H",
+    "OOGJJO+FiraMono-Regular-Identity-H"
   ],
   "all_text_within_page": true,
   "all_fonts_embedded_with_unicode_mappings": true,

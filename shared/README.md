@@ -5,7 +5,7 @@ Two short team talks, with reference pages for the full contribution record:
 - [BIA-astro](../bia-astro.pdf): 12 main slides, a divider and nine reference pages; 23 merged PRs.
 - [BIA RO-Crate validator](../bia-ro-crate-validator.pdf): 12 main slides, a divider and eight reference pages; three original merged contributions and context PR #20 awaiting approval. Related PR #22 is credited to François Sherwood.
 
-[Browse Astro](../bia-astro/README.md) · [Browse the validator](../bia-ro-crate-validator/README.md) · [Presentation guide](presentation-guide.md)
+[Browse Astro](../bia-astro/README.md) · [Browse the validator](../bia-ro-crate-validator/README.md) · [Presentation guide](presentation-guide.md) · [Rehearsal plan](presenter-plan.md)
 
 ## Find and edit the material
 
@@ -33,7 +33,7 @@ python3 shared/verify.py --history
 
 The decks build concurrently with separate outputs. To build one, replace `all` with its directory name. Requirements: Python 3.10+, XeLaTeX, latexmk, Beamer, fontspec, TikZ, tcolorbox, fancyvrb, booktabs and Poppler (`pdfinfo`, `pdftotext`, `pdffonts`). Font installation is unnecessary. Compilation uses local assets without fetching website content.
 
-A successful build records included local source, images, bundled fonts and the output hash in `verification/build-receipt.json`. Verification rejects a changed included input or PDF. A failed build leaves the last successful PDF and receipt in place. Input hashes identify an edited tree more precisely than its last Git commit. Source-only exports do not inherit an enclosing checkout’s revision. System TeX packages are identified by tool versions, not a hermetic toolchain lock.
+A successful build records included local source, images, bundled fonts and the output hash in `verification/build-receipt.json`. Used historical files are included too; reusable input under ignored `artifacts/` is rejected because it would be absent from a clean source export. The generated entry point for an individual PR preview is the explicit exception. Verification rejects a changed included input or PDF. A failed build leaves the last successful PDF and receipt in place. Input hashes identify an edited tree more precisely than its last Git commit. Source-only exports do not inherit an enclosing checkout’s revision. System TeX packages are identified by tool versions, not a hermetic toolchain lock.
 
 Normal verification works in a source export without Git or previous build logs:
 

@@ -13,13 +13,13 @@
     {
       "id": "user-tasks",
       "role": "main",
-      "title": "Three tasks connect these changes",
+      "title": "Three tasks for a visitor",
       "prs": []
     },
     {
       "id": "file-access",
       "role": "main",
-      "title": "Reach the files from the study page",
+      "title": "One file action, two destinations",
       "prs": [
         187
       ]
@@ -27,7 +27,7 @@
     {
       "id": "dataset-groups",
       "role": "main",
-      "title": "Dataset structure is visible at a glance",
+      "title": "Dataset heading and grouped records",
       "prs": [
         196
       ]
@@ -35,7 +35,7 @@
     {
       "id": "available-metadata",
       "role": "main",
-      "title": "Missing taxonomy need not hide other fields",
+      "title": "Show each field that is available",
       "prs": [
         207
       ]
@@ -43,7 +43,7 @@
     {
       "id": "dimension-and-term-display",
       "role": "main",
-      "title": "Make sizes and term links easier to interpret",
+      "title": "Physical size and terminology",
       "prs": [
         191,
         192
@@ -52,7 +52,7 @@
     {
       "id": "selected-search-options",
       "role": "main",
-      "title": "Search selections stay visible as filters change",
+      "title": "A chosen filter stays selected",
       "prs": [
         197
       ]
@@ -68,7 +68,7 @@
     {
       "id": "contact-and-news",
       "role": "main",
-      "title": "Contact and update links are easier to recognise",
+      "title": "Contact links name their destinations",
       "prs": [
         186,
         190,
@@ -79,7 +79,7 @@
     {
       "id": "browser-setup",
       "role": "main",
-      "title": "Page setup handles three problem cases",
+      "title": "Three causes, three focused repairs",
       "prs": [
         205,
         206,
@@ -89,7 +89,7 @@
     {
       "id": "document-ownership",
       "role": "main",
-      "title": "Shared layouts have clear responsibilities",
+      "title": "Shared layout document boundaries",
       "prs": [
         210
       ]
@@ -97,7 +97,7 @@
     {
       "id": "summary",
       "role": "main",
-      "title": "Summary",
+      "title": "What changed",
       "prs": []
     },
     {
@@ -109,7 +109,7 @@
     {
       "id": "pr-index",
       "role": "appendix",
-      "title": "Where each merged PR appears",
+      "title": "All 23 merged PRs",
       "prs": [
         186,
         187,
@@ -139,7 +139,7 @@
     {
       "id": "access-conditions",
       "role": "appendix",
-      "title": "Conditions behind the visible actions",
+      "title": "Conditions behind three actions",
       "prs": [
         187,
         188,
@@ -149,7 +149,7 @@
     {
       "id": "grouping-review",
       "role": "appendix",
-      "title": "Grouping retained the repeated content",
+      "title": "The final grouping keeps repeated text",
       "prs": [
         196
       ]
@@ -157,7 +157,7 @@
     {
       "id": "metadata-rules",
       "role": "appendix",
-      "title": "Three narrow rendering rules",
+      "title": "Three distinct display rules",
       "prs": [
         191,
         192,
@@ -167,7 +167,7 @@
     {
       "id": "numeric-ranges",
       "role": "appendix",
-      "title": "Selected numeric facets and signed ranges",
+      "title": "Selection and signed numeric ranges",
       "prs": [
         197
       ]
@@ -175,7 +175,7 @@
     {
       "id": "contact-scope",
       "role": "appendix",
-      "title": "Small changes with different scopes",
+      "title": "Three changes, three scopes",
       "prs": [
         186,
         190,
@@ -186,7 +186,7 @@
     {
       "id": "setup-mechanisms",
       "role": "appendix",
-      "title": "Three distinct repair mechanisms",
+      "title": "Each browser repair has a separate cause",
       "prs": [
         205,
         206,
@@ -196,7 +196,7 @@
     {
       "id": "template-boundaries",
       "role": "appendix",
-      "title": "Which templates were repaired",
+      "title": "Template repairs by source boundary",
       "prs": [
         200,
         201,
@@ -209,7 +209,7 @@
     {
       "id": "active-source-rules",
       "role": "appendix",
-      "title": "Keep active source and style rules",
+      "title": "Remove only unused source and styles",
       "prs": [
         212,
         213

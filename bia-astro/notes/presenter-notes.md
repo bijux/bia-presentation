@@ -1,137 +1,135 @@
 # BIA-astro: speaking prompts
 
-The first 12 pages are the main talk. Pause after the summary; reference pages are for questions. Page numbers here are physical PDF pages, not appendix counters.
-
-[Detailed PR background](pr-details.md) retains longer source and review explanations. The presentation is a dated source snapshot, not a live application audit.
+The first 12 PDF pages are the main talk. Stop there for discussion; pages 13–22 are the evidence appendix. Page numbers below are physical PDF pages. [Detailed PR background](pr-details.md) holds source and review specifics. This is a dated source snapshot, not a live application audit.
 
 ## 1. BIA website changes
 
 Topic: `introduction`.
 
-Present selected examples from 23 merged PRs. The reference pages and retained source record account for every contribution without making the talk a chronological list.
+Frame the work through a visitor's experience: reaching study files, reading available metadata and using page controls. The talk selects examples from 23 merged PRs; all 23 appear in the reference record.
 
-## 2. Three tasks connect these changes
+## 2. Three tasks for a visitor
 
 Topic: `user-tasks`.
 
-Use three user tasks to connect the work: reach files, understand metadata and use controls. Source repairs support these tasks; they are not a measured performance claim.
+The categories organise the presentation. Template and page-setup fixes support the visible tasks; no performance improvement has been measured here.
 
-## 3. Reach the files from the study page
+## 3. One file action, two destinations
 
 Topic: `file-access`.
 
-These historical images show two supported cases, not before and after. With both embedded table and tree, Browse all files jumps within the page; otherwise Browse HTTP opens the directory. Globus remains available.
+The images show two supported study-page cases, not before and after. When both embedded file table and tree exist, Browse all files jumps within the page. Otherwise Browse HTTP opens the directory. Globus remains available.
 
-## 4. Dataset structure is visible at a glance
+## 4. Dataset heading and grouped records
 
 Topic: `dataset-groups`.
 
-The dataset heading and expandable record groups make repeated structures easier to follow. This picture is a later local illustration, not a certified capture of the exact merge build. Repetition markers and zero counts survive in the final patch.
+The enlarged crop shows a dataset heading and expandable groups. It is a later local illustration, not a certified capture of the exact merge build. The final reviewed patch preserved repetition markers such as “as above” and zero counts; page 16 shows the intermediate review issue.
 
-## 5. Missing taxonomy need not hide other fields
+## 5. Show each field that is available
 
 Topic: `available-metadata`.
 
-A missing organism classification should not hide an available description or imaging method. Treat the diagram as an isolated rendering rule, not a newly populated or complete submission.
+A missing organism classification does not hide a supplied description or imaging method. The diagram shows an isolated rendering rule, not a newly populated submission.
 
-## 6. Make sizes and term links easier to interpret
+## 6. Physical size and terminology
 
 Topic: `dimension-and-term-display`.
 
-Physical dimensions use two significant digits without changing source values, units or axis order. Recognized FBBI identifiers open an OLS search; that is lookup, not scientific validation.
+Physical dimensions use two significant digits without changing source values, units or axis order. Recognised FBBI imaging-method identifiers become links to the Ontology Lookup Service (OLS). Say “term search” in the main explanation; the service name is useful if someone asks where the link goes. A lookup does not establish scientific validity.
 
-## 7. Search selections stay visible as filters change
+## 7. A chosen filter stays selected
 
 Topic: `selected-search-options`.
 
-The chosen numeric option remains selected when another filter changes and a successful response omits its bucket. The screenshots use saved API responses; unknown counts must not become invented zeros.
+When another filter changes and a successful response omits the chosen option, its checkbox remains checked. The before/after crops come from a browser review using saved API responses. The absent bucket count remains unknown.
 
 ## 8. Keyboard navigation follows one clear action
 
 Topic: `model-keyboard-navigation`.
 
-The supplied comparison shows nested link/button navigation replaced by one styled anchor. Label and destination remain. Describe the recorded browser cases, not every assistive technology or browser.
+The supplied screenshot records this comparison: a nested link and button produced two recorded Tab stops, while one styled anchor produced one. Label and destination remain. The recorded cases do not cover every browser or assistive technology.
 
-## 9. Contact and update links are easier to recognise
+## 9. Contact links name their destinations
 
 Topic: `contact-and-news`.
 
-#190 replaces the earlier compact icon row with labelled contact links. Separately, news sorts by editorial date and one mailing-list button inherits its square style. Keep these scopes distinct.
+The retained #190 capture shows the later labelled contact row. #186's icon row came earlier. Separately, #189 sorts news by editorial date, and #198 changes one mailing-list button style. Keep these scopes distinct.
 
-## 10. Page setup handles three problem cases
+## 10. Three causes, three focused repairs
 
 Topic: `browser-setup`.
 
-Three separate causes: absent optional controls, an existing table instance outside the switch handler’s scope, and scripts loaded in the wrong order. The fixes preserve intended setup while addressing each failure path.
+#205 guards optional controls that may be absent. #206 shares an existing Volume EM DataTable with its view-switch handler. #209 orders dependencies so jQuery loads before DataTables and setup.
 
-## 11. Shared layouts have clear responsibilities
+## 11. Shared layout document boundaries
 
 Topic: `document-ownership`.
 
-In this BaseLayout example, stylesheet links and the footer import link belong in the head. Masthead, page content, BIA footer, named injection target and execution script belong in the body. Eight retained comparisons support checked appearance and links, not site-wide equivalence.
+The structural diagram uses BaseLayout as the example. Stylesheet links and the footer import descriptor live in the head. The descriptor names a body target after the BIA footer. The executing bottom-bar script follows that target in the body. The archived diff covers four layouts. Eight retained comparisons support checked appearance and links only, not site-wide equivalence.
 
-## 12. Summary
+## 12. What changed
 
 Topic: `summary`.
 
-Stop the main talk here. The reference pages retain precise conditions, source boundaries and all 23 PRs; no new live-site or performance guarantee is being made.
+End the main talk here. The appendix maps the exact conditions, source boundaries and all 23 merged PRs. Do not imply live-site verification or measured performance gains.
 
 ## 13. Evidence appendix
 
 Topic: `reference-divider`.
 
-Use supporting detail only when it answers a question. Original screenshots, reviewed patches, heads and merge commits remain under pull-requests/.
+The remaining pages are available for questions. Original screenshots, reviewed patches, heads and merge commits are retained under `pull-requests/`.
 
-## 14. Where each merged PR appears
+## 14. All 23 merged PRs
 
 Topic: `pr-index`.
 
-This index accounts for all 23 merged PRs. Individual historical walkthroughs remain available through shared/preview.py; they are not extra active talk pages.
+This index accounts for every contribution. The README maps each PR to physical PDF pages, while `pull-requests/inventory.json` links to the retained source record.
 
-## 15. Conditions behind the visible actions
+## 15. Conditions behind three actions
 
 Topic: `access-conditions`.
 
-#187 needs both embedded views before using the in-page action. #188 removes the persistent pressed appearance while keeping a focus outline. #211 changes the nested model control to one anchor. These are distinct surfaces.
+#187 needs both embedded views for its in-page action. #188 removes persistent pressed appearance while keeping focus visible. #211 replaces a nested model control with one anchor.
 
-## 16. Grouping retained the repeated content
+## 16. The final grouping keeps repeated text
 
 Topic: `grouping-review`.
 
-The intermediate #196 proposal lost “as above”; final review restored it and preserved zero counts. Label the intermediate screenshot plainly so it cannot be mistaken for the delivered result.
+The first screenshot is a baseline review attachment. The second is an intermediate proposal that omitted “as above”. The final patch restored that marker and preserved zero counts. Neither picture is a final merge-build screenshot.
 
-## 17. Three narrow rendering rules
+## 17. Three distinct display rules
 
 Topic: `metadata-rules`.
 
-#191 formats physical dimensions only, not pixel counts. #192 handles recognized, unknown and absent terms separately. #207 allows independently available fields and valid neighbouring records to remain visible.
+#191 formats physical dimensions, not pixel counts. #192 handles recognised, unknown and absent terms separately. #207 lets independently available fields and valid neighbouring AI dataset records remain visible.
 
-## 18. Selected numeric facets and signed ranges
+## 18. Selection and signed numeric ranges
 
 Topic: `numeric-ranges`.
 
-#197 retains selected successful form controls even when their buckets disappear. Signed exponent ranges such as 1e-7 - 2e-7 need complete numeric tokens; legacy equality and URL forms remain supported. No backend search change is claimed.
+#197 retains chosen options even if their buckets disappear from a successful response. Signed exponents such as `1e-7 - 2e-7` remain complete numeric tokens. Existing equality and URL forms continue to work. No backend search change is claimed.
 
-## 19. Small changes with different scopes
+## 19. Three changes, three scopes
 
 Topic: `contact-scope`.
 
-Final contact order is Email us, LinkedIn, Bluesky, GitHub. News date ties use entry ID. #198’s final diff changes one mailing-list button, not a site-wide button redesign.
+Final contact order is Email us, LinkedIn, Bluesky, GitHub. #189 uses entry ID to break editorial-date ties. #198 changes one homepage button, not every button.
 
-## 20. Three distinct repair mechanisms
+## 20. Each browser repair has a separate cause
 
 Topic: `setup-mechanisms`.
 
-#205 guards optional table and copy controls. #206 shares the existing Volume EM DataTable with its view-switch handler. #209 uses ordered deferred classic scripts in three layouts and the Volume EM route, retaining dependency URLs and versions.
+#205 guards an optional table and copy button. #206 shares the existing Volume EM table instance. #209 uses ordered deferred classic scripts in three layouts and the Volume EM route, preserving dependency URLs and versions.
 
-## 21. Which templates were repaired
+## 21. Template repairs by source boundary
 
 Topic: `template-boundaries`.
 
-#200–204 fix frontmatter, component, layout and gallery markup boundaries across named routes. #210 repairs shared document ownership. Its eight retained comparisons apply to that PR only.
+#200–204 address frontmatter, component, layout and gallery markup boundaries across named routes. #210 repairs shared document ownership. Its eight retained comparisons apply to #210 only.
 
-## 22. Keep active source and style rules
+## 22. Remove only unused source and styles
 
 Topic: `active-source-rules`.
 
-#212 removes unused bindings/helpers in seven files while keeping live initialization and callback positions. #213 removes unused selectors in eight files while preserving active dynamic, child and grouped rules. Neither establishes a measured speedup.
+#212 removes unused bindings and helpers in seven files while retaining live calls and callback positions. #213 removes unused selectors in eight files while preserving active child, dynamic and grouped rules. Neither PR establishes a measured speedup.

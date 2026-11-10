@@ -7,13 +7,16 @@
 
 \begin{frame}[plain]\SlideMeta{voxel-regression}{Backup · pr 18}{What the voxel regression actually proves}{Merged}{\prlink{18}}
 \begin{canvas}
-\Card{12}{30}{136}{12}{Mint}{\textbf{17 declarations:} 2 classes and 15 properties. Namespace names are compared with vocabulary terms.}
-\Card{12}{46}{66}{25}{Paper}{\textbf{Real parser path}\\Match voxel column to property; parse fractional numbers, including \texttt{1.25e-7}.}
-\Card{82}{46}{66}{25}{Paper}{\textbf{Regression boundary}\\Comparison uses \texttt{rtol=1e-12}, \texttt{atol=0}; source TSV bytes stay unchanged.}
+\Body{12}{30}{136}{\textbf{17 declarations:} 2 classes and 15 properties. Namespace names are compared with vocabulary terms.}
+\Rule{12}{43}{136}
+\Label{12}{48}{64}{REAL PARSER PATH}
+\Body{12}{55}{64}{Match voxel column to property; parse fractional numbers, including \texttt{1.25e-7}.}
+\Label{82}{48}{66}{REGRESSION BOUNDARY}
+\Body{82}{55}{66}{Compare with \texttt{rtol=1e-12}, \texttt{atol=0}; source TSV bytes stay unchanged.}
 \Small{12}{74}{136}{This proves a reading path, not a complete writing round trip.}
 \end{canvas}\end{frame}
 
-\begin{frame}[plain]\SlideMeta{related-vocabulary-review}{Backup · related review}{Vocabulary corrections from the related review}{François Sherwood · merged}{\prlink{22} · prompted by \prlink{18} review}
+\begin{frame}[plain]\SlideMeta{related-vocabulary-review}{Backup · related review}{Corrections from the related vocabulary review}{François Sherwood · merged}{\prlink{22} · prompted by \prlink{18} review}
 \begin{canvas}
 \Label{12}{29}{136}{FRANÇOIS SHERWOOD · RELATED IMPLEMENTATION IN PR 22}
 \Card{12}{36}{136}{11}{Paper}{\texttt{schema:Organisation} \(\rightarrow\) \texttt{schema:Organization}}
@@ -23,9 +26,13 @@
 
 \begin{frame}[plain]\SlideMeta{caller-compatibility}{Backup · pr 19}{What Python callers need to change}{Merged}{\prlink{19}}
 \begin{canvas}
-\Card{12}{30}{65}{18}{Mint}{\textbf{Model values}\\\texttt{date}: publication required; modification optional.}
-\Card{83}{30}{65}{18}{Paper}{\textbf{JSON mode}\\ISO date strings. Python callers expecting strings must adapt.}
-\Card{12}{52}{136}{18}{Paper}{\textbf{Calendar cases}\\\texttt{2024-02-29} is valid; \texttt{2023-02-29} is not. A nonzero-time timestamp also fails date parsing.}
+\Label{12}{30}{65}{MODEL VALUES}
+\Body{12}{37}{65}{\texttt{date}: publication required; modification optional.}
+\Label{83}{30}{65}{JSON MODE}
+\Body{83}{37}{65}{ISO date strings. Python callers expecting strings must adapt.}
+\Rule{12}{51}{136}
+\Label{12}{55}{136}{CALENDAR CASES}
+\Body{12}{62}{136}{\texttt{2024-02-29} is valid; \texttt{2023-02-29} is not. A nonzero-time timestamp also fails date parsing.}
 \Small{12}{73}{136}{Abstract is optional and maps to \texttt{schema:abstract}; required protocol fields remain.}
 \end{canvas}\end{frame}
 
@@ -36,12 +43,14 @@
 \Small{12}{69}{136}{Existing models govern URL syntax. This vocabulary correction does not add runtime URL validation.}
 \end{canvas}\end{frame}
 
-\begin{frame}[plain]\SlideMeta{checker-scope}{Backup · pr 21}{What the ontology checker checks and records}{Merged · development only}{\prlink{21}}
+\begin{frame}[plain]\SlideMeta{checker-scope}{Backup · pr 21}{What the development checker covers}{Merged · development only}{\prlink{21}}
 \begin{canvas}
-\Card{12}{30}{136}{12}{Mint}{\textbf{Rule checks:} OWL 2 DL profile, consistency, named-class satisfiability.}
-\Card{12}{45}{136}{12}{Paper}{\textbf{Reasoning scope:} local BIA axioms and external declarations; unpinned imports rejected.}
-\Card{12}{60}{136}{12}{Paper}{\textbf{Execution:} pinned tools; JDK 17 in CI. Timeout, nonzero exit or missing reports fail.}
-\Small{12}{74}{136}{Available reports vary by failure point. No full external semantics or scientific guarantee.}
+\Label{12}{31}{64}{RULE CHECKS AND REASONING}
+\Body{12}{39}{64}{OWL 2 DL profile, consistency and named-class satisfiability. Uses local BIA axioms and external declarations; unpinned imports rejected.}
+\Label{83}{31}{65}{EXECUTION}
+\Body{83}{39}{65}{Pinned tools; JDK 17 in CI. Timeout, nonzero exit or missing reports fail.}
+\Rule{12}{68}{136}
+\Small{12}{72}{136}{Available reports vary by failure point. No full external semantics or scientific guarantee.}
 \end{canvas}\end{frame}
 
 \begin{frame}[plain]\SlideMeta{serialized-field-names}{Backup · pr 20}{The context uses the name written into JSON}{Open · approval pending}{\prlink{20}}

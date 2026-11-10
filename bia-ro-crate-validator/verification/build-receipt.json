@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "deck": "bia-ro-crate-validator",
-  "built_at_utc": "2026-11-10T01:17:41.119869+00:00",
-  "source_revision_if_available": "3a38fc04e9c5fa2e12b01af637322570ad3a7bb2",
+  "built_at_utc": "2026-11-10T06:57:58.281654+00:00",
+  "source_revision_if_available": "88a7b1b754d3043321f4a0611473b2afbe353330",
   "identity_basis": "Exact input hashes; Git revision alone does not identify an edited working tree.",
   "source": "bia-ro-crate-validator/source/deck.tex",
   "output": {
     "file": "bia-ro-crate-validator.pdf",
-    "sha256": "9cd553428bd2c430349b0baca2b0e990f4dd3707db774311c8ab70cbba4b7ee1"
+    "sha256": "83e6ec98265b87e64a1fa6ca08d6f11cc97a174e44067ded7895edfbc09e64fb"
   },
   "inputs": {
     "bia-ro-crate-validator/source/deck.tex": "0962c21dcadd5727af862e4097b9a72df54dc5b8e5f6c0a63227dc8accda303c",
     "bia-ro-crate-validator/source/preamble.tex": "326238bdd3c9ca330f42e5d01068feddda7aa568ea9a63f4ca0c6f12587c9a21",
-    "bia-ro-crate-validator/source/reference.tex": "a170a62be763d59cafeda59d94da2103add53d84678152652adfab9adea8c0b6",
-    "bia-ro-crate-validator/source/talk.tex": "334ded79f59f071bea1ae9f85f5a52f215c2fbe794bfeb2d107525187daf71ae",
+    "bia-ro-crate-validator/source/reference.tex": "0d62302c8faae454371d6711bcd323d521ee92cbd578d6052f559ee0b629cb46",
+    "bia-ro-crate-validator/source/talk.tex": "97aeaba664188894f3bef45eb801330c806711b65a30f347c25242abf37fbf0d",
     "shared/fonts/FiraMono-Medium.otf": "1641200aaae01668965ab4b142912320b88408770e987d023646b1ab892c4837",
     "shared/fonts/FiraMono-Regular.otf": "cb911751110c4d93343e426251c865c434253d4703aa10d6030cebaf0e2c61a3",
     "shared/fonts/FiraSans-Regular.otf": "6249d77fa313215cd66a97b942041ddbca73664309ac5e25bd0ab937d727c96e",
@@ -22,7 +22,7 @@
     "shared/fonts/SourceSansPro-Semibold.otf": "aa53ed4fc17334a0c2ee8412c1e4e728bfb732a96b119164f7354343dad8f2f2",
     "shared/fonts/SourceSansPro-SemiboldIt.otf": "cdeddc767fdb11770451c5fac8f98b7d343b7fc9604f9db5034f50f7f437047a",
     "shared/fonts/manifest.json": "5c39a49cd90e1c8ae817050e3e2e161186120d3a75470ce281dc800af4453bfb",
-    "shared/style.tex": "8a000bb8707f6bb22eb8fc38e0e18211647aca97e57b7e0ad4327ed58ee768ff"
+    "shared/style.tex": "63e958b957ed2037ba99cc0a9a9b76079a8528ac33754895b6ee56bf8772f71d"
   },
   "command": [
     "latexmk",
@@ -45,11 +45,11 @@
   "inspection": {
     "pages": 21,
     "fonts": [
-      "OZGNIW+SourceSansPro-Regular-Identity-H",
-      "FFVNLA+FiraSans-Regular-Identity-H",
-      "TJHBCL+FiraMono-Regular-Identity-H",
-      "JTNGHJ+SourceSansPro-Semibold-Identity-H",
-      "CXBLTT+CMSY10"
+      "EUTAPZ+SourceSansPro-Regular-Identity-H",
+      "HVOOZY+FiraSans-Regular-Identity-H",
+      "QHABCW+FiraMono-Regular-Identity-H",
+      "PHVHRO+SourceSansPro-Semibold-Identity-H",
+      "JYKDDE+CMSY10"
     ],
     "all_text_within_page": true,
     "all_fonts_embedded_with_unicode_mappings": true,
