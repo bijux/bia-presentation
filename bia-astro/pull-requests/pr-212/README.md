@@ -6,7 +6,7 @@ Seven files lose unused imports/functions/bindings. Internally used helpers are 
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/212).
 - Status at the presentation review: **merged**.
-- Presentation pages: 26.
+- Current PDF pages: 14, 22.
 - Reviewed source head: `5d1f7c288ace1a8f814872036370522799c27975`.
 - Merge commit: `09749bdc17896c7af4e27016aa4c926b9bf2b4d3`.
 
@@ -14,6 +14,6 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.

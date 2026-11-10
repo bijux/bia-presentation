@@ -1,0 +1,68 @@
+\BeginAppendix
+\begin{frame}[plain,noframenumbering]\SlideMeta{reference-divider}{Appendix}{Questions and supporting detail}{Backup slides}{9 November 2026 snapshot}
+\begin{canvas}
+\Body{12}{35}{130}{The main talk ends here.}
+\Card{12}{51}{136}{19}{Mint}{Eight backup pages cover test scope, compatibility, context handling, checker execution and review status.}
+\end{canvas}\end{frame}
+
+\begin{frame}[plain]\SlideMeta{voxel-regression}{Backup · pr 18}{What the voxel regression actually proves}{Merged}{\prlink{18}}
+\begin{canvas}
+\Card{12}{30}{136}{12}{Mint}{\textbf{17 declarations:} 2 classes and 15 properties. Namespace names are compared with vocabulary terms.}
+\Card{12}{46}{66}{25}{Paper}{\textbf{Real parser path}\\Match voxel column to property; parse fractional numbers, including \texttt{1.25e-7}.}
+\Card{82}{46}{66}{25}{Paper}{\textbf{Regression boundary}\\Comparison uses \texttt{rtol=1e-12}, \texttt{atol=0}; source TSV bytes stay unchanged.}
+\Small{12}{74}{136}{This proves a reading path, not a complete writing round trip.}
+\end{canvas}\end{frame}
+
+\begin{frame}[plain]\SlideMeta{related-vocabulary-review}{Backup · related review}{Vocabulary corrections from the related review}{François Sherwood · merged}{\prlink{22} · prompted by \prlink{18} review}
+\begin{canvas}
+\Label{12}{29}{136}{FRANÇOIS SHERWOOD · RELATED IMPLEMENTATION IN PR 22}
+\Card{12}{36}{136}{11}{Paper}{\texttt{schema:Organisation} \(\rightarrow\) \texttt{schema:Organization}}
+\Card{12}{50}{136}{11}{Paper}{\texttt{owl:subClassOf} \(\rightarrow\) \texttt{rdfs:subClassOf}}
+\Card{12}{64}{136}{13}{Paper}{Corrected CSVW identifier; final file URL term is \texttt{schema:contentUrl}, with \texttt{bia:uri} removed.}
+\end{canvas}\end{frame}
+
+\begin{frame}[plain]\SlideMeta{caller-compatibility}{Backup · pr 19}{What Python callers need to change}{Merged}{\prlink{19}}
+\begin{canvas}
+\Card{12}{30}{65}{18}{Mint}{\textbf{Model values}\\\texttt{date}: publication required; modification optional.}
+\Card{83}{30}{65}{18}{Paper}{\textbf{JSON mode}\\ISO date strings. Python callers expecting strings must adapt.}
+\Card{12}{52}{136}{18}{Paper}{\textbf{Calendar cases}\\\texttt{2024-02-29} is valid; \texttt{2023-02-29} is not. A nonzero-time timestamp also fails date parsing.}
+\Small{12}{73}{136}{Abstract is optional and maps to \texttt{schema:abstract}; required protocol fields remain.}
+\end{canvas}\end{frame}
+
+\begin{frame}[plain]\SlideMeta{website-value-kind}{Backup · pr 21}{Why the website declaration uses text}{Merged · ontology declaration}{\prlink{21}}
+\begin{canvas}
+\Body{12}{30}{136}{A datatype range says what kind of value a property has.}
+\Card{12}{47}{136}{18}{Mint}{\texttt{bia:website} is literal-valued. Its final range is \texttt{xsd:string}, rather than \texttt{schema:URL}.}
+\Small{12}{69}{136}{Existing models govern URL syntax. This vocabulary correction does not add runtime URL validation.}
+\end{canvas}\end{frame}
+
+\begin{frame}[plain]\SlideMeta{checker-scope}{Backup · pr 21}{What the ontology checker checks and records}{Merged · development only}{\prlink{21}}
+\begin{canvas}
+\Card{12}{30}{136}{12}{Mint}{\textbf{Rule checks:} OWL 2 DL profile, consistency, named-class satisfiability.}
+\Card{12}{45}{136}{12}{Paper}{\textbf{Reasoning scope:} local BIA axioms and external declarations; unpinned imports rejected.}
+\Card{12}{60}{136}{12}{Paper}{\textbf{Execution:} pinned tools; JDK 17 in CI. Timeout, nonzero exit or missing reports fail.}
+\Small{12}{74}{136}{Available reports vary by failure point. No full external semantics or scientific guarantee.}
+\end{canvas}\end{frame}
+
+\begin{frame}[plain]\SlideMeta{serialized-field-names}{Backup · pr 20}{The context uses the name written into JSON}{Open · approval pending}{\prlink{20}}
+\begin{canvas}
+\Card{12}{31}{65}{22}{Paper}{\textbf{Python field}\\\texttt{target}}
+\Arrow{79}{42}{83}{42}
+\Card{85}{31}{63}{22}{Mint}{\textbf{Serialized alias}\\\texttt{destination}}
+\Card{12}{59}{136}{17}{Sand}{When aliases are enabled, the context must describe \texttt{destination}. Excluded fields stay out; conflicting definitions are rejected.}
+\end{canvas}\end{frame}
+
+\begin{frame}[plain]\SlideMeta{supported-context-settings}{Backup · pr 20}{Which context settings are preserved}{Open · approval pending}{\prlink{20}}
+\begin{canvas}
+\Card{12}{30}{65}{36}{Mint}{\textbf{Supported definitions}\\Reference coercions, reverse mappings, containers, prefixes and keyword mappings.}
+\Card{83}{30}{65}{36}{Paper}{\textbf{Conflict handling}\\An immutable \texttt{ContextTerm} is replaced with a new definition rather than edited in place.}
+\Small{12}{70}{136}{Plain-string IDs are corrected in the API path. These claims concern supported forms, not every JSON-LD document or custom serializer.}
+\end{canvas}\end{frame}
+
+\begin{frame}[plain]\SlideMeta{review-scope}{Backup · review status}{Review scope, source revisions and status}{Snapshot · 9 Nov 2026}{\prlink{18} · \prlink{19} · \prlink{20} · \prlink{21} · \prlink{22}}
+\begin{canvas}
+\Card{12}{30}{136}{15}{Sand}{\textbf{PR 20: OPEN.} Retained decision: \texttt{CHANGES\_REQUESTED}; revisions await approval. Head: \texttt{2a31e59} (full revision in notes).}
+\Card{12}{49}{65}{23}{Paper}{\textbf{Bijan Mousavi}\\\prlink{18} merged · 23 Oct\\\prlink{19} merged · 22 Oct\\\prlink{21} merged · 5 Nov}
+\Card{83}{49}{65}{23}{Paper}{\textbf{Related contribution}\\François Sherwood\\\prlink{22} merged · ontology review}
+\Small{12}{74}{136}{Expanded declaration work moved to BIOIM-572; existing checks are unchanged.}
+\end{canvas}\end{frame}

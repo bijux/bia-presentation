@@ -6,7 +6,7 @@ GalleryCollection drops an orphan body closer; TomogramCard drops a link closer 
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/203).
 - Status at the presentation review: **merged**.
-- Presentation pages: 23.
+- Current PDF pages: 14, 21.
 - Reviewed source head: `413980913fb66844b6f7a44fb407a28fcd46aa54`.
 - Merge commit: `73db427007716f0a7655c4325354d2133e91425f`.
 
@@ -14,6 +14,6 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.

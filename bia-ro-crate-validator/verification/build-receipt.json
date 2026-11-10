@@ -1,24 +1,19 @@
 {
   "schema_version": 1,
   "deck": "bia-ro-crate-validator",
-  "built_at_utc": "2026-11-10T00:57:51.178942+00:00",
-  "source_revision_if_available": "965cbf8ef0a706caff57f1a090172397bf09036f",
+  "built_at_utc": "2026-11-10T01:17:41.119869+00:00",
+  "source_revision_if_available": "3a38fc04e9c5fa2e12b01af637322570ad3a7bb2",
   "identity_basis": "Exact input hashes; Git revision alone does not identify an edited working tree.",
   "source": "bia-ro-crate-validator/source/deck.tex",
   "output": {
     "file": "bia-ro-crate-validator.pdf",
-    "sha256": "2e36d946cc67c7f3ba9a5abf2c0faa7c09476f2d45eb3c4af9b142530737fe87"
+    "sha256": "9cd553428bd2c430349b0baca2b0e990f4dd3707db774311c8ab70cbba4b7ee1"
   },
   "inputs": {
-    "bia-ro-crate-validator/pull-requests/pr-18/slides.tex": "0b0862644536d262b71922d8bd9941538d49987c9e692927e74ed52188c50bbf",
-    "bia-ro-crate-validator/pull-requests/pr-19/slides.tex": "550629d58a329f8c6884afb6a92ebf994d4b3b5f60e977b1c7a706bff32b96ff",
-    "bia-ro-crate-validator/pull-requests/pr-20/slides.tex": "0c991c5d1f2d1b0e2bedbb672078d7d28ec71901d94a13e3605e9e9c2ef71b49",
-    "bia-ro-crate-validator/pull-requests/pr-21/slides.tex": "f49e53c5626c871981220aa8aa7168b809303ad699739f5baadd4964c260a279",
-    "bia-ro-crate-validator/pull-requests/pr-22/slides.tex": "e4aef0cc1d49c314a10f317bc0d0adf1f7fa77394c15fd40900573df3451bd23",
-    "bia-ro-crate-validator/source/deck.tex": "76bb78f3790e55c935a4d4ab4743bb1d54909d7e28df4b7c9949865eb4a61dac",
-    "bia-ro-crate-validator/source/overview.tex": "1eb1c99d02fd9fa0f78a447acd8b19ebb76916a487c927576cb02f39267f6b32",
-    "bia-ro-crate-validator/source/preamble.tex": "c33eb7c4b388806309b8aff7ee87ff6801c5fea25077da38913e5b740faf32d1",
-    "bia-ro-crate-validator/source/summary.tex": "4306f2aa328a8e7d48dde5470272394d1cf918d007e877a567bf4923dff5adb1",
+    "bia-ro-crate-validator/source/deck.tex": "0962c21dcadd5727af862e4097b9a72df54dc5b8e5f6c0a63227dc8accda303c",
+    "bia-ro-crate-validator/source/preamble.tex": "326238bdd3c9ca330f42e5d01068feddda7aa568ea9a63f4ca0c6f12587c9a21",
+    "bia-ro-crate-validator/source/reference.tex": "a170a62be763d59cafeda59d94da2103add53d84678152652adfab9adea8c0b6",
+    "bia-ro-crate-validator/source/talk.tex": "334ded79f59f071bea1ae9f85f5a52f215c2fbe794bfeb2d107525187daf71ae",
     "shared/fonts/FiraMono-Medium.otf": "1641200aaae01668965ab4b142912320b88408770e987d023646b1ab892c4837",
     "shared/fonts/FiraMono-Regular.otf": "cb911751110c4d93343e426251c865c434253d4703aa10d6030cebaf0e2c61a3",
     "shared/fonts/FiraSans-Regular.otf": "6249d77fa313215cd66a97b942041ddbca73664309ac5e25bd0ab937d727c96e",
@@ -27,7 +22,7 @@
     "shared/fonts/SourceSansPro-Semibold.otf": "aa53ed4fc17334a0c2ee8412c1e4e728bfb732a96b119164f7354343dad8f2f2",
     "shared/fonts/SourceSansPro-SemiboldIt.otf": "cdeddc767fdb11770451c5fac8f98b7d343b7fc9604f9db5034f50f7f437047a",
     "shared/fonts/manifest.json": "5c39a49cd90e1c8ae817050e3e2e161186120d3a75470ce281dc800af4453bfb",
-    "shared/style.tex": "1007368c5c44370c12a47ba4a726ac39b826436e3a7e1967997e46580545fe64"
+    "shared/style.tex": "8a000bb8707f6bb22eb8fc38e0e18211647aca97e57b7e0ad4327ed58ee768ff"
   },
   "command": [
     "latexmk",
@@ -48,13 +43,13 @@
   },
   "layout_warnings": [],
   "inspection": {
-    "pages": 18,
+    "pages": 21,
     "fonts": [
-      "RBXWFI+SourceSansPro-Regular-Identity-H",
-      "QRLQSN+FiraSans-Regular-Identity-H",
-      "VJSNEB+SourceSansPro-Semibold-Identity-H",
-      "FYAVQE+CMSY10",
-      "MLROGV+FiraMono-Regular-Identity-H"
+      "OZGNIW+SourceSansPro-Regular-Identity-H",
+      "FFVNLA+FiraSans-Regular-Identity-H",
+      "TJHBCL+FiraMono-Regular-Identity-H",
+      "JTNGHJ+SourceSansPro-Semibold-Identity-H",
+      "CXBLTT+CMSY10"
     ],
     "all_text_within_page": true,
     "all_fonts_embedded_with_unicode_mappings": true,

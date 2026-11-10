@@ -6,7 +6,7 @@ The DataTable instance was declared inside DOMContentLoaded, while the view-swit
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/206).
 - Status at the presentation review: **merged**.
-- Presentation pages: 17.
+- Current PDF pages: 10, 14, 20.
 - Reviewed source head: `a7188d17d32a8df17d2b9a425eea44951f8550da`.
 - Merge commit: `12d1144c7e6898fe3bac9f1fc0b64ab1fa2cb5f3`.
 
@@ -14,6 +14,6 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.

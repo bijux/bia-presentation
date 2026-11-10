@@ -6,7 +6,7 @@ The final application diff removes one inline border-radius override in News.ast
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/198).
 - Status at the presentation review: **merged**.
-- Presentation pages: 8.
+- Current PDF pages: 9, 14, 19.
 - Reviewed source head: `2654ecb6e35950317e47b136ce943d88591daa86`.
 - Merge commit: `f53280694fb84065e76b1efec090682670c1c9d5`.
 
@@ -14,7 +14,7 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.
 

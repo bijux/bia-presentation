@@ -6,7 +6,7 @@ BaseLayout, EMPIARLayout, MinimalLayout and ProjectsLayout place masthead/footer
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/210).
 - Status at the presentation review: **merged**.
-- Presentation pages: 25.
+- Current PDF pages: 11, 14, 21.
 - Reviewed source head: `09bf74f48a994643f961f25530c81e54aa2de848`.
 - Merge commit: `0c187d4a759f232f67c9766741cffd8cadb6cc6d`.
 
@@ -14,7 +14,7 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.
 

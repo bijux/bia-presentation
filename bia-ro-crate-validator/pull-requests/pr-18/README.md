@@ -6,7 +6,7 @@ The Python term list did not fully declare concepts already present in the vocab
 
 - [Read the PR](https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/18).
 - Status at the presentation review: **merged**.
-- Presentation pages: 4, 5.
+- Current PDF pages: 2, 4, 12, 14, 15, 21.
 - Reviewed source head: `84d60b2fa7be1d3499f9af3dd60896269b32277c`.
 - Merge commit: `89b5b71fa4e821bcdeef55e8469d7aecef3dec44`.
 
@@ -14,6 +14,6 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.

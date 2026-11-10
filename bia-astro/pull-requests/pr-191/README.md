@@ -6,7 +6,7 @@ The physical-size and voxel-size helpers use Number(value).toExponential(1), giv
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/191).
 - Status at the presentation review: **merged**.
-- Presentation pages: 9.
+- Current PDF pages: 6, 14, 17.
 - Reviewed source head: `559fd1e41911de9498cc4fb9a8a8680141f6016d`.
 - Merge commit: `e03b7092efe5ddce45df912f6962feba521c4d38`.
 
@@ -14,7 +14,7 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.
 

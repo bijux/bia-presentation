@@ -1,77 +1,131 @@
-# BIA RO-Crate validator: presenter notes
+# BIA RO-Crate validator: speaking prompts
 
-The main slides are for the whole team. Explain the problem and example first; use the implementation detail below only when it helps answer a question. This is an approximately 12–15 minute walkthrough.
+The first 12 pages are the main talk. Pause after the summary; reference pages are for questions. Page numbers here are physical PDF pages, not appendix counters.
 
-## 1. Introduction
+[Detailed PR background](pr-details.md) retains longer source and review explanations. The presentation is a dated source snapshot, not a live application audit.
 
-The talk covers three merged contributions and a context-only PR still in review. It also credits François Sherwood's related ontology review in #22. These changes concern different boundaries; they are not one replacement validator.
+## 1. BIA metadata and validation
 
-## 2. What a RO-Crate contains
+Topic: `introduction`.
 
-A crate combines data files with descriptions of those files and their relationships. BIA metadata can describe studies, samples and protocols; a tabular file list can record per-image information. The validator reads these pieces together. This introduction deliberately leaves out ontology tooling and Python internals.
+Explain the four separate effects: named terms, model values, context meaning and development checks. Three original contributions are merged; #20 is still open.
 
-## 3. What vocabulary and context mean
+## 2. One study connects its descriptions
 
-A number needs a field meaning: `0.000000125` could mean many things until a column declaration identifies `voxelSizeX`. The vocabulary is the shared dictionary of concepts and relationships. A JSON-LD context connects short JSON keys to identifiers and supplies settings such as whether a value is a reference or literal text. The number is synthetic; no physical unit is inferred.
+Topic: `study-example`.
 
-## 4. PR #18: declarations
+A crate describes files and related records. Follow this illustrative study to Alice, its protocol and an image-list row; the @id object is an explicit reference, not plain text. This excerpt is not a complete crate.
 
-Existing voxel-size and other ontology terms were missing from the Python `DefinedNamespace` declarations. A lookup could still form the URI, but emitted a warning. The final diff adds 17 declarations: two classes and 15 properties. This corrects the declaration gap; it does not create those ontology concepts. The earlier, larger proposal was revised after the separate ontology review in #22.
+## 3. Submission and development are different checks
 
-## 5. PR #18: a real parser regression
+Topic: `submission-and-development`.
 
-The regression adds `voxelSizeX`, `voxelSizeY` and `voxelSizeZ` columns to a copy of the typical crate's TSV and adds their corresponding column definitions to its JSON metadata. The first row uses `1.25e-7`, `2.50e-7` and `3.75e-7`. It checks property-to-column matching, parsed numeric values with relative tolerance `1e-12`, and unchanged input TSV bytes. The test demonstrates the reading path. A complete parse–write loop was suggested in review as a separate, larger work item; do not claim it was delivered here.
+The upper lane reads and validates submissions. The lower lane checks the vocabulary during development: #21 adds that second kind of check, not a new public submission stage.
 
-## 6. Related PR #22: review prompted further corrections
+## 4. Python and the vocabulary need the same term names
 
-The #18 review explicitly says the term checks highlighted a need to review the ontology, and links the follow-up BIOIM-410. François Sherwood authored #22; do not credit its implementation as Bijan's own PR. The final #22 diff corrects `schema:Organisation` to `schema:Organization`, `owl:subClassOf` to `rdfs:subClassOf`, and the CSVW namespace spelling from HTTPS to its HTTP identifier. It also removes unused local properties in favour of established terms and identifier conventions. Its final Python diff adds `schema:contentUrl` and removes `bia:uri`; the earlier `downloadUrl` proposal was changed during review. The slide shows two concise identifier corrections and describes the broader scope briefly. These are verified vocabulary corrections, not proof of a failing normal BIA submission. #18's final declarations were aligned after this accepted work.
+Topic: `term-declarations`.
 
-Sources: [#18 review](https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/18#pullrequestreview-5533874638), [approval linking #22](https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/18#pullrequestreview-5617656221), and [#22](https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/22). Full diffs and review records are retained in `bia-ro-crate-validator/pull-requests/`.
+The vocabulary already contained these terms; the Python declaration list was incomplete. A lookup could warn even when it formed the right identifier. The regression exercises the real file-list parser without inferring a unit.
 
-## 7. PR #19: dates
+## 5. A study date stays a date inside Python
 
-A study publication date becomes a native Python date rather than a string annotation. A modification date is added as optional; publication date remains required. JSON-mode serialization still emits an ISO date string. This gives callers a date type and model-level calendar checking. It does not mean that no prior profile validation checked dates.
+Topic: `study-dates`.
 
-## 8. PR #19: protocol summaries
+In Python, publication date becomes a calendar date. JSON-mode output still writes an ISO string. Use the leap-day example to explain calendar validity; callers expecting Python strings must adapt.
 
-An optional abstract is added to the shared protocol model. Six families inherit it: Protocol, SpecimenImagingPreparationProtocol, ImageAcquisitionProtocol, AnnotationMethod, ImageAnalysisMethod and ImageCorrelationMethod. The plain-language table is an illustrative excerpt, not a full valid crate. Name and description remain required. The final mapping is `http://schema.org/abstract`; the DCMI wording in the earlier proposal is not the accepted mapping.
+## 6. A short summary can sit beside the full protocol
 
-## 9. PR #19: caller compatibility
+Topic: `protocol-summary`.
 
-`2024-02-29` is a real leap day; `2024-02-30` is not. The timestamp example deliberately has a nonzero time. It cannot become a date without losing that information, so model validation rejects it. Do not broaden this to “all timestamps are rejected.” Python callers now handle date objects; JSON writing should use JSON-mode serialization. Existing profile checks still apply.
+The optional abstract gives a short introduction alongside the required name and full description. It maps to schema:abstract; it does not replace the description.
 
-## 10. PR #21: checking the rulebook
+## 7. The same text can be a link or a literal
 
-The new checks validate the vocabulary during development and CI. They do not add another stage to the public submission pipeline. They check RDF structure and literal usage, the OWL 2 DL profile, consistency and whether named classes can have instances. Explain these as checks of the rules themselves before naming the tools.
+Topic: `reference-meaning`.
 
-## 11. PR #21: an impossible group
+Now change to a custom string-valued author example. Its context determines whether the string links to Alice or stays literal text. Standalone examples under examples/ reproduce that distinction; no production study failure is claimed.
 
-The red/blue-label story is a plain-language version of the subclass/disjointness regression: A is a subclass of B, but A and B are disjoint. No A instance can satisfy both requirements. The ontology may remain consistent if A is empty, so checking named-class satisfiability catches something an overall consistency check alone can miss. This is an illustrative test rule, not a discovered contradiction in an actual submitted dataset.
+## 8. Rebuilding metadata should keep the link
 
-## 12. PR #21: failure is not success
+Topic: `context-preservation`.
 
-An unexpected tool download, timeout, nonzero exit or incomplete required success reports must not produce a pass. Captured input and available reports/logs help explain failures. An early failure may not produce every success report. Implementation: checksum-pinned OWLAPI/HermiT tooling with JDK 17 in CI. The reasoner uses BIA's local axioms plus explicit external declarations; it does not import all external ontology semantics. Uncontrolled imports are rejected.
+Rebuilding a supported context must preserve reference coercion and use the serialized field name. Conflicts should be reported instead of silently changing meaning; this is progress toward read/write preservation, not a universal lossless round trip.
 
-## 13. PR #21: the website declaration
+## 9. The vocabulary itself needs checks
 
-The actual ontology correction changes the range of literal-valued `bia:website` from the Schema.org URL class to `xsd:string`. A literal-valued property needs a datatype range. The illustrative web address is written as text. URL syntax remains governed by the existing models; this PR does not add a new runtime URL checker. Do not credit the larger key/declaration changes mentioned in the stale early PR description.
+Topic: `vocabulary-checks`.
 
-## 14. PR #20: preserve a reference
+Explain the three questions before tool names: can the vocabulary be read, does it use the supported rule format, and can its rules and named groups be satisfied? Only local rules and explicit external declarations are in scope.
 
-The same JSON string can have different meanings depending on its context. With `@type: @id`, `urn:person:alice` is a node reference. If that setting is lost while a context is rebuilt, it is interpreted as literal text instead. The example isolates context expansion; it is not a complete BIA submission. It does not claim an observed production failure in a specific study.
+## 10. Two rules can make a group impossible
 
-## 15. PR #20: use the serialized name
+Topic: `impossible-category`.
 
-A Python field called `target` may be written as `destination` through a serialization alias. Context generation must use `destination` when aliases are enabled, otherwise it explains a key the output does not contain. Excluded fields stay out; conflicts raise an error. This is an illustrative focused-test case, not proof that all custom serializers are supported.
+If every red item must also be blue, but no item can have both labels, red has no possible members. The overall rules can still be consistent with an empty red group; that is why checking named groups matters.
 
-## 16. PR #20: preserve supported settings
+## 11. An unfinished check must not look successful
 
-The focused implementation preserves supported reference coercion, reverse direction, containers, prefixes and keyword mappings. Conflicting or unrepresentable definitions raise errors rather than silently discarding settings. `ContextTerm` is immutable: construct a new term rather than mutating it. A complete lossless read–write loop and arbitrary JSON-LD support are not claimed. An inherited custom-prefix/scheme collision found in local review is outside this diff, so do not claim universal context safety.
+Topic: `checker-outcomes`.
 
-## 17. PR #20: the agreed split
+A completed pass, a discovered problem and a tool failure are different outcomes. Timeout, nonzero exit or absent required reports must fail; available diagnostics depend on where execution stopped.
 
-The reviewer asked to separate model-declaration consistency from the more immediately useful context work. The published revision retains context changes, including the plain-string ID correction also proposed in #16. The expanded report API, implementation and tests for model consistency were removed from the net diff and deferred to BIOIM-572. Existing declaration validation is unchanged. #20 remains open at `2a31e59e3e65f861a99f3ce905c866162e081ced`; final approval is still pending. Passing checks do not mean it is merged.
+## 12. What is in place, and what remains open
 
-## 18. Summary
+Topic: `summary`.
 
-Return to the four distinct effects: declared terms, dates and summaries, vocabulary checks, and supported context preservation. Three original contributions are merged; the context work is in review. #22 is related merged work by François, shown because the #18 review prompted it.
+Stop here for the main talk. #18, #19 and #21 are merged; revised #20 awaits approval. Credit François Sherwood for related #22.
+
+## 13. Questions and supporting detail
+
+Topic: `reference-divider`.
+
+Use the following pages only for questions needing more detail. The contribution record and original source diffs are retained beside each PR.
+
+## 14. What the voxel regression actually proves
+
+Topic: `voxel-regression`.
+
+The final #18 diff adds 17 declarations: two classes and 15 properties. The parser regression reads 1.25e-7, 2.50e-7 and 3.75e-7 from the first synthetic TSV row, with rtol=1e-12 and atol=0, and checks unchanged TSV bytes. It tests reading, not a complete read/write cycle.
+
+## 15. Vocabulary corrections from the related review
+
+Topic: `related-vocabulary-review`.
+
+#18 review prompted a broader vocabulary check, implemented by François in #22. Explain Organization, rdfs:subClassOf and the CSVW identifier correction; final code uses schema:contentUrl and removes bia:uri. Do not present these as a demonstrated normal-submission failure.
+
+## 16. What Python callers need to change
+
+Topic: `caller-compatibility`.
+
+Publication date is required; modification date is optional. Native date values differ from their JSON-mode strings. A timestamp with nonzero time cannot become a date without losing information; do not say every timestamp is rejected.
+
+## 17. Why the website declaration uses text
+
+Topic: `website-value-kind`.
+
+A datatype property needs a datatype range. The range of literal-valued bia:website becomes xsd:string. Existing models still govern URL syntax; no new runtime URL validation is introduced.
+
+## 18. What the ontology checker checks and records
+
+Topic: `checker-scope`.
+
+The checks cover RDF structure/literals, OWL 2 DL profile, consistency and named-class satisfiability. Tools are pinned, JDK 17 runs in CI, and unpinned imports are rejected. They do not establish all external semantics or scientific correctness.
+
+## 19. The context uses the name written into JSON
+
+Topic: `serialized-field-names`.
+
+When Python target is serialized as destination, the generated context must explain destination. Excluded fields stay out, and conflicting definitions raise errors. This does not promise support for every custom serializer.
+
+## 20. Which context settings are preserved
+
+Topic: `supported-context-settings`.
+
+Supported forms include reference coercions, reverse mappings, containers, prefixes and keyword mappings. ContextTerm is immutable. The plain-string ID fix overlaps #16; inherited custom-prefix/scheme collisions remain outside this diff.
+
+## 21. Review scope, source revisions and status
+
+Topic: `review-scope`.
+
+The reviewer requested a context-only PR. Expanded declaration consistency, its report API and tests moved out of the net diff to BIOIM-572; existing declaration validation is unchanged. On 10 November, #20 remained OPEN with CHANGES_REQUESTED at 2a31e59e3e65f861a99f3ce905c866162e081ced; approval is pending.

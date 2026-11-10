@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "author": {
+      "@id": "http://schema.org/author",
+      "@type": "@id"
+    },
+    "name": "http://schema.org/name"
+  },
+  "@graph": [
+    {
+      "@id": "urn:study:example",
+      "author": "urn:person:alice"
+    },
+    {
+      "@id": "urn:person:alice",
+      "name": "Alice"
+    }
+  ]
+}

@@ -1,28 +1,28 @@
 # BIA team presentations
 
-A local presentation library for explaining our BIA contributions to the team.
+Two short team talks, with reference pages for the full contribution record:
 
-The two finished PDFs are at the repository root:
+- [BIA-astro](../bia-astro.pdf): 12 main slides, a divider and nine reference pages; 23 merged PRs.
+- [BIA RO-Crate validator](../bia-ro-crate-validator.pdf): 12 main slides, a divider and eight reference pages; three original merged contributions and context PR #20 awaiting approval. Related PR #22 is credited to François Sherwood.
 
-- [BIA-astro](../bia-astro.pdf): 23 merged PRs, in 28 slides.
-- [BIA RO-Crate validator](../bia-ro-crate-validator.pdf): three original merged contributions, context work in review, and the related vocabulary review in #22, in 18 slides.
+[Browse Astro](../bia-astro/README.md) · [Browse the validator](../bia-ro-crate-validator/README.md) · [Presentation guide](presentation-guide.md)
 
-## Find the material
+## Find and edit the material
 
-Each presentation has the same layout:
+Each deck has the same structure:
 
-- `source/` contains the deck's introduction, closing page and ordered list of PR sections.
-- `pull-requests/` contains the inventory and one directory per PR. Each has a short explanation, editable slides, the final reviewed diff and its upstream commit list. Relevant screenshots live beside their PR.
-- `notes/` contains explanations and qualifications for the presenter.
-- `history/` records upstream revisions and retains earlier presentation editions.
-- `verification/` contains source inventories, screenshot provenance and checks of the current PDF.
-- `artifacts/` holds local build products and previews. It is ignored by Git.
+- `source/talk.tex`: the active main talk.
+- `source/reference.tex`: supporting detail and its divider.
+- `source/preamble.tex` and `source/deck.tex`: metadata and assembly.
+- `pull-requests/`: PR inventory, final reviewed diffs, upstream commits and unchanged historical screenshots. The per-PR `slides.tex` files retain the earlier walkthrough for individual previews; editing those does **not** change the active talk.
+- `notes/`: short speaking prompts and detailed PR background.
+- `history/`: original first-addition commits and earlier editions.
+- `verification/`: current PDF receipts, slide maps and recorded evidence.
+- `artifacts/`: ignored local build products, tests and previews.
 
-[Browse BIA-astro](../bia-astro/README.md) or [browse the validator](../bia-ro-crate-validator/README.md).
+Shared typography is in `style.tex`. Regular Fira Sans headings, Source Sans Pro body text and restrained blue/amber panels give the talks a common appearance. Exact font files and their licences are bundled under [fonts/](fonts/README.md).
 
-## Edit and build
-
-Edit the relevant PR's `slides.tex` to change its presentation pages. Change `style.tex` in this directory to adjust both decks together. The type uses regular-weight Fira Sans headings and Source Sans Pro body text, with dark text, clear blue accents and visible panel boundaries.
+## Build and verify
 
 From the repository root:
 
@@ -31,33 +31,29 @@ sh shared/build.sh all
 python3 shared/verify.py --history
 ```
 
-You can also build one deck:
+The decks build concurrently with separate outputs. To build one, replace `all` with its directory name. Requirements: Python 3.10+, XeLaTeX, latexmk, Beamer, fontspec, TikZ, tcolorbox, fancyvrb, booktabs and Poppler (`pdfinfo`, `pdftotext`, `pdffonts`). Font installation is unnecessary. Compilation uses local assets without fetching website content.
+
+A successful build records included local source, images, bundled fonts and the output hash in `verification/build-receipt.json`. Verification rejects a changed included input or PDF. A failed build leaves the last successful PDF and receipt in place. Input hashes identify an edited tree more precisely than its last Git commit. System TeX packages are identified by tool versions, not a hermetic toolchain lock.
+
+Normal verification works in a source export without Git or previous build logs:
 
 ```sh
-sh shared/build.sh bia-astro
-sh shared/build.sh bia-ro-crate-validator
+python3 shared/verify.py
+python3 -m unittest discover -s shared/tests -v
 ```
 
-To preview a single PR without changing the root PDFs:
+`--history` additionally checks the original Git commit ledger. Tests cover stale sources, images, fonts and PDFs, failed builds and publication rollback. Text bounds and font embedding are checked automatically; card overflow, image readability and diagram meaning still require rendered review.
+
+To preview retained walkthrough pages without replacing a root PDF:
 
 ```sh
 python3 shared/preview.py bia-astro 186
 ```
 
-The two builds run independently and keep their logs under their own `artifacts/build/` directories. Compilation uses local files; it does not fetch website assets or change either application repository.
+## History and privacy
 
-Requirements: XeLaTeX, latexmk, Beamer, fontspec, TikZ, tcolorbox, fancyvrb, booktabs, Source Sans Pro, Fira Sans and Fira Mono. Verification also uses Poppler's `pdfinfo`, `pdftotext` and `pdffonts`.
+The 27 original PR additions remain separate commits: 23 Astro, three merged validator contributions and pending validator #20. Their source trailers and first-addition ledger remain intact. Related #22 accompanies #18 rather than being attributed as another original contribution. Setup, build safeguards and presentation revisions have separate commits.
 
-## Understand the history
+Inventories retain 89 unique upstream commits for Astro and 28 for the validator. Intermediate decisions remain evidence, but the talks describe final reviewed scope. Source snapshots are dated; a presentation build does not certify current upstream state or run application tests.
 
-There are 27 primary presentation additions: 23 BIA-astro PRs, three merged validator contributions and validator PR #20 in review. Setup and integration have their own commits. The per-deck history records the local commit that first adds each presentation.
-
-The source inventory covers the PRs presented here: 89 unique upstream commits for BIA-astro and 28 for the validator. Shared commits are recorded once, with all relevant PRs linked. Each primary PR presentation is added in one local commit, using `Upstream-PR` and `Upstream-Head` trailers. The source hashes remain in the per-PR records. Related validator PR #22 accompanies the #18 presentation commit.
-
-PR explanations describe the final reviewed scope. Individual source records retain intermediate decisions, fixes and merges. For example, #20's earlier model-consistency work was removed from its final diff, and #198's final change affects one mailing-list button. Those distinctions remain in the notes and PR descriptions.
-
-The related validator PR #22 is credited to François Sherwood. PR #20 remains marked as in review at the captured source head.
-
-## Local privacy
-
-This repository is on `main`, with no remote configured. Git's default push action is disabled locally. No GitHub repository has been created and nothing has been pushed.
+This library is published only to the private `bijux/bijan-presentation` repository. Keep it private: screenshots and review records are retained for team use. Git's default push action is disabled locally; authorized publication names the destination and branch explicitly. The visible root contains only the two deck directories, `shared/` and the two PDFs.

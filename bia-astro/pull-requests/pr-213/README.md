@@ -6,7 +6,7 @@ Remove unused selectors in eight files after considering child and dynamic marku
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/213).
 - Status at the presentation review: **merged**.
-- Presentation pages: 27.
+- Current PDF pages: 14, 22.
 - Reviewed source head: `f97d381d5fced22ffbd926d3876376b3f8c98330`.
 - Merge commit: `4f9dc0564b0356f6d79f0711fc1fec97fd06c3e7`.
 
@@ -14,6 +14,6 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.

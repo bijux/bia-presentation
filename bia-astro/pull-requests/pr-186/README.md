@@ -6,7 +6,7 @@ Adds the EMBL-EBI Bioimaging LinkedIn destination to the original compact contac
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/186).
 - Status at the presentation review: **merged**.
-- Presentation pages: 3.
+- Current PDF pages: 9, 14, 19.
 - Reviewed source head: `df78c40c8de3d1f91bc934e8170abbe87e92d7a8`.
 - Merge commit: `46de0a86db99c0b8b4d5ffa36fb00a38349180dc`.
 
@@ -14,7 +14,7 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.
 

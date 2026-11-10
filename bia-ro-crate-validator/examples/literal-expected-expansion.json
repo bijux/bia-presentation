@@ -1,0 +1,18 @@
+[
+  {
+    "@id": "urn:study:example",
+    "http://schema.org/author": [
+      {
+        "@value": "urn:person:alice"
+      }
+    ]
+  },
+  {
+    "@id": "urn:person:alice",
+    "http://schema.org/name": [
+      {
+        "@value": "Alice"
+      }
+    ]
+  }
+]

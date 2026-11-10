@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-11-10T01:04:47.627969+00:00",
+  "rdflib_version": "7.6.0",
+  "inputs": {
+    "bia-ro-crate-validator/examples/reference-context.json": "bce38e67c85cf4eba586cec97f4c31720ba326f17174e5cb306c95b2f281ef54",
+    "bia-ro-crate-validator/examples/literal-context.json": "6f58c810caa22856f7f8ede40862ad490dd43e988a78e6aabf6d148980204757",
+    "bia-ro-crate-validator/examples/reference-expected-expansion.json": "1c3626c7f3d5e3207f978d89358277809a5fa6e0fc86e02949306bf8089acb9e",
+    "bia-ro-crate-validator/examples/literal-expected-expansion.json": "d7ea4b5ed64956c209096d88de496154bd317287cd9807e521be90884e0078cd",
+    "bia-ro-crate-validator/examples/explicit-reference.json": "b1c337ab6a871b3663aa56000e68adcb790d2ac61dce4ff92ba192958e627b23"
+  },
+  "reference_is_identifier": true,
+  "literal_is_text": true,
+  "explicit_reference_does_not_require_string_coercion": true,
+  "expected_expansions_match_rdf_graphs": true,
+  "scope": "Standalone teaching examples, checked by RDF graph comparison. Not an upstream BIA submission test or a byte-order guarantee for JSON-LD expansion."
+}

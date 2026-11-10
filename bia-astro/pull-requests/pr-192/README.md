@@ -6,7 +6,7 @@ Supported compact identifiers and OBO IRIs become FBBI-scoped OLS search URLs, p
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/192).
 - Status at the presentation review: **merged**.
-- Presentation pages: 10.
+- Current PDF pages: 6, 14, 17.
 - Reviewed source head: `4311b1cf48ff504feaff4b9b315459f636d0a0cb`.
 - Merge commit: `b8933ae7e7f69082b0c57513c5d088a14682a672`.
 
@@ -14,7 +14,7 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.
 

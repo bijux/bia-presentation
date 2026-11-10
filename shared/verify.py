@@ -1,125 +1,157 @@
-"""Check presentation sources, PDFs and archived evidence without network access."""
-from pathlib import Path
-from build_support import validate_receipt
-import hashlib
+"""Verify published PDFs against successful-build receipts and slide/evidence maps.
+
+No build logs or Git repository are required for normal source-export checks.
+Use --history separately in a checkout containing the original Git history.
+"""
+import argparse
+from datetime import datetime, timezone
 import json
+from pathlib import Path
 import re
 import subprocess
-import xml.etree.ElementTree as ET
+import sys
 
-ROOT = Path(__file__).resolve().parent.parent
-NAMESPACE = {"h": "http://www.w3.org/1999/xhtml"}
-EXPECTED_ROOT = {"shared", "bia-astro", "bia-ro-crate-validator", "bia-astro.pdf", "bia-ro-crate-validator.pdf"}
+from build_support import ROOT, DECKS, VerificationError, atomic_json, digest, inspect_pdf, require, run_output, validate_receipt
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def command(*args):
-    return subprocess.check_output(args, text=True)
-
-
-def verify(deck):
-    directory = ROOT / deck
-    receipt = validate_receipt(ROOT, directory / "verification/build-receipt.json")
-    if receipt["output"]["file"] != f"{deck}.pdf":
-        raise ValueError("Wrong output identity in build receipt")
-    build = directory / "artifacts/build"
-    pdf = ROOT / f"{deck}.pdf"
-    inventory = json.loads((directory / "pull-requests/inventory.json").read_text())
-    expected_pages = inventory.get("slide_count", inventory.get("pages"))
-    log = (build / f"{deck}.log").read_text()
-    warnings = re.findall(r".*(?:Overfull|Underfull|Missing character|Warning).*", log)
-    assert not warnings, (deck, warnings)
-    bounds = build / "text-bounds.html"
-    subprocess.run(["pdftotext", "-bbox", str(pdf), str(bounds)], check=True)
-    subprocess.run(["pdftotext", "-layout", str(pdf), str(build / "slide-text.txt")], check=True)
-    pages = ET.parse(bounds).getroot().findall(".//h:page", NAMESPACE)
-    assert len(pages) == expected_pages, (deck, len(pages))
-    for number, page in enumerate(pages, 1):
-        width, height = (float(page.attrib[key]) for key in ("width", "height"))
-        for word in page.findall("h:word", NAMESPACE):
-            x0, y0, x1, y1 = (float(word.attrib[key]) for key in ("xMin", "yMin", "xMax", "yMax"))
-            assert min(x0, y0) >= 0 and x1 <= width + .1 and y1 <= height + .1, (deck, number, word.text)
-            assert number == 1 or not (y0 < 231 and y1 > 232), (deck, number, "footer overlap", word.text)
-    fonts = command("pdffonts", str(pdf))
-    (build / "fonts.txt").write_text(fonts)
-    assert all("yes yes yes" in line for line in fonts.splitlines()[2:] if line.strip())
-    assert "FiraSans-Regular" in fonts and "SourceSansPro-Regular" in fonts
-    urls = command("pdfinfo", "-url", str(pdf))
-    (build / "pdf-links.txt").write_text(urls)
+def verify(deck, root=ROOT):
+    directory = root / deck
+    receipt_path = directory / 'verification/build-receipt.json'
+    receipt = validate_receipt(root, receipt_path)
+    require(receipt['deck'] == deck, f'Wrong deck identity in {receipt_path}')
+    required = [root / 'shared/style.tex', directory / 'source/deck.tex', directory / 'source/preamble.tex', directory / 'verification/slide-map.json', directory / 'pull-requests/inventory.json']
+    if deck == 'bia-astro':
+        required.extend(directory / 'verification' / name for name in ('screenshots.json', 'merged-prs-refresh.json'))
+    for file in required:
+        require(file.is_file(), f'Missing required file: {file.relative_to(root)}')
+    require(receipt['output']['file'] == f'{deck}.pdf' and receipt['source'] == f'{deck}/source/deck.tex', 'Unexpected receipt entry/output identity')
+    pdf = root / receipt['output']['file']
+    work = directory / 'artifacts/verification'
+    inspection, text = inspect_pdf(pdf, work)
+    require(any('FiraSans-Regular' in name for name in inspection['fonts']), f'{deck}: expected regular Fira Sans headings are absent')
+    text_pages = text.split('\f')
+    if text_pages and not text_pages[-1].strip():
+        text_pages.pop()
+    slide_map = json.loads((directory / 'verification/slide-map.json').read_text())
+    slides = slide_map['slides'] if isinstance(slide_map, dict) else slide_map
+    require(len(slides) == inspection['pages'], f'{deck}: slide-map has {len(slides)} pages, PDF has {inspection["pages"]}. Update the map or rebuild.')
+    ids = [row['id'] for row in slides]
+    require(len(ids) == len(set(ids)), f'{deck}: duplicate stable slide IDs')
+    require(sum(row['role'] == 'main' for row in slides) == slide_map['main_count'], f'{deck}: main-slide count differs from its map')
+    inventory = json.loads((directory / 'pull-requests/inventory.json').read_text())
+    require(inventory['pages'] == len(slides), f'{deck}: inventory page count differs from slide map')
+    require(inventory['summary_page'] == next(i for i, row in enumerate(slides, 1) if row['id'] == 'summary'), f'{deck}: inventory summary page is stale')
+    reference_count = sum(row['role'] == 'appendix' for row in slides)
+    require(reference_count == slide_map['backup_count'], f'{deck}: reference count differs from slide map')
+    reference_number = 0
+    for number, row in enumerate(slides, 1):
+        if row['role'] == 'appendix':
+            reference_number += 1
+            counter = re.search(r'Appendix\s+(\d+)\s*/\s*(\d+)', text_pages[number - 1])
+            require(counter is not None and tuple(map(int, counter.groups())) == (reference_number, reference_count), f'{deck} page {number}: reference counter is wrong')
+    inventory_numbers = {row['number'] for row in inventory['contributions']}
+    mapped = {int(pr) for row in slides for pr in row.get('prs', [])}
+    require(mapped == inventory_numbers, f'{deck}: PR coverage differs from inventory; missing={sorted(inventory_numbers-mapped)}, unexpected={sorted(mapped-inventory_numbers)}')
+    urls = run_output('pdfinfo', '-url', str(pdf))
+    (work / 'pdf-links.txt').write_text(urls)
     page_links = {}
     for line in urls.splitlines():
-        match = re.search(r"^\s*(\d+)\s+Annotation\s+https://github.com/BioImage-Archive/[^/]+/pull/(\d+)", line)
+        match = re.search(r'^\s*(\d+)\s+Annotation\s+https://github.com/BioImage-Archive/[^/]+/pull/(\d+)', line)
         if match:
             page_links.setdefault(int(match[1]), set()).add(int(match[2]))
-    source_files = {"shared/style.tex": digest(ROOT / "shared/style.tex")}
-    for source in directory.rglob("*.tex"):
-        if "artifacts" in source.relative_to(directory).parts or "history" in source.relative_to(directory).parts:
-            continue
-        source_files[str(source.relative_to(ROOT))] = digest(source)
-    for row in inventory["contributions"]:
-        assert 1 <= len(row["slides"]) <= 5
-        for page in row["slides"]:
-            assert row["number"] in page_links.get(page, set()), (deck, row["number"], page)
-        record = json.loads((ROOT / row["research"]).read_text())
-        assert record["metadata"]["number"] == row["number"]
-        assert (ROOT / row["source_file"]).is_file()
-    screenshots = directory / "verification/screenshots.json"
-    if screenshots.exists():
-        for image in json.loads(screenshots.read_text()):
-            assert digest(ROOT / image["file"]) == image["sha256"], image["file"]
-    if deck == "bia-astro":
-        roster = json.loads((directory / "verification/merged-prs-refresh.json").read_text())
-        assert {item["number"] for item in roster} == {item["number"] for item in inventory["contributions"]}
+    destinations = run_output('pdfinfo', '-dests', str(pdf))
+    anchors = {}
+    for line in destinations.splitlines():
+        match = re.match(r'\s*(\d+)\s+\[[^]]*\]\s+"([^"]+)"', line)
+        if match:
+            anchors[match.group(2)] = int(match.group(1))
+    for number, row in enumerate(slides, 1):
+        require(anchors.get(row['id']) == number, f"{deck}: anchor {row['id']} is not on page {number}")
+        for pr in row.get('prs', []):
+            require(int(pr) in page_links.get(number, set()), f"{deck} page {number}: mapped PR #{pr} has no source link")
+    for row in inventory['contributions']:
+        expected_pages = [i for i, slide in enumerate(slides, 1) if row['number'] in slide.get('prs', [])]
+        require(row['slides'] == expected_pages, f'{deck}: inventory pages are stale for PR #{row["number"]}')
+        for key, role in (('main_slides', 'main'), ('reference_slides', 'appendix')):
+            expected_ids = [slide['id'] for slide in slides if slide['role'] == role and row['number'] in slide.get('prs', [])]
+            require(row[key] == expected_ids, f'{deck}: inventory {key} are stale for PR #{row["number"]}')
+        research = root / row['research']
+        record = json.loads(research.read_text())
+        require(record['metadata']['number'] == row['number'], f'PR number mismatch in {research}')
+        require((root / row['source_file']).is_file(), f'Missing retained PR source: {row["source_file"]}')
+    screenshot_file = directory / 'verification/screenshots.json'
+    if screenshot_file.exists():
+        for image in json.loads(screenshot_file.read_text()):
+            require(digest(root / image['file']) == image['sha256'], f'Retained screenshot has changed: {image["file"]}')
+    if deck == 'bia-astro':
+        roster = json.loads((directory / 'verification/merged-prs-refresh.json').read_text())
+        require({item['number'] for item in roster} == inventory_numbers, 'Astro source roster differs from inventory')
+    examples = directory / 'verification/context-examples.json'
+    if examples.is_file():
+        for name, expected in json.loads(examples.read_text())['inputs'].items():
+            require(digest(root / name) == expected, f'Teaching example differs from its saved check: {name}')
     report = {
-        "pdf": pdf.name,
-        "sha256": digest(pdf),
-        "pages": len(pages),
-        "source_files": source_files,
-        "layout_warnings": warnings,
-        "all_fonts_embedded_with_unicode_mappings": True,
-        "all_text_within_page": True,
-        "body_text_clear_of_footer": True,
-        "pr_links_match_inventory": True,
-        "screenshot_hashes_verified": screenshots.exists(),
-        "scope": "Presentation output and retained source evidence; no new application tests or live-site claim.",
+        'checked_at_utc': datetime.now(timezone.utc).isoformat(),
+        'pdf': pdf.name, 'sha256': digest(pdf), 'build_receipt_sha256': digest(receipt_path),
+        'slide_map_sha256': digest(directory / 'verification/slide-map.json'),
+        'source_and_output_match_successful_build': True,
+        'included_local_inputs_checked': len(receipt['inputs']),
+        'slides': [{'page': i, **row} for i, row in enumerate(slides, 1)],
+        'reference_counters_match_slide_map': True, 'inventory_page_references_match_slide_map': True,
+        'pr_links_match_slide_map': True, 'complete_pr_coverage': sorted(mapped),
+        'retained_screenshot_hashes_verified': screenshot_file.exists(),
+        **inspection,
+        'scope': 'Current presentation PDF and included source/assets; retained source evidence. No new upstream application tests, current merge-state check or live-site certification.',
     }
-    (directory / "verification/checks.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(f"{deck}: {len(pages)} pages; layout, fonts, links and source evidence verified.")
+    atomic_json(directory / 'verification/checks.json', report)
+    print(f'{deck}: {inspection["pages"]} pages; current inputs, embedded fonts, stable IDs, source links and PR coverage verified.')
+    return report
 
 
-def verify_history():
+def verify_history(root=ROOT):
+    require((root / '.git').exists(), '--history requires the original Git checkout. Omit it for a source-only ZIP export.')
     registered = []
-    for deck in ("bia-astro", "bia-ro-crate-validator"):
-        inventory = json.loads((ROOT / deck / "pull-requests/inventory.json").read_text())
-        expected = {row["number"] for row in inventory["contributions"] if row["presentation_role"] == "primary"}
-        ledger = json.loads((ROOT / deck / "history/presentation-commits.json").read_text())
-        assert {row["pr"] for row in ledger["primary_presentations"]} == expected
-        for row in ledger["primary_presentations"]:
-            commit = row["presentation_commit"]
-            body = command("git", "-C", str(ROOT), "show", "-s", "--format=%B", commit)
-            assert f"Upstream-PR: {row['upstream_pr']}" in body
-            assert f"Upstream-Head: {row['upstream_head']}" in body
+    for deck in DECKS:
+        inventory = json.loads((root / deck / 'pull-requests/inventory.json').read_text())
+        expected = {row['number'] for row in inventory['contributions'] if row['presentation_role'] == 'primary'}
+        ledger = json.loads((root / deck / 'history/presentation-commits.json').read_text())
+        require({row['pr'] for row in ledger['primary_presentations']} == expected, f'{deck}: first-addition ledger differs from PR inventory')
+        for row in ledger['primary_presentations']:
+            commit = row['presentation_commit']
+            body = run_output('git', 'show', '-s', '--format=%B', commit, cwd=root)
+            require(f"Upstream-PR: {row['upstream_pr']}" in body and f"Upstream-Head: {row['upstream_head']}" in body, f'Missing source trailers at historical commit {commit}')
             source = f"{deck}/pull-requests/pr-{row['pr']}/slides.tex"
-            subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{commit}:{source}"], check=True)
-            earlier = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"{commit}^:{source}"], capture_output=True)
-            assert earlier.returncode != 0, (deck, row["pr"], "not the first presentation commit")
+            subprocess.run(['git', '-C', str(root), 'cat-file', '-e', f'{commit}:{source}'], check=True)
+            earlier = subprocess.run(['git', '-C', str(root), 'cat-file', '-e', f'{commit}^:{source}'], capture_output=True)
+            require(earlier.returncode != 0, f'{commit} is not the first addition of {source}')
             registered.append(row)
-        for row in ledger["related_material"]:
-            owner = next(item for item in ledger["primary_presentations"] if item["pr"] == row["included_with"])
-            assert row["presentation_commit"] == owner["presentation_commit"]
-            assert any(item["number"] == row["pr"] and item["presentation_role"] == "related" for item in inventory["contributions"])
-    assert len(registered) == len({row["presentation_commit"] for row in registered})
-    print(f"History: {len(registered)} distinct first-addition commits match the PR inventories.")
+        for row in ledger['related_material']:
+            owner = next(item for item in ledger['primary_presentations'] if item['pr'] == row['included_with'])
+            require(row['presentation_commit'] == owner['presentation_commit'], f'{deck}: related work ledger mismatch')
+            require(any(item['number'] == row['pr'] and item['presentation_role'] == 'related' for item in inventory['contributions']), f'{deck}: related work attribution mismatch')
+    require(len(registered) == len({row['presentation_commit'] for row in registered}), 'First-addition commits are not distinct')
+    print(f'History: {len(registered)} distinct first-addition commits match retained PR inventories.')
 
 
-if __name__ == "__main__":
-    visible = {path.name for path in ROOT.iterdir() if not path.name.startswith(".")}
-    assert visible == EXPECTED_ROOT, visible
-    for name in ("bia-astro", "bia-ro-crate-validator"):
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('deck', choices=DECKS, nargs='?')
+    parser.add_argument('--deck', choices=DECKS, dest='named_deck')
+    parser.add_argument('--history', action='store_true')
+    args = parser.parse_args()
+    require(not (args.deck and args.named_deck and args.deck != args.named_deck), 'Choose one deck selector')
+    visible = {p.name for p in ROOT.iterdir() if not p.name.startswith('.')}
+    require(visible == {'shared', *DECKS, *(name + '.pdf' for name in DECKS)}, 'Root layout must retain the three requested directories and two PDFs')
+    chosen = args.deck or args.named_deck
+    for name in (chosen,) if chosen else DECKS:
         verify(name)
-    import sys
-    if "--history" in sys.argv[1:]:
+    if args.history:
         verify_history()
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (VerificationError, subprocess.CalledProcessError, OSError, ValueError, KeyError) as error:
+        print(f'ERROR: {error}', file=sys.stderr)
+        raise SystemExit(1)

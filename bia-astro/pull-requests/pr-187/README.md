@@ -6,7 +6,7 @@ An in-page jump is offered only when the file table and tree exist. HTTP is the 
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/187).
 - Status at the presentation review: **merged**.
-- Presentation pages: 5.
+- Current PDF pages: 3, 14, 15.
 - Reviewed source head: `36a5a3e12becf77b545a93f9998a49b92744aa55`.
 - Merge commit: `ccf95d1589a2d647dbf370d1e43f886a83486107`.
 
@@ -14,7 +14,7 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.
 

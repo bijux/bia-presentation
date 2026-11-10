@@ -6,7 +6,7 @@ Dataset headings and named metadata groups expose hierarchy; each record uses na
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/196).
 - Status at the presentation review: **merged**.
-- Presentation pages: 11, 12.
+- Current PDF pages: 4, 14, 16.
 - Reviewed source head: `eb9ce0cc026db174bf2ab141c613a0dbd733f007`.
 - Merge commit: `dd5d7a2a2c0b1f535e95a58e50a9b465313d8031`.
 
@@ -14,7 +14,7 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.
 

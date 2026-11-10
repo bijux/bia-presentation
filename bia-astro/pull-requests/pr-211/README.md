@@ -6,7 +6,7 @@ One styled anchor replaces an anchor containing a button on the AI model page. P
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/211).
 - Status at the presentation review: **merged**.
-- Presentation pages: 19.
+- Current PDF pages: 8, 14, 15.
 - Reviewed source head: `48e30e9a7bba4eb8cacc7bd919ce443af4d94c03`.
 - Merge commit: `d86acff883c4ec322fbff36b54b60e036429ed4a`.
 
@@ -14,7 +14,7 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.
 

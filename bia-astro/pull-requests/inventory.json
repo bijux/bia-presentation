@@ -1,9 +1,8 @@
 {
   "repository": "BioImage-Archive/BIA-astro",
   "author": "bijux",
-  "verified_at": "2026-11-09T21:18:01.931408+00:00",
   "merged_pr_count": 23,
-  "slide_count": 28,
+  "slide_count": 22,
   "contributions": [
     {
       "number": 186,
@@ -14,13 +13,25 @@
       "reviewed_head": "df78c40c8de3d1f91bc934e8170abbe87e92d7a8",
       "merge_commit": "46de0a86db99c0b8b4d5ffa36fb00a38349180dc",
       "slides": [
-        3
+        9,
+        14,
+        19
       ],
       "changed_files": 1,
       "research": "bia-astro/pull-requests/pr-186/source.json",
       "presenter_note": "Adds the EMBL-EBI Bioimaging LinkedIn destination to the original compact contact row. PR #190 later replaces the icon-only presentation. Do not present this row as the current final design.",
       "source_file": "bia-astro/pull-requests/pr-186/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        3
+      ],
+      "main_slides": [
+        "contact-and-news"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "contact-scope"
+      ]
     },
     {
       "number": 190,
@@ -31,13 +42,25 @@
       "reviewed_head": "34bcfef2e24c303b45eedd4c3d08d32863455482",
       "merge_commit": "aa258afa962e95f80bdb314ea099687b73adaacd",
       "slides": [
-        4
+        9,
+        14,
+        19
       ],
       "changed_files": 1,
       "research": "bia-astro/pull-requests/pr-190/source.json",
       "presenter_note": "Labels and purpose text explain each destination. The final order is Email us, LinkedIn, Bluesky, GitHub. The copied screenshots use that order; earlier layout experiments did not. Responsive layouts and keyboard focus were checked during the original review.",
       "source_file": "bia-astro/pull-requests/pr-190/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        4
+      ],
+      "main_slides": [
+        "contact-and-news"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "contact-scope"
+      ]
     },
     {
       "number": 187,
@@ -48,13 +71,25 @@
       "reviewed_head": "36a5a3e12becf77b545a93f9998a49b92744aa55",
       "merge_commit": "ccf95d1589a2d647dbf370d1e43f886a83486107",
       "slides": [
-        5
+        3,
+        14,
+        15
       ],
       "changed_files": 2,
       "research": "bia-astro/pull-requests/pr-187/source.json",
       "presenter_note": "An in-page jump is offered only when the file table and tree exist. HTTP is the fallback, including relevant EMPIAR studies. Examples S-BIAD2625 and S-BIAD3971 come from the saved browser-results record; they are not invented submissions. Existing Globus access is retained.",
       "source_file": "bia-astro/pull-requests/pr-187/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        5
+      ],
+      "main_slides": [
+        "file-access"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "access-conditions"
+      ]
     },
     {
       "number": 188,
@@ -65,13 +100,22 @@
       "reviewed_head": "48adc3de068069ad87c6f8557b1caf5e2e585236",
       "merge_commit": "7b72b80b280f0930dc4a295dcee912e8d11b3002",
       "slides": [
-        6
+        14,
+        15
       ],
       "changed_files": 4,
       "research": "bia-astro/pull-requests/pr-188/source.json",
       "presenter_note": "Persistent focus previously looked like a permanently depressed control. The fix separates focus from pressed geometry while keeping a visible keyboard outline. Navigation becomes one styled anchor; citation still activates its dialog. The change is scoped to study actions.",
       "source_file": "bia-astro/pull-requests/pr-188/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        6
+      ],
+      "main_slides": [],
+      "reference_slides": [
+        "pr-index",
+        "access-conditions"
+      ]
     },
     {
       "number": 189,
@@ -82,13 +126,25 @@
       "reviewed_head": "70c01a40ae9100e0633e5499f55b6098196c6df3",
       "merge_commit": "9ab5aaadb4acacfbc8022b6d97991782ef722600",
       "slides": [
-        7
+        9,
+        14,
+        19
       ],
       "changed_files": 8,
       "research": "bia-astro/pull-requests/pr-189/source.json",
       "presenter_note": "The editorial D Month YYYY format is validated against real calendar dates. Sorting returns a new array, with entry ID as a deterministic tie-break. The first slide is the first sorted record. Review captures show an old catalogue; do not call that article the newest today. Autoplay and manual navigation are retained.",
       "source_file": "bia-astro/pull-requests/pr-189/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        7
+      ],
+      "main_slides": [
+        "contact-and-news"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "contact-scope"
+      ]
     },
     {
       "number": 198,
@@ -99,13 +155,25 @@
       "reviewed_head": "2654ecb6e35950317e47b136ce943d88591daa86",
       "merge_commit": "f53280694fb84065e76b1efec090682670c1c9d5",
       "slides": [
-        8
+        9,
+        14,
+        19
       ],
       "changed_files": 1,
       "research": "bia-astro/pull-requests/pr-198/source.json",
       "presenter_note": "The final application diff removes one inline border-radius override in News.astro. The screenshot attached to review shows the original rounded button. Broad button inventories in earlier discussion were not shipped in this PR. The link destination, colour, size and shadow remain.",
       "source_file": "bia-astro/pull-requests/pr-198/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        8
+      ],
+      "main_slides": [
+        "contact-and-news"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "contact-scope"
+      ]
     },
     {
       "number": 191,
@@ -116,13 +184,25 @@
       "reviewed_head": "559fd1e41911de9498cc4fb9a8a8680141f6016d",
       "merge_commit": "e03b7092efe5ddce45df912f6962feba521c4d38",
       "slides": [
-        9
+        6,
+        14,
+        17
       ],
       "changed_files": 4,
       "research": "bia-astro/pull-requests/pr-191/source.json",
       "presenter_note": "The physical-size and voxel-size helpers use Number(value).toExponential(1), giving two significant digits directly from the input. The example comes from retained S-BIAD1154 browser-before/browser-after records. Pixel dimensions, channel/time counts, axis ordering, units, Unknown and numeric-one omission remain. Gallery-specific formatters were outside the final change.",
       "source_file": "bia-astro/pull-requests/pr-191/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        9
+      ],
+      "main_slides": [
+        "dimension-and-term-display"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "metadata-rules"
+      ]
     },
     {
       "number": 192,
@@ -133,13 +213,25 @@
       "reviewed_head": "4311b1cf48ff504feaff4b9b315459f636d0a0cb",
       "merge_commit": "b8933ae7e7f69082b0c57513c5d088a14682a672",
       "slides": [
-        10
+        6,
+        14,
+        17
       ],
       "changed_files": 13,
       "research": "bia-astro/pull-requests/pr-192/source.json",
       "presenter_note": "Supported compact identifiers and OBO IRIs become FBBI-scoped OLS search URLs, preserving eight digits. Unknown values are escaped text; missing values create no empty row. Names and identifiers are separate arrays, not positionally paired. Rendering does not contact OLS or establish that a term exists. The slide crops the relevant row from an old study screenshot; unrelated old counts are not credited to this change.",
       "source_file": "bia-astro/pull-requests/pr-192/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        10
+      ],
+      "main_slides": [
+        "dimension-and-term-display"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "metadata-rules"
+      ]
     },
     {
       "number": 196,
@@ -150,14 +242,26 @@
       "reviewed_head": "eb9ce0cc026db174bf2ab141c613a0dbd733f007",
       "merge_commit": "dd5d7a2a2c0b1f535e95a58e50a9b465313d8031",
       "slides": [
-        11,
-        12
+        4,
+        14,
+        16
       ],
       "changed_files": 20,
       "research": "bia-astro/pull-requests/pr-196/source.json",
       "presenter_note": "Dataset headings and named metadata groups expose hierarchy; each record uses native disclosure controls. Overview descriptions, file counts, formats and voxel information remain visible. Slide 11 uses a later retained local study capture to illustrate the layout, not to certify an exact merged build. Slide 12 uses actual review attachments: the first is the baseline; the second is an intermediate proposal that lost repetition markers. The final diff restores (as above). Final safeguards also preserve zero counts, reject invalid cardinalities, escape metadata text without damaging scientific notation, and give viewer panes distinct IDs. A temporary 1,200-second preview wait in this historical diff was subsequently restored to 180 seconds by #201; it is not described as current policy.",
       "source_file": "bia-astro/pull-requests/pr-196/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        11,
+        12
+      ],
+      "main_slides": [
+        "dataset-groups"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "grouping-review"
+      ]
     },
     {
       "number": 207,
@@ -168,13 +272,25 @@
       "reviewed_head": "fb5ef2ca2f9e40cb8c69f849decbafa7a97ca50f",
       "merge_commit": "ab66207cba3ce829c750b3f1b5a889d972c046ad",
       "slides": [
-        13
+        5,
+        14,
+        17
       ],
       "changed_files": 5,
       "research": "bia-astro/pull-requests/pr-207/source.json",
       "presenter_note": "The AI dataset component safely handles absent/non-array biological_entity, null entries and missing/non-array acquisition_process. Descriptions and imaging methods render independently from taxonomy. Keep valid neighbours and existing data; do not fabricate values. This is application rendering, not ontology reasoning.",
       "source_file": "bia-astro/pull-requests/pr-207/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        13
+      ],
+      "main_slides": [
+        "available-metadata"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "metadata-rules"
+      ]
     },
     {
       "number": 197,
@@ -185,14 +301,26 @@
       "reviewed_head": "b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1",
       "merge_commit": "90efa2a9c338392c530504a879bfdde326efd344",
       "slides": [
+        7,
         14,
-        15
+        18
       ],
       "changed_files": 15,
       "research": "bia-astro/pull-requests/pr-197/source.json",
       "presenter_note": "Selected numeric options must stay available as successful form controls even when a successful API response omits their bucket. An unknown count remains unknown. API order and supported legacy equality/URL forms are preserved. A complete numeric-token parser handles signed and exponent endpoints. The illustrative interval 1e-7 - 2e-7 is supported by the merged parser; it is not a measurement. Screenshots are retained browser checks using saved API responses. No backend change.",
       "source_file": "bia-astro/pull-requests/pr-197/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        14,
+        15
+      ],
+      "main_slides": [
+        "selected-search-options"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "numeric-ranges"
+      ]
     },
     {
       "number": 205,
@@ -203,13 +331,25 @@
       "reviewed_head": "01876aa3a2bdd104b868b966e028de175b0eb488",
       "merge_commit": "979d67bd0e9e74be5a3b6f854e5557c4dc2d85c8",
       "slides": [
-        16
+        10,
+        14,
+        20
       ],
       "changed_files": 4,
       "research": "bia-astro/pull-requests/pr-205/source.json",
       "presenter_note": "Guard a missing viewable-images table before accessing its dataset or initialising it; guard a missing image copy button before assigning its text/handler. Present controls behave as before. Original focused tests reproduce the missing-element failures. The presentation does not claim new browser-wide verification.",
       "source_file": "bia-astro/pull-requests/pr-205/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        16
+      ],
+      "main_slides": [
+        "browser-setup"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "setup-mechanisms"
+      ]
     },
     {
       "number": 206,
@@ -220,13 +360,25 @@
       "reviewed_head": "a7188d17d32a8df17d2b9a425eea44951f8550da",
       "merge_commit": "12d1144c7e6898fe3bac9f1fc0b64ab1fa2cb5f3",
       "slides": [
-        17
+        10,
+        14,
+        20
       ],
       "changed_files": 2,
       "research": "bia-astro/pull-requests/pr-206/source.json",
       "presenter_note": "The DataTable instance was declared inside DOMContentLoaded, while the view-switch handler needed it outside that scope. A shared outer binding allows the existing instance to be reused for column adjustment. Do not confuse this scope correction with the separate jQuery ordering correction in #209.",
       "source_file": "bia-astro/pull-requests/pr-206/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        17
+      ],
+      "main_slides": [
+        "browser-setup"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "setup-mechanisms"
+      ]
     },
     {
       "number": 209,
@@ -237,13 +389,25 @@
       "reviewed_head": "25a63888cee7d51ae460d1e09c8c0588c76b3be0",
       "merge_commit": "8e44b327d5b87137901b538e110a9ce9362c5aff",
       "slides": [
-        18
+        10,
+        14,
+        20
       ],
       "changed_files": 5,
       "research": "bia-astro/pull-requests/pr-209/source.json",
       "presenter_note": "Three shared layouts and the Volume EM route load jQuery before DataTables using ordered deferred classic scripts. Existing DOMContentLoaded initialisation remains. Resource URLs and dependency versions do not change in this PR.",
       "source_file": "bia-astro/pull-requests/pr-209/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        18
+      ],
+      "main_slides": [
+        "browser-setup"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "setup-mechanisms"
+      ]
     },
     {
       "number": 211,
@@ -254,13 +418,25 @@
       "reviewed_head": "48e30e9a7bba4eb8cacc7bd919ce443af4d94c03",
       "merge_commit": "d86acff883c4ec322fbff36b54b60e036429ed4a",
       "slides": [
-        19
+        8,
+        14,
+        15
       ],
       "changed_files": 1,
       "research": "bia-astro/pull-requests/pr-211/source.json",
       "presenter_note": "One styled anchor replaces an anchor containing a button on the AI model page. Preserve the model destination and intended appearance. The example is simplified markup, not a literal complete template. One interactive element gives one keyboard stop. Slide 19 uses the top comparison from the supplied screenshot: two focus stops become one in the recorded browser cases. Do not generalise this fixture result to every browser and platform.",
       "source_file": "bia-astro/pull-requests/pr-211/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        19
+      ],
+      "main_slides": [
+        "model-keyboard-navigation"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "access-conditions"
+      ]
     },
     {
       "number": 200,
@@ -271,13 +447,22 @@
       "reviewed_head": "fc22d8da7afb3ac67530f8838f663c69c90b81de",
       "merge_commit": "460c90d49958802b985173611bef1098ee59f75b",
       "slides": [
-        20
+        14,
+        21
       ],
       "changed_files": 5,
       "research": "bia-astro/pull-requests/pr-200/source.json",
       "presenter_note": "The final source changes fix five parser errors across Citation, EMPIARHeader, SharedInterface, GalleryRoundImageCard and SearchInterface. Two interface files need closing frontmatter delimiters. Other edits balance component markup or remove orphan closers. The interface shown is illustrative. These are source repairs, not a visual redesign.",
       "source_file": "bia-astro/pull-requests/pr-200/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        20
+      ],
+      "main_slides": [],
+      "reference_slides": [
+        "pr-index",
+        "template-boundaries"
+      ]
     },
     {
       "number": 201,
@@ -288,13 +473,22 @@
       "reviewed_head": "b8de821baaa21e709ce899250244604a78224df6",
       "merge_commit": "70c92aefd4f70684b95cbdbc29e9e58c67c4abb2",
       "slides": [
+        14,
         21
       ],
       "changed_files": 5,
       "research": "bia-astro/pull-requests/pr-201/source.json",
       "presenter_note": "Repair BenchmarkedDatasetPage, ModelPage, AI-ready-study and analysed-studies templates. Balance containers, remove stray prop punctuation and let layouts own body tags. The final diff also restores the deployment-preview wait to 180 seconds. Metadata values and filtering logic are retained.",
       "source_file": "bia-astro/pull-requests/pr-201/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        21
+      ],
+      "main_slides": [],
+      "reference_slides": [
+        "pr-index",
+        "template-boundaries"
+      ]
     },
     {
       "number": 202,
@@ -305,13 +499,22 @@
       "reviewed_head": "368ab8bc9ae06273b78b7165ccae2a54d474c96a",
       "merge_commit": "b35e9ada1307a694bf55328c870a9a996e894bc0",
       "slides": [
-        22
+        14,
+        21
       ],
       "changed_files": 4,
       "research": "bia-astro/pull-requests/pr-202/source.json",
       "presenter_note": "Standard, AI-gallery and spatial-omics image routes use BaseLayoutWithBreadcrumbs. Match that closing tag, close the content wrapper and remove nested body tags where present. These resolve three source parser failures; image data, scripts and destination behaviour are not redesigned.",
       "source_file": "bia-astro/pull-requests/pr-202/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        22
+      ],
+      "main_slides": [],
+      "reference_slides": [
+        "pr-index",
+        "template-boundaries"
+      ]
     },
     {
       "number": 203,
@@ -322,13 +525,22 @@
       "reviewed_head": "413980913fb66844b6f7a44fb407a28fcd46aa54",
       "merge_commit": "73db427007716f0a7655c4325354d2133e91425f",
       "slides": [
-        23
+        14,
+        21
       ],
       "changed_files": 4,
       "research": "bia-astro/pull-requests/pr-203/source.json",
       "presenter_note": "GalleryCollection drops an orphan body closer; TomogramCard drops a link closer whose opening link is commented out; Volume EM drops nested body tags and an extra control-container closer. Existing cards, controls and content remain.",
       "source_file": "bia-astro/pull-requests/pr-203/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        23
+      ],
+      "main_slides": [],
+      "reference_slides": [
+        "pr-index",
+        "template-boundaries"
+      ]
     },
     {
       "number": 204,
@@ -339,13 +551,22 @@
       "reviewed_head": "070d357bcb029606bcec094befc7783f78f27769",
       "merge_commit": "eea66a46d7813dab9fb77efbee594222db0926ae",
       "slides": [
-        24
+        14,
+        21
       ],
       "changed_files": 5,
       "research": "bia-astro/pull-requests/pr-204/source.json",
       "presenter_note": "Close the homepage banner container and project banner section. Standard and spatial-omics study routes close their actual breadcrumb layout and remove page-owned body tags. Close the spatial-omics licence div. Preserve content, links and scripts.",
       "source_file": "bia-astro/pull-requests/pr-204/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        24
+      ],
+      "main_slides": [],
+      "reference_slides": [
+        "pr-index",
+        "template-boundaries"
+      ]
     },
     {
       "number": 210,
@@ -356,13 +577,25 @@
       "reviewed_head": "09bf74f48a994643f961f25530c81e54aa2de848",
       "merge_commit": "0c187d4a759f232f67c9766741cffd8cadb6cc6d",
       "slides": [
-        25
+        11,
+        14,
+        21
       ],
       "changed_files": 6,
       "research": "bia-astro/pull-requests/pr-210/source.json",
       "presenter_note": "BaseLayout, EMPIARLayout, MinimalLayout and ProjectsLayout place masthead/footer infrastructure inside body, and styles/resource links in head. The EMBL footer loader uses an explicit body target class rather than self so its injected content follows the BIA footer. This is a DOM ownership repair, not new footer content. The supplied screenshot is included on slide 25. Its phrase shared styles + footer loader means the footer import descriptor moves into head; the executing script is inside body. Eight retained layout/viewport pairs support the limited appearance comparison, not a live deployment claim.",
       "source_file": "bia-astro/pull-requests/pr-210/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        25
+      ],
+      "main_slides": [
+        "document-ownership"
+      ],
+      "reference_slides": [
+        "pr-index",
+        "template-boundaries"
+      ]
     },
     {
       "number": 212,
@@ -373,13 +606,22 @@
       "reviewed_head": "5d1f7c288ace1a8f814872036370522799c27975",
       "merge_commit": "09749bdc17896c7af4e27016aa4c926b9bf2b4d3",
       "slides": [
-        26
+        14,
+        22
       ],
       "changed_files": 7,
       "research": "bia-astro/pull-requests/pr-212/source.json",
       "presenter_note": "Seven files lose unused imports/functions/bindings. Internally used helpers are retained privately. Removing an unused DataTable result binding must retain the initialisation call. Removing a callback parameter must preserve positional meaning of remaining arguments. No measured speedup is claimed.",
       "source_file": "bia-astro/pull-requests/pr-212/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        26
+      ],
+      "main_slides": [],
+      "reference_slides": [
+        "pr-index",
+        "active-source-rules"
+      ]
     },
     {
       "number": 213,
@@ -390,14 +632,30 @@
       "reviewed_head": "f97d381d5fced22ffbd926d3876376b3f8c98330",
       "merge_commit": "4f9dc0564b0356f6d79f0711fc1fec97fd06c3e7",
       "slides": [
-        27
+        14,
+        22
       ],
       "changed_files": 8,
       "research": "bia-astro/pull-requests/pr-213/source.json",
       "presenter_note": "Remove unused selectors in eight files after considering child and dynamic markup. Preserve active members of grouped selectors, such as physical-size and image-size when voxel-size is unused. This is a maintenance change; no redesign or measured performance gain is claimed.",
       "source_file": "bia-astro/pull-requests/pr-213/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        27
+      ],
+      "main_slides": [],
+      "reference_slides": [
+        "pr-index",
+        "active-source-rules"
+      ]
     }
   ],
-  "design": "Regular-weight Source Sans Pro and Fira Sans; restrained colour and concise wording."
+  "design": "Regular-weight Source Sans Pro and Fira Sans; restrained colour and concise wording.",
+  "pages": 22,
+  "main_slide_count": 12,
+  "reference_slide_count": 9,
+  "summary_page": 12,
+  "reference_divider_page": 13,
+  "source_verified_at": "2026-11-09T21:18:01.931408+00:00",
+  "presentation_review_date": "2026-11-10"
 }

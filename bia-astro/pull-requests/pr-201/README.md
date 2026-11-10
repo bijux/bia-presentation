@@ -6,7 +6,7 @@ Repair BenchmarkedDatasetPage, ModelPage, AI-ready-study and analysed-studies te
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/201).
 - Status at the presentation review: **merged**.
-- Presentation pages: 21.
+- Current PDF pages: 14, 21.
 - Reviewed source head: `b8de821baaa21e709ce899250244604a78224df6`.
 - Merge commit: `70c92aefd4f70684b95cbdbc29e9e58c67c4abb2`.
 
@@ -14,6 +14,6 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.

@@ -6,7 +6,7 @@ Study publication dates become native dates, an optional modification date is ad
 
 - [Read the PR](https://github.com/BioImage-Archive/bia-ro-crate-validator/pull/19).
 - Status at the presentation review: **merged**.
-- Presentation pages: 7, 8, 9.
+- Current PDF pages: 5, 6, 12, 16, 21.
 - Reviewed source head: `6c4885c53e3b69085294b7655fd7629acba88263`.
 - Merge commit: `ac6f50b0f4b60fb4e40efb05cbe5de5202ddcf3d`.
 
@@ -14,6 +14,6 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.

@@ -6,7 +6,7 @@ The final source changes fix five parser errors across Citation, EMPIARHeader, S
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/200).
 - Status at the presentation review: **merged**.
-- Presentation pages: 20.
+- Current PDF pages: 14, 21.
 - Reviewed source head: `fc22d8da7afb3ac67530f8838f663c69c90b81de`.
 - Merge commit: `460c90d49958802b985173611bef1098ee59f75b`.
 
@@ -14,6 +14,6 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.

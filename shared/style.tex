@@ -56,3 +56,42 @@
 \node[anchor=south west,inner sep=0pt,text width=130mm,font=\fontsize{12}{16}\selectfont,text=Muted] at ([xshift=12mm,yshift=17mm]current page.south west) {#3};
 \node[anchor=south west,inner sep=0pt,font=\fontsize{8.5}{10}\selectfont,text=Muted] at ([xshift=12mm,yshift=7mm]current page.south west) {#4};
 \end{tikzpicture}\end{frame}}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+% Story and reference-page layouts. Retained PR pages use the reference macros above.
+\newif\ifappendixslides
+\appendixslidesfalse
+\newcommand{\BeginAppendix}{\appendixslidestrue}
+\newcommand{\SlideCounter}{%
+  \ifappendixslides
+    Appendix\enspace\number\numexpr\insertframenumber-\MainSlideCount\relax\,/\,\BackupSlideCount
+  \else
+    \insertframenumber\,/\,\MainSlideCount
+  \fi}
+\ExplSyntaxOn
+\NewDocumentCommand{\StatusLabel}{m}{%
+  \tl_if_in:nnTF {#1} {Open} {{\color{Amber}#1}} {{\color{Teal}#1}}}
+\NewDocumentCommand{\SlideCounterFor}{m}{%
+  \str_case:nnF {#1} {{reference-divider}{Supporting~detail}} {\SlideCounter}}
+\ExplSyntaxOff
+\newcommand{\SlideMeta}[5]{%
+  \hypertarget{#1}{}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[Teal,line width=1.1pt] ([yshift=-1mm]current page.north west) -- ([yshift=-1mm]current page.north east);
+    \node[anchor=north west,inner sep=0pt,text=Teal,font=\fontsize{8}{10}\selectfont,text width=98mm] at ([xshift=10mm,yshift=-6mm]current page.north west) {#2};
+    \node[anchor=north east,inner sep=0pt,font=\fontsize{8}{10}\selectfont,align=right] at ([xshift=-10mm,yshift=-6mm]current page.north east) {\StatusLabel{#4}};
+    \node[anchor=north west,inner sep=0pt,text=Ink,text width=140mm,font=\headingfont\fontsize{19}{22}\selectfont,align=left] at ([xshift=10mm,yshift=-12mm]current page.north west) {#3};
+    \draw[Line,line width=.35pt] ([xshift=10mm,yshift=9mm]current page.south west) -- ([xshift=-10mm,yshift=9mm]current page.south east);
+    \node[anchor=west,inner sep=0pt,text=Muted,font=\fontsize{6.7}{8}\selectfont,text width=112mm] at ([xshift=10mm,yshift=5mm]current page.south west) {#5};
+    \node[anchor=east,inner sep=0pt,text=Muted,font=\fontsize{6.7}{8}\selectfont] at ([xshift=-10mm,yshift=5mm]current page.south east) {\SlideCounterFor{#1}};
+  \end{tikzpicture}}
+\newenvironment{canvas}{\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]}{\end{scope}\end{tikzpicture}}
+\newcommand{\Body}[4]{\node[anchor=north west,inner sep=0pt,text width=#3mm,text=Ink,align=left,font=\fontsize{11.8}{14.4}\selectfont] at (#1,#2) {#4};}
+\newcommand{\Small}[4]{\node[anchor=north west,inner sep=0pt,text width=#3mm,text=Muted,align=left,font=\fontsize{10}{12}\selectfont] at (#1,#2) {#4};}
+\newcommand{\Label}[4]{\node[anchor=north west,inner sep=0pt,text width=#3mm,text=Teal,align=left,font=\fontsize{9.2}{11}\selectfont] at (#1,#2) {#4};}
+\newcommand{\Card}[6]{%
+  \draw[draw=Line,fill=#5,rounded corners=1mm,line width=.5pt] (#1,#2) rectangle ({#1+#3},{#2+#4});
+  \node[anchor=north west,inner sep=0pt,text width=\dimexpr#3mm-6mm\relax,text=Ink,align=left,font=\fontsize{11.8}{14.4}\selectfont] at ({#1+3},{#2+3}) {#6};}
+\newcommand{\Arrow}[4]{\draw[-{Stealth[length=1.6mm,width=1.2mm]},Teal,line width=.8pt] (#1,#2) -- (#3,#4);}
+\newcommand{\Picture}[5]{\node[anchor=north west,inner sep=0pt] at (#1,#2) {\includegraphics[width=#3mm,height=#4mm,keepaspectratio]{#5}};}

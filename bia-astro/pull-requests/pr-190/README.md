@@ -6,7 +6,7 @@ Labels and purpose text explain each destination. The final order is Email us, L
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/190).
 - Status at the presentation review: **merged**.
-- Presentation pages: 4.
+- Current PDF pages: 9, 14, 19.
 - Reviewed source head: `34bcfef2e24c303b45eedd4c3d08d32863455482`.
 - Merge commit: `aa258afa962e95f80bdb314ea099687b73adaacd`.
 
@@ -14,7 +14,7 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.
 

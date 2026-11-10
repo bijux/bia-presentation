@@ -1,13 +1,12 @@
 {
   "repository": "BioImage-Archive/bia-ro-crate-validator",
-  "verified_at": "2026-11-09T21:55:27.848410+00:00",
-  "pages": 18,
+  "pages": 21,
   "background_pages": [
     1,
     2,
     3
   ],
-  "summary_page": 18,
+  "summary_page": 12,
   "contributions": [
     {
       "number": 18,
@@ -18,13 +17,31 @@
       "status": "MERGED",
       "author": "bijux",
       "slides": [
+        2,
         4,
-        5
+        12,
+        14,
+        15,
+        21
       ],
       "role": "Original contribution",
       "research": "bia-ro-crate-validator/pull-requests/pr-18/source.json",
       "source_file": "bia-ro-crate-validator/pull-requests/pr-18/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        4,
+        5
+      ],
+      "main_slides": [
+        "study-example",
+        "term-declarations",
+        "summary"
+      ],
+      "reference_slides": [
+        "voxel-regression",
+        "related-vocabulary-review",
+        "review-scope"
+      ]
     },
     {
       "number": 22,
@@ -35,12 +52,24 @@
       "status": "MERGED",
       "author": "sherwoodf",
       "slides": [
-        6
+        12,
+        15,
+        21
       ],
-      "role": "Related follow-up by Fran\u00e7ois Sherwood",
+      "role": "Related follow-up by François Sherwood",
       "research": "bia-ro-crate-validator/pull-requests/pr-22/source.json",
       "source_file": "bia-ro-crate-validator/pull-requests/pr-22/slides.tex",
-      "presentation_role": "related"
+      "presentation_role": "related",
+      "reference_edition_pages": [
+        6
+      ],
+      "main_slides": [
+        "summary"
+      ],
+      "reference_slides": [
+        "related-vocabulary-review",
+        "review-scope"
+      ]
     },
     {
       "number": 19,
@@ -51,14 +80,30 @@
       "status": "MERGED",
       "author": "bijux",
       "slides": [
-        7,
-        8,
-        9
+        5,
+        6,
+        12,
+        16,
+        21
       ],
       "role": "Original contribution",
       "research": "bia-ro-crate-validator/pull-requests/pr-19/source.json",
       "source_file": "bia-ro-crate-validator/pull-requests/pr-19/slides.tex",
-      "presentation_role": "primary"
+      "presentation_role": "primary",
+      "reference_edition_pages": [
+        7,
+        8,
+        9
+      ],
+      "main_slides": [
+        "study-dates",
+        "protocol-summary",
+        "summary"
+      ],
+      "reference_slides": [
+        "caller-compatibility",
+        "review-scope"
+      ]
     },
     {
       "number": 21,
@@ -69,15 +114,37 @@
       "status": "MERGED",
       "author": "bijux",
       "slides": [
+        3,
+        9,
+        10,
+        11,
+        12,
+        17,
+        18,
+        21
+      ],
+      "role": "Original contribution",
+      "research": "bia-ro-crate-validator/pull-requests/pr-21/source.json",
+      "source_file": "bia-ro-crate-validator/pull-requests/pr-21/slides.tex",
+      "presentation_role": "primary",
+      "reference_edition_pages": [
         10,
         11,
         12,
         13
       ],
-      "role": "Original contribution",
-      "research": "bia-ro-crate-validator/pull-requests/pr-21/source.json",
-      "source_file": "bia-ro-crate-validator/pull-requests/pr-21/slides.tex",
-      "presentation_role": "primary"
+      "main_slides": [
+        "submission-and-development",
+        "vocabulary-checks",
+        "impossible-category",
+        "checker-outcomes",
+        "summary"
+      ],
+      "reference_slides": [
+        "website-value-kind",
+        "checker-scope",
+        "review-scope"
+      ]
     },
     {
       "number": 20,
@@ -88,15 +155,39 @@
       "status": "OPEN",
       "author": "bijux",
       "slides": [
+        7,
+        8,
+        12,
+        19,
+        20,
+        21
+      ],
+      "role": "Original contribution; in review",
+      "research": "bia-ro-crate-validator/pull-requests/pr-20/source.json",
+      "source_file": "bia-ro-crate-validator/pull-requests/pr-20/slides.tex",
+      "presentation_role": "primary",
+      "reference_edition_pages": [
         14,
         15,
         16,
         17
       ],
-      "role": "Original contribution; in review",
-      "research": "bia-ro-crate-validator/pull-requests/pr-20/source.json",
-      "source_file": "bia-ro-crate-validator/pull-requests/pr-20/slides.tex",
-      "presentation_role": "primary"
+      "main_slides": [
+        "reference-meaning",
+        "context-preservation",
+        "summary"
+      ],
+      "reference_slides": [
+        "serialized-field-names",
+        "supported-context-settings",
+        "review-scope"
+      ]
     }
-  ]
+  ],
+  "slide_count": 21,
+  "main_slide_count": 12,
+  "reference_slide_count": 8,
+  "reference_divider_page": 13,
+  "source_verified_at": "2026-11-09T21:55:27.848410+00:00",
+  "presentation_review_date": "2026-11-10"
 }

@@ -6,7 +6,7 @@ Standard, AI-gallery and spatial-omics image routes use BaseLayoutWithBreadcrumb
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/202).
 - Status at the presentation review: **merged**.
-- Presentation pages: 22.
+- Current PDF pages: 14, 21.
 - Reviewed source head: `368ab8bc9ae06273b78b7165ccae2a54d474c96a`.
 - Merge commit: `b35e9ada1307a694bf55328c870a9a996e894bc0`.
 
@@ -14,6 +14,6 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.

@@ -6,7 +6,7 @@ Selected numeric options must stay available as successful form controls even wh
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/197).
 - Status at the presentation review: **merged**.
-- Presentation pages: 14, 15.
+- Current PDF pages: 7, 14, 18.
 - Reviewed source head: `b0bf1531dbe465a7d27bd3c97be0ed31b36b81b1`.
 - Merge commit: `90efa2a9c338392c530504a879bfdde326efd344`.
 
@@ -14,7 +14,7 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.
 

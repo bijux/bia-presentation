@@ -1,24 +1,228 @@
 {
+  "checked_at_utc": "2026-11-10T01:17:44.179547+00:00",
   "pdf": "bia-ro-crate-validator.pdf",
-  "sha256": "2e36d946cc67c7f3ba9a5abf2c0faa7c09476f2d45eb3c4af9b142530737fe87",
-  "pages": 18,
-  "source_files": {
-    "shared/style.tex": "1007368c5c44370c12a47ba4a726ac39b826436e3a7e1967997e46580545fe64",
-    "bia-ro-crate-validator/source/overview.tex": "1eb1c99d02fd9fa0f78a447acd8b19ebb76916a487c927576cb02f39267f6b32",
-    "bia-ro-crate-validator/source/preamble.tex": "c33eb7c4b388806309b8aff7ee87ff6801c5fea25077da38913e5b740faf32d1",
-    "bia-ro-crate-validator/source/summary.tex": "4306f2aa328a8e7d48dde5470272394d1cf918d007e877a567bf4923dff5adb1",
-    "bia-ro-crate-validator/source/deck.tex": "76bb78f3790e55c935a4d4ab4743bb1d54909d7e28df4b7c9949865eb4a61dac",
-    "bia-ro-crate-validator/pull-requests/pr-22/slides.tex": "e4aef0cc1d49c314a10f317bc0d0adf1f7fa77394c15fd40900573df3451bd23",
-    "bia-ro-crate-validator/pull-requests/pr-20/slides.tex": "0c991c5d1f2d1b0e2bedbb672078d7d28ec71901d94a13e3605e9e9c2ef71b49",
-    "bia-ro-crate-validator/pull-requests/pr-18/slides.tex": "0b0862644536d262b71922d8bd9941538d49987c9e692927e74ed52188c50bbf",
-    "bia-ro-crate-validator/pull-requests/pr-19/slides.tex": "550629d58a329f8c6884afb6a92ebf994d4b3b5f60e977b1c7a706bff32b96ff",
-    "bia-ro-crate-validator/pull-requests/pr-21/slides.tex": "f49e53c5626c871981220aa8aa7168b809303ad699739f5baadd4964c260a279"
-  },
-  "layout_warnings": [],
-  "all_fonts_embedded_with_unicode_mappings": true,
+  "sha256": "9cd553428bd2c430349b0baca2b0e990f4dd3707db774311c8ab70cbba4b7ee1",
+  "build_receipt_sha256": "90ed3fb9ee28eb897cbf9f920ab83c4e2a40c808db9fa2590603623e3ed905df",
+  "slide_map_sha256": "1f2b0cf60ef04d43275c25ad5c7dc08636c1aa45dd688134e00fd2641909913c",
+  "source_and_output_match_successful_build": true,
+  "included_local_inputs_checked": 13,
+  "slides": [
+    {
+      "page": 1,
+      "id": "introduction",
+      "role": "main",
+      "title": "BIA metadata and validation",
+      "prs": []
+    },
+    {
+      "page": 2,
+      "id": "study-example",
+      "role": "main",
+      "title": "One study connects its descriptions",
+      "prs": [
+        18
+      ]
+    },
+    {
+      "page": 3,
+      "id": "submission-and-development",
+      "role": "main",
+      "title": "Submission and development are different checks",
+      "prs": [
+        21
+      ]
+    },
+    {
+      "page": 4,
+      "id": "term-declarations",
+      "role": "main",
+      "title": "Python and the vocabulary need the same term names",
+      "prs": [
+        18
+      ]
+    },
+    {
+      "page": 5,
+      "id": "study-dates",
+      "role": "main",
+      "title": "A study date stays a date inside Python",
+      "prs": [
+        19
+      ]
+    },
+    {
+      "page": 6,
+      "id": "protocol-summary",
+      "role": "main",
+      "title": "A short summary can sit beside the full protocol",
+      "prs": [
+        19
+      ]
+    },
+    {
+      "page": 7,
+      "id": "reference-meaning",
+      "role": "main",
+      "title": "The same text can be a link or a literal",
+      "prs": [
+        20
+      ]
+    },
+    {
+      "page": 8,
+      "id": "context-preservation",
+      "role": "main",
+      "title": "Rebuilding metadata should keep the link",
+      "prs": [
+        20
+      ]
+    },
+    {
+      "page": 9,
+      "id": "vocabulary-checks",
+      "role": "main",
+      "title": "The vocabulary itself needs checks",
+      "prs": [
+        21
+      ]
+    },
+    {
+      "page": 10,
+      "id": "impossible-category",
+      "role": "main",
+      "title": "Two rules can make a group impossible",
+      "prs": [
+        21
+      ]
+    },
+    {
+      "page": 11,
+      "id": "checker-outcomes",
+      "role": "main",
+      "title": "An unfinished check must not look successful",
+      "prs": [
+        21
+      ]
+    },
+    {
+      "page": 12,
+      "id": "summary",
+      "role": "main",
+      "title": "What is in place, and what remains open",
+      "prs": [
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "page": 13,
+      "id": "reference-divider",
+      "role": "divider",
+      "title": "Questions and supporting detail",
+      "prs": []
+    },
+    {
+      "page": 14,
+      "id": "voxel-regression",
+      "role": "appendix",
+      "title": "What the voxel regression actually proves",
+      "prs": [
+        18
+      ]
+    },
+    {
+      "page": 15,
+      "id": "related-vocabulary-review",
+      "role": "appendix",
+      "title": "Vocabulary corrections from the related review",
+      "prs": [
+        18,
+        22
+      ]
+    },
+    {
+      "page": 16,
+      "id": "caller-compatibility",
+      "role": "appendix",
+      "title": "What Python callers need to change",
+      "prs": [
+        19
+      ]
+    },
+    {
+      "page": 17,
+      "id": "website-value-kind",
+      "role": "appendix",
+      "title": "Why the website declaration uses text",
+      "prs": [
+        21
+      ]
+    },
+    {
+      "page": 18,
+      "id": "checker-scope",
+      "role": "appendix",
+      "title": "What the ontology checker checks and records",
+      "prs": [
+        21
+      ]
+    },
+    {
+      "page": 19,
+      "id": "serialized-field-names",
+      "role": "appendix",
+      "title": "The context uses the name written into JSON",
+      "prs": [
+        20
+      ]
+    },
+    {
+      "page": 20,
+      "id": "supported-context-settings",
+      "role": "appendix",
+      "title": "Which context settings are preserved",
+      "prs": [
+        20
+      ]
+    },
+    {
+      "page": 21,
+      "id": "review-scope",
+      "role": "appendix",
+      "title": "Review scope, source revisions and status",
+      "prs": [
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    }
+  ],
+  "reference_counters_match_slide_map": true,
+  "inventory_page_references_match_slide_map": true,
+  "pr_links_match_slide_map": true,
+  "complete_pr_coverage": [
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "retained_screenshot_hashes_verified": false,
+  "pages": 21,
+  "fonts": [
+    "OZGNIW+SourceSansPro-Regular-Identity-H",
+    "FFVNLA+FiraSans-Regular-Identity-H",
+    "TJHBCL+FiraMono-Regular-Identity-H",
+    "JTNGHJ+SourceSansPro-Semibold-Identity-H",
+    "CXBLTT+CMSY10"
+  ],
   "all_text_within_page": true,
-  "body_text_clear_of_footer": true,
-  "pr_links_match_inventory": true,
-  "screenshot_hashes_verified": false,
-  "scope": "Presentation output and retained source evidence; no new application tests or live-site claim."
+  "all_fonts_embedded_with_unicode_mappings": true,
+  "visual_review_required": "Text bounds do not certify screenshot legibility, shape overlap, footer/body separation or comprehension.",
+  "scope": "Current presentation PDF and included source/assets; retained source evidence. No new upstream application tests, current merge-state check or live-site certification."
 }

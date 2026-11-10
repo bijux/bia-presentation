@@ -1,0 +1,219 @@
+{
+  "deck": "bia-astro",
+  "snapshot": "2026-11-09",
+  "main_count": 12,
+  "backup_count": 9,
+  "slides": [
+    {
+      "id": "introduction",
+      "role": "main",
+      "title": "BIA website changes",
+      "prs": []
+    },
+    {
+      "id": "user-tasks",
+      "role": "main",
+      "title": "Three tasks connect these changes",
+      "prs": []
+    },
+    {
+      "id": "file-access",
+      "role": "main",
+      "title": "Reach the files from the study page",
+      "prs": [
+        187
+      ]
+    },
+    {
+      "id": "dataset-groups",
+      "role": "main",
+      "title": "Dataset structure is visible at a glance",
+      "prs": [
+        196
+      ]
+    },
+    {
+      "id": "available-metadata",
+      "role": "main",
+      "title": "Missing taxonomy need not hide other fields",
+      "prs": [
+        207
+      ]
+    },
+    {
+      "id": "dimension-and-term-display",
+      "role": "main",
+      "title": "Make sizes and term links easier to interpret",
+      "prs": [
+        191,
+        192
+      ]
+    },
+    {
+      "id": "selected-search-options",
+      "role": "main",
+      "title": "Search selections stay visible as filters change",
+      "prs": [
+        197
+      ]
+    },
+    {
+      "id": "model-keyboard-navigation",
+      "role": "main",
+      "title": "Keyboard navigation follows one clear action",
+      "prs": [
+        211
+      ]
+    },
+    {
+      "id": "contact-and-news",
+      "role": "main",
+      "title": "Contact and update links are easier to recognise",
+      "prs": [
+        186,
+        190,
+        189,
+        198
+      ]
+    },
+    {
+      "id": "browser-setup",
+      "role": "main",
+      "title": "Page setup handles three problem cases",
+      "prs": [
+        205,
+        206,
+        209
+      ]
+    },
+    {
+      "id": "document-ownership",
+      "role": "main",
+      "title": "Shared layouts have clear responsibilities",
+      "prs": [
+        210
+      ]
+    },
+    {
+      "id": "summary",
+      "role": "main",
+      "title": "Summary",
+      "prs": []
+    },
+    {
+      "id": "reference-divider",
+      "role": "divider",
+      "title": "Evidence appendix",
+      "prs": []
+    },
+    {
+      "id": "pr-index",
+      "role": "appendix",
+      "title": "Where each merged PR appears",
+      "prs": [
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        197,
+        198,
+        211,
+        196,
+        205,
+        206,
+        207,
+        209,
+        200,
+        201,
+        202,
+        203,
+        204,
+        210,
+        212,
+        213
+      ]
+    },
+    {
+      "id": "access-conditions",
+      "role": "appendix",
+      "title": "Conditions behind the visible actions",
+      "prs": [
+        187,
+        188,
+        211
+      ]
+    },
+    {
+      "id": "grouping-review",
+      "role": "appendix",
+      "title": "Grouping retained the repeated content",
+      "prs": [
+        196
+      ]
+    },
+    {
+      "id": "metadata-rules",
+      "role": "appendix",
+      "title": "Three narrow rendering rules",
+      "prs": [
+        191,
+        192,
+        207
+      ]
+    },
+    {
+      "id": "numeric-ranges",
+      "role": "appendix",
+      "title": "Selected numeric facets and signed ranges",
+      "prs": [
+        197
+      ]
+    },
+    {
+      "id": "contact-scope",
+      "role": "appendix",
+      "title": "Small changes with different scopes",
+      "prs": [
+        186,
+        190,
+        189,
+        198
+      ]
+    },
+    {
+      "id": "setup-mechanisms",
+      "role": "appendix",
+      "title": "Three distinct repair mechanisms",
+      "prs": [
+        205,
+        206,
+        209
+      ]
+    },
+    {
+      "id": "template-boundaries",
+      "role": "appendix",
+      "title": "Which templates were repaired",
+      "prs": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        210
+      ]
+    },
+    {
+      "id": "active-source-rules",
+      "role": "appendix",
+      "title": "Keep active source and style rules",
+      "prs": [
+        212,
+        213
+      ]
+    }
+  ]
+}

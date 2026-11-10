@@ -6,7 +6,7 @@ The editorial D Month YYYY format is validated against real calendar dates. Sort
 
 - [Read the PR](https://github.com/BioImage-Archive/BIA-astro/pull/189).
 - Status at the presentation review: **merged**.
-- Presentation pages: 7.
+- Current PDF pages: 9, 14, 19.
 - Reviewed source head: `70c01a40ae9100e0633e5499f55b6098196c6df3`.
 - Merge commit: `9ab5aaadb4acacfbc8022b6d97991782ef722600`.
 
@@ -14,7 +14,7 @@ The slides describe the final reviewed diff. Intermediate commits and review ima
 
 ## Files
 
-- `slides.tex`: the editable presentation pages for this PR.
+- `slides.tex`: retained walkthrough pages for individual previews. Active pages are in `../../source/talk.tex` and `../../source/reference.tex`.
 - `source.json`: the archived PR description, final changed files and patches.
 - `upstream-commits.json`: complete commit messages, authors, parents and source links for this PR.
 
