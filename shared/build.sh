@@ -5,13 +5,7 @@ cd "$repository_dir"
 
 build_one() {
   deck="$1"
-  output_dir="$deck/artifacts/build"
-  mkdir -p "$output_dir"
-  latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error \
-    -jobname="$deck" -outdir="$output_dir" "$deck/source/deck.tex" \
-    > "$output_dir/build.log" 2>&1
-  cp "$output_dir/$deck.pdf" "$deck.pdf"
-  printf '%s\n' "Built $deck.pdf"
+  python3 shared/build_support.py "$deck"
 }
 
 case "${1:-all}" in

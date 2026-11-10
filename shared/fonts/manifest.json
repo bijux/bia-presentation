@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "file": "SourceSansPro-Regular.otf",
+      "sha256": "7134d229b15cdd0827376d8a24f6f531f616eb1b3fecd16e1cf8a86d0bf6bc51",
+      "metadata": "Family:              Source Sans Pro\nSubfamily:           Regular\nFull name:           Source Sans Pro\nPostScript name:     SourceSansPro-Regular\nVersion:             Version 3.006;hotconv 1.0.111;makeotfexe 2.5.65597\nUnique ID:           3.006;ADBO;SourceSansPro-Regular;ADOBE\nDesigner:            Paul D. Hunt\nManufacturer:        Adobe Systems Incorporated\nVendor URL:          http://www.adobe.com/type\nTrademark:           Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.\nCopyright:           \u00a9 2010 - 2019 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name \u2018Source\u2019.\nLicense URL:         http://scripts.sil.org/OFL\nLicense Description: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL. This Font Software is distributed on an \u2018AS IS\u2019 BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.\nVendor ID:           ADBO\nPermissions:         Installable\n",
+      "source_distribution": "TeX Live 2024"
+    },
+    {
+      "file": "SourceSansPro-Semibold.otf",
+      "sha256": "aa53ed4fc17334a0c2ee8412c1e4e728bfb732a96b119164f7354343dad8f2f2",
+      "metadata": "Family:              Source Sans Pro Semibold\nSubfamily:           Regular\nFull name:           Source Sans Pro Semibold\nPostScript name:     SourceSansPro-Semibold\nPreferred family:    Source Sans Pro\nPreferred subfamily: Semibold\nVersion:             Version 3.006;hotconv 1.0.111;makeotfexe 2.5.65597\nUnique ID:           3.006;ADBO;SourceSansPro-Semibold;ADOBE\nDesigner:            Paul D. Hunt\nManufacturer:        Adobe Systems Incorporated\nVendor URL:          http://www.adobe.com/type\nTrademark:           Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.\nCopyright:           \u00a9 2010 - 2019 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name \u2018Source\u2019.\nLicense URL:         http://scripts.sil.org/OFL\nLicense Description: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL. This Font Software is distributed on an \u2018AS IS\u2019 BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.\nVendor ID:           ADBO\nPermissions:         Installable\n",
+      "source_distribution": "TeX Live 2024"
+    },
+    {
+      "file": "SourceSansPro-RegularIt.otf",
+      "sha256": "d38e0d70cd4f4aa072457c5ae647b987f10c3cea34bff581ee358a7c2a526053",
+      "metadata": "Family:              Source Sans Pro\nSubfamily:           Italic\nFull name:           Source Sans Pro Italic\nPostScript name:     SourceSansPro-It\nVersion:             Version 3.006;hotconv 1.0.111;makeotfexe 2.5.65597\nUnique ID:           3.006;ADBO;SourceSansPro-It;ADOBE\nDesigner:            Paul D. Hunt\nManufacturer:        Adobe Systems Incorporated\nVendor URL:          http://www.adobe.com/type\nTrademark:           Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.\nCopyright:           \u00a9 2010 - 2019 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name \u2018Source\u2019.\nLicense URL:         http://scripts.sil.org/OFL\nLicense Description: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL. This Font Software is distributed on an \u2018AS IS\u2019 BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.\nVendor ID:           ADBO\nPermissions:         Installable\n",
+      "source_distribution": "TeX Live 2024"
+    },
+    {
+      "file": "SourceSansPro-SemiboldIt.otf",
+      "sha256": "cdeddc767fdb11770451c5fac8f98b7d343b7fc9604f9db5034f50f7f437047a",
+      "metadata": "Family:              Source Sans Pro Semibold\nSubfamily:           Italic\nFull name:           Source Sans Pro Semibold Italic\nPostScript name:     SourceSansPro-SemiboldIt\nPreferred family:    Source Sans Pro\nPreferred subfamily: Semibold Italic\nVersion:             Version 3.006;hotconv 1.0.111;makeotfexe 2.5.65597\nUnique ID:           3.006;ADBO;SourceSansPro-SemiboldIt;ADOBE\nDesigner:            Paul D. Hunt\nManufacturer:        Adobe Systems Incorporated\nVendor URL:          http://www.adobe.com/type\nTrademark:           Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.\nCopyright:           \u00a9 2010 - 2019 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name \u2018Source\u2019.\nLicense URL:         http://scripts.sil.org/OFL\nLicense Description: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL. This Font Software is distributed on an \u2018AS IS\u2019 BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.\nVendor ID:           ADBO\nPermissions:         Installable\n",
+      "source_distribution": "TeX Live 2024"
+    },
+    {
+      "file": "FiraSans-Regular.otf",
+      "sha256": "6249d77fa313215cd66a97b942041ddbca73664309ac5e25bd0ab937d727c96e",
+      "metadata": "Family:              Fira Sans\nSubfamily:           Regular\nFull name:           Fira Sans Regular\nPostScript name:     FiraSans-Regular\nVersion:             Version 4.301;PS 004.301;hotconv 1.0.88;makeotf.lib2.5.64775\nUnique ID:           4.301;bB  ;FiraSans-Regular\nDesigner:            bBox Type GmbH & Carrois Corporate GbR & Edenspiekermann AG\nDesigner URL:        https://www.bboxtype.com\nManufacturer:        bBox Type GmbH & Carrois Corporate GbR & Edenspiekermann AG\nVendor URL:          https://www.bboxtype.com\nTrademark:           Fira Sans is a trademark of The Mozilla Corporation.\nCopyright:           Digitized data copyright 2012-2018, The Mozilla Foundation and Telefonica S.A., bBox Type GmbH and Carrois Corporate GbR, with Reserved Font Name \"Fira\"\nLicense URL:         http://scripts.sil.org/OFL\nLicense Description: Licensed under the Open Font License, version 1.1 or later\nVendor ID:           bB\nPermissions:         Installable\n",
+      "source_distribution": "TeX Live 2024"
+    },
+    {
+      "file": "FiraMono-Regular.otf",
+      "sha256": "cb911751110c4d93343e426251c865c434253d4703aa10d6030cebaf0e2c61a3",
+      "metadata": "Family:              Fira Mono\nSubfamily:           Regular\nFull name:           Fira Mono\nPostScript name:     FiraMono-Regular\nVersion:             Version 3.201;PS 003.201;hotconv 1.0.70;makeotf.lib2.5.58329\nUnique ID:           3.201;CTDB;FiraMono-Regular\nDesigner:            Carrois Corporate & Edenspiekermann AG\nDesigner URL:        http://www.carrois.com\nManufacturer:        Carrois Corporate GbR & Edenspiekermann AG\nVendor URL:          http://www.carrois.com\nTrademark:           Fira Mono is a trademark of The Mozilla Corporation.\nCopyright:           Digitized data copyright \u00a9 2012-2015, The Mozilla Foundation and Telefonica S.A.\nLicense URL:         http://scripts.sil.org/OFL\nLicense Description: Licensed under the Open Font License, version 1.1 or later\nVendor ID:           CTDB\nPermissions:         Installable\n",
+      "source_distribution": "TeX Live 2024"
+    },
+    {
+      "file": "FiraMono-Medium.otf",
+      "sha256": "1641200aaae01668965ab4b142912320b88408770e987d023646b1ab892c4837",
+      "metadata": "Family:              Fira Mono Medium\nSubfamily:           Regular\nFull name:           Fira Mono Medium\nPostScript name:     FiraMono-Medium\nPreferred family:    Fira Mono\nPreferred subfamily: Medium\nVersion:             Version 3.201;PS 003.201;hotconv 1.0.70;makeotf.lib2.5.58329\nUnique ID:           3.201;CTDB;FiraMono-Medium\nDesigner:            Carrois Corporate & Edenspiekermann AG\nDesigner URL:        http://www.carrois.com\nManufacturer:        Carrois Corporate GbR & Edenspiekermann AG\nVendor URL:          http://www.carrois.com\nTrademark:           Fira Mono is a trademark of The Mozilla Corporation.\nCopyright:           Digitized data copyright \u00a9 2012-2015, The Mozilla Foundation and Telefonica S.A.\nLicense URL:         http://scripts.sil.org/OFL\nLicense Description: Licensed under the Open Font License, version 1.1 or later\nVendor ID:           CTDB\nPermissions:         Installable\n",
+      "source_distribution": "TeX Live 2024"
+    }
+  ],
+  "licenses": [
+    "LICENSE-SourceSansPro.txt",
+    "LICENSE-Fira.txt"
+  ]
+}

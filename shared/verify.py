@@ -1,5 +1,6 @@
 """Check presentation sources, PDFs and archived evidence without network access."""
 from pathlib import Path
+from build_support import validate_receipt
 import hashlib
 import json
 import re
@@ -21,6 +22,9 @@ def command(*args):
 
 def verify(deck):
     directory = ROOT / deck
+    receipt = validate_receipt(ROOT, directory / "verification/build-receipt.json")
+    if receipt["output"]["file"] != f"{deck}.pdf":
+        raise ValueError("Wrong output identity in build receipt")
     build = directory / "artifacts/build"
     pdf = ROOT / f"{deck}.pdf"
     inventory = json.loads((directory / "pull-requests/inventory.json").read_text())

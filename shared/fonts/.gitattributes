@@ -1,0 +1,2 @@
+# Preserve the upstream licence text byte-for-byte.
+LICENSE-*.txt whitespace=-blank-at-eol

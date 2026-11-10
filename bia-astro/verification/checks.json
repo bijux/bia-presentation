@@ -1,9 +1,9 @@
 {
   "pdf": "bia-astro.pdf",
-  "sha256": "227780cf1784635d26f933abe71161e3c234cc8c50f7dfbfbc9767eb0ecbe33b",
+  "sha256": "566da9fe55fc737a3b3cd7df74366aa2a4f426fb712aee04e36e6d706e78ece5",
   "pages": 28,
   "source_files": {
-    "shared/style.tex": "0908431830b1fd781d9154c2a9d545ee2671fb464cd34a62c5498658e1310eea",
+    "shared/style.tex": "1007368c5c44370c12a47ba4a726ac39b826436e3a7e1967997e46580545fe64",
     "bia-astro/source/overview.tex": "50434e712a11a3b8dfc3697f036d38cdd917f56f7dcbfefa7f6f99e38f244c41",
     "bia-astro/source/preamble.tex": "082b7c57d7ab548e101613fa996f71f7b769526bbfa06887aca267ccb980a5da",
     "bia-astro/source/summary.tex": "864d903f2585e9a42db6a0f0eb8ad00b55f853be64192faf3cf2a072c0b05ea2",

@@ -1,9 +1,9 @@
 {
   "pdf": "bia-ro-crate-validator.pdf",
-  "sha256": "fe15a62b824c6cf5ea73b65ed7ed331384816a103e9f477e011bd28c48a63c9d",
+  "sha256": "2e36d946cc67c7f3ba9a5abf2c0faa7c09476f2d45eb3c4af9b142530737fe87",
   "pages": 18,
   "source_files": {
-    "shared/style.tex": "0908431830b1fd781d9154c2a9d545ee2671fb464cd34a62c5498658e1310eea",
+    "shared/style.tex": "1007368c5c44370c12a47ba4a726ac39b826436e3a7e1967997e46580545fe64",
     "bia-ro-crate-validator/source/overview.tex": "1eb1c99d02fd9fa0f78a447acd8b19ebb76916a487c927576cb02f39267f6b32",
     "bia-ro-crate-validator/source/preamble.tex": "c33eb7c4b388806309b8aff7ee87ff6801c5fea25077da38913e5b740faf32d1",
     "bia-ro-crate-validator/source/summary.tex": "4306f2aa328a8e7d48dde5470272394d1cf918d007e877a567bf4923dff5adb1",
