@@ -64,6 +64,11 @@ A source-to-output receipt example.\par
     def tearDown(self):
         self.temp.cleanup()
 
+    def test_source_export_does_not_inherit_parent_git_revision(self):
+        self.assertFalse((self.root / '.git').exists())
+        record = json.loads(self.receipt.read_text())
+        self.assertIsNone(record['source_revision_if_available'])
+
     def test_unchanged_build_and_unrelated_note_pass(self):
         validate_receipt(self.root, self.receipt)
         (self.root / 'shared/notes.md').write_text('# A normal repository entry point\n')

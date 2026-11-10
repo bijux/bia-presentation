@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-11-10T01:20:01.656248+00:00",
+  "command": "python3 -m unittest discover -s shared/tests -v",
+  "tests_run": 12,
+  "elapsed_seconds": 10.889,
+  "result": "passed",
+  "tests": [
+    "test_edit_during_compile_is_rejected_before_publishing",
+    "test_failed_compile_does_not_replace_pdf_or_success_receipt",
+    "test_font_binaries_are_bound_even_when_xetex_recorder_omits_them",
+    "test_missing_included_source_is_rejected",
+    "test_optimized_python_keeps_stale_checks",
+    "test_pdf_edit_is_rejected",
+    "test_receipt_publication_failure_restores_previous_pair",
+    "test_source_edit_requires_rebuild_then_passes",
+    "test_source_export_does_not_inherit_parent_git_revision",
+    "test_unchanged_build_and_unrelated_note_pass",
+    "test_unincluded_image_does_not_invalidate_pdf",
+    "test_used_image_edit_requires_rebuild_then_passes"
+  ],
+  "inputs": {
+    "shared/build_support.py": "ca5466f4b509ac922f879514b1ea9be4f63dcea9eda01b60d3ae79e6cb8f2be0",
+    "shared/tests/test_build_receipts.py": "4fc4bb18f6427c3c1c27762993cce4793403de9fa122893c101c0a6a59188040"
+  },
+  "scope": "Build-receipt and source-export regressions; not upstream application tests or a substitute for visual review."
+}

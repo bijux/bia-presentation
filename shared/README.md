@@ -33,7 +33,7 @@ python3 shared/verify.py --history
 
 The decks build concurrently with separate outputs. To build one, replace `all` with its directory name. Requirements: Python 3.10+, XeLaTeX, latexmk, Beamer, fontspec, TikZ, tcolorbox, fancyvrb, booktabs and Poppler (`pdfinfo`, `pdftotext`, `pdffonts`). Font installation is unnecessary. Compilation uses local assets without fetching website content.
 
-A successful build records included local source, images, bundled fonts and the output hash in `verification/build-receipt.json`. Verification rejects a changed included input or PDF. A failed build leaves the last successful PDF and receipt in place. Input hashes identify an edited tree more precisely than its last Git commit. System TeX packages are identified by tool versions, not a hermetic toolchain lock.
+A successful build records included local source, images, bundled fonts and the output hash in `verification/build-receipt.json`. Verification rejects a changed included input or PDF. A failed build leaves the last successful PDF and receipt in place. Input hashes identify an edited tree more precisely than its last Git commit. Source-only exports do not inherit an enclosing checkout’s revision. System TeX packages are identified by tool versions, not a hermetic toolchain lock.
 
 Normal verification works in a source export without Git or previous build logs:
 
@@ -42,7 +42,7 @@ python3 shared/verify.py
 python3 -m unittest discover -s shared/tests -v
 ```
 
-`--history` additionally checks the original Git commit ledger. Tests cover stale sources, images, fonts and PDFs, failed builds and publication rollback. Text bounds and font embedding are checked automatically; card overflow, image readability and diagram meaning still require rendered review.
+`--history` additionally checks the original Git commit ledger. Tests cover stale sources, images, fonts and PDFs, failed builds, publication rollback and source exports inside another checkout. Text bounds and font embedding are checked automatically; card overflow, image readability and diagram meaning still require rendered review.
 
 To preview retained walkthrough pages without replacing a root PDF:
 

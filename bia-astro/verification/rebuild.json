@@ -1,8 +1,15 @@
 {
-  "method": "Build from exported Git index containing tracked files only",
-  "source_modules_match": true,
-  "pdf_text_matches": true,
-  "layout_warnings": [],
-  "original_layout_archive_required": false,
-  "pages": 28
+  "checked_at_utc": "2026-11-10T01:19:20.812286+00:00",
+  "method": "Fresh Git-index export without .git or prior ignored caches; existing-PDF verification, independent rebuild, then verification and comparison.",
+  "input_hashes_equal": true,
+  "source_export_revision_is_null": true,
+  "rendered_pages_compared": 22,
+  "raster_comparison_resolution": "1000 pixels on longest page side; Poppler PNG output compared byte-for-byte",
+  "all_rendered_pages_equal": true,
+  "extracted_text_equal": true,
+  "delivered_pdf_sha256": "1c3922be227cedeb57d8f1506bc56db8c12dea2b71d4792c4c79c64c2f3d6769",
+  "rebuilt_pdf_sha256": "053f458779f13d52ae6ebedac49f0f5bdf9fa4dc359b336c6db3207261dd7985",
+  "build_support_sha256": "ca5466f4b509ac922f879514b1ea9be4f63dcea9eda01b60d3ae79e6cb8f2be0",
+  "same_installed_toolchain": true,
+  "scope": "Source-package portability on this machine and same-toolchain rendered equivalence; not cross-platform reproducibility or application validation."
 }

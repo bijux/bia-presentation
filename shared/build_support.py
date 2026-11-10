@@ -185,7 +185,7 @@ def compile_document(root, deck, source, output, receipt, build_dir):
         inputs[name] = current
     inspection, _ = inspect_pdf(built, build_dir)
     try:
-        revision = run_output("git", "rev-parse", "HEAD", cwd=root).strip()
+        revision = run_output("git", "rev-parse", "HEAD", cwd=root).strip() if (root / ".git").exists() else None
     except (subprocess.CalledProcessError, FileNotFoundError):
         revision = None
     record = {
