@@ -74,7 +74,7 @@ def candidate_snapshot(root, deck, source):
     for base in (root / "shared", root / deck):
         for path in base.rglob("*"):
             if path.is_file() and path.suffix.lower() in INPUT_EXTENSIONS:
-                if not {"artifacts", "history", "__pycache__"}.intersection(path.relative_to(root).parts):
+                if not {"artifacts", "__pycache__"}.intersection(path.relative_to(root).parts):
                     candidates.add(path.resolve())
     candidates.add((root / "shared/fonts/manifest.json").resolve())
     return {str(path.relative_to(root)): digest(path) for path in candidates}
@@ -92,7 +92,9 @@ def recorder_inputs(root, recorder, source):
             relative = path.relative_to(root)
         except ValueError:
             continue  # Standard TeX installation dependencies; toolchain is documented.
-        if path == source.resolve() or (path.is_file() and path.suffix.lower() in INPUT_EXTENSIONS and not {"artifacts", "history", ".git"}.intersection(relative.parts)):
+        if path == source.resolve() or (path.is_file() and path.suffix.lower() in INPUT_EXTENSIONS and ".git" not in relative.parts):
+            require(path == source.resolve() or "artifacts" not in relative.parts,
+                    f"Rendering input is in ignored artifacts: {relative}. Move reusable source/assets outside the build cache before compiling.")
             found.add(str(relative))
     require(str(source.resolve().relative_to(root)) in found, "Dependency recorder does not contain the requested source document.")
     return sorted(found)

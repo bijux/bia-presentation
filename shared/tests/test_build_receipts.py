@@ -27,6 +27,7 @@ class BuildReceiptTests(unittest.TestCase):
         storage = ROOT / 'shared/artifacts/receipt-tests'
         storage.mkdir(parents=True, exist_ok=True)
         cls.storage = tempfile.TemporaryDirectory(prefix='run-', dir=storage)
+        cls.addClassCleanup(cls.storage.cleanup)
         cls.base = Path(cls.storage.name) / 'baseline'
         shutil.copytree(ROOT / 'shared/fonts', cls.base / 'shared/fonts')
         (cls.base / 'fixture/source').mkdir(parents=True)
@@ -46,10 +47,6 @@ A source-to-output receipt example.\par
 ''')
         (cls.base / 'fixture/assets/swatch.png').write_bytes(png_bytes(40, 80, 120))
         cls.compile(cls.base)
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.storage.cleanup()
 
     @staticmethod
     def compile(root):
@@ -73,6 +70,30 @@ A source-to-output receipt example.\par
         validate_receipt(self.root, self.receipt)
         (self.root / 'shared/notes.md').write_text('# A normal repository entry point\n')
         validate_receipt(self.root, self.receipt)
+
+    def test_included_history_source_is_bound(self):
+        history = self.root / 'fixture/history'
+        history.mkdir()
+        detail = history / 'caption.tex'
+        detail.write_text('A retained caption.\n')
+        source = self.root / 'fixture/source/deck.tex'
+        source.write_text(source.read_text().replace('A source-to-output receipt example.', r'\input{fixture/history/caption.tex}'))
+        record = self.compile(self.root)
+        self.assertIn('fixture/history/caption.tex', record['inputs'])
+        detail.write_text('A changed retained caption.\n')
+        with self.assertRaisesRegex(VerificationError, 'Stale output.*caption.tex'):
+            validate_receipt(self.root, self.receipt)
+
+    def test_ignored_artifact_input_is_rejected(self):
+        before_pdf, before_receipt = digest(self.root / 'fixture.pdf'), self.receipt.read_bytes()
+        cached_image = self.root / 'fixture/artifacts/cached-swatch.png'
+        cached_image.write_bytes(png_bytes(80, 90, 100))
+        source = self.root / 'fixture/source/deck.tex'
+        source.write_text(source.read_text().replace('fixture/assets/swatch.png', 'fixture/artifacts/cached-swatch.png'))
+        with self.assertRaisesRegex(VerificationError, 'Rendering input is in ignored artifacts'):
+            self.compile(self.root)
+        self.assertEqual(digest(self.root / 'fixture.pdf'), before_pdf)
+        self.assertEqual(self.receipt.read_bytes(), before_receipt)
 
     def test_source_edit_requires_rebuild_then_passes(self):
         source = self.root / 'fixture/source/deck.tex'
